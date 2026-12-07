@@ -18,7 +18,7 @@ To look at it locally, serve the folder (fonts don't load from `file://`): `npx 
 **Settings** at the top of the script in `site/index.html` (all optional; the page works with them empty):
 
 ```js
-const GOATCOUNTER_CODE = "";  // from https://<code>.goatcounter.com
+const GOATCOUNTER_CODE = "outstudyteam";  // from https://<code>.goatcounter.com
 const TALLY_FORM_ID   = "o9yyAx";   // from https://tally.so/r/<id>
 const YOUTUBE_VIDEO_ID = "";  // from the YouTube link
 const CONTACT_EMAIL   = "outstudy.team@gmail.com";   // shown as "Email to join" while there's no Tally form
