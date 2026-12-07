@@ -486,7 +486,7 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
 <footer>
   <div class="wrap">
     <span>© 2026 Outstudy. A student startup.</span>
-    <span class="fl"><a href="privacy.html">Privacy</a><a href="#top">Back to top</a></span>
+    <span class="fl"><a href="mailto:outstudy.team@gmail.com">outstudy.team@gmail.com</a><a href="privacy.html">Privacy</a><a href="#top">Back to top</a></span>
   </div>
 </footer>
 
@@ -509,7 +509,7 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
   const GOATCOUNTER_CODE = "";   // e.g. "outstudy" from outstudy.goatcounter.com
   const TALLY_FORM_ID = "";      // e.g. "wMxbQ4" from tally.so/r/wMxbQ4
   const YOUTUBE_VIDEO_ID = "";   // e.g. "dQw4w9WgXcQ" from the YouTube link
-  const CONTACT_EMAIL = "";      // e.g. "hello@outstudy.app": used if the form isn't set up yet
+  const CONTACT_EMAIL = "outstudy.team@gmail.com";  // used if the form isn't set up yet
   /* ---------------------------------------------------------------- */
 
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -543,7 +543,8 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
       const a = document.createElement("a"); a.className = "btn"; a.textContent = "Email to join";
       a.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Outstudy early access") + "&body=" + encodeURIComponent("Add me to the Outstudy early access list. I'm 16 or older. (source: " + source + ")");
       a.addEventListener("click", () => track("waitlist-email-click"));
-      box.append(a);
+      const addr = document.createElement("p"); addr.className = "k"; addr.style.marginTop = "10px"; addr.textContent = "Or write to " + CONTACT_EMAIL;
+      box.append(a, addr);
     } else {
       p.textContent = "Sign-ups aren't open yet. Check back in a few days.";
     }

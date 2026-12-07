@@ -21,10 +21,10 @@ To look at it locally, serve the folder (fonts don't load from `file://`): `npx 
 const GOATCOUNTER_CODE = "";  // from https://<code>.goatcounter.com
 const TALLY_FORM_ID   = "";   // from https://tally.so/r/<id>
 const YOUTUBE_VIDEO_ID = "";  // from the YouTube link
-const CONTACT_EMAIL   = "";   // shown as "Email to join" while there's no Tally form
+const CONTACT_EMAIL   = "outstudy.team@gmail.com";   // shown as "Email to join" while there's no Tally form
 ```
 
-Also replace `hello@REPLACE-ME` in `site/privacy.html` (twice).
+The contact address (outstudy.team@gmail.com) is also on the privacy page and in the footer.
 
 **Live address.** `index.html`, `privacy.html`, `404.html`, `sitemap.xml` and `robots.txt` contain `__SITE_URL__` / `__SITE_PATH__`.
 The GitHub workflow fills these in with the real Pages address on every deploy, so link previews (the share image) work.
@@ -63,11 +63,7 @@ deploy if they fail. Lighthouse: `npx lighthouse <url> --form-factor=mobile`.
    for the apex to `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
    (or a `CNAME` record for `www` to `<your-username>.github.io`), and tick "Enforce HTTPS".
 
-**Git author:** commits are by "D. Roberts" with a placeholder email. Before pushing, set yours and rewrite them:
-```bash
-git config user.email "you@example.com"
-git rebase --root --exec "git commit --amend --no-edit --reset-author"
-```
+**Git author:** commits are by "D. Roberts" <outstudy.team@gmail.com>.
 
 ## Video (`video/`)
 
