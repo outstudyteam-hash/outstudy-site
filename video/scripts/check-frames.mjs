@@ -16,7 +16,7 @@ for (const [c, f] of Object.entries(files)) {
   if (!fs.existsSync(src)) { console.log("skip", c, "(not rendered)"); continue; }
   const len = +execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", src]).toString();
   const shots = [];
-  for (const t of times.filter(t => t < len)) {
+  for (const t of times.filter(t => t < len - 0.5)) {
     const file = path.join(out, `${c}-${String(t).padStart(2, "0")}s.jpg`);
     execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-ss", String(t), "-i", src, "-frames:v", "1", "-q:v", "3", file]);
     shots.push(file);
