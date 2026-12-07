@@ -7,6 +7,7 @@
     "studio": "npm run prepare-assets && remotion studio",
     "record": "node scripts/record-demo.mjs",
     "sfx": "python3 scripts/make-sfx.py",
+    "music": "node scripts/prepare.mjs && python3 scripts/make-music.py",
     "check": "node scripts/check-frames.mjs",
     "render:all": "node scripts/render-all.mjs",
     "render:nofootage": "ONLY=Master916NoFootage,Master169NoFootage,Cut30NoFootage,Shorts30NoFootage,ThumbnailNoFootage node scripts/render-all.mjs",

@@ -22,7 +22,7 @@ const useScreenCamera = (file: string, cueAt?: number) => {
 };
 
 // A finger tap: a soft white ring that grows and fades where the demo was tapped.
-const Taps: React.FC<{ file: string; cueAt?: number; size: number }> = ({ file, cueAt, size }) => {
+const Taps: React.FC<{ file: string; cueAt?: number; size: number; color: string }> = ({ file, cueAt, size, color }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = f / fps;
@@ -33,7 +33,8 @@ const Taps: React.FC<{ file: string; cueAt?: number; size: number }> = ({ file, 
         const r = size * (0.5 + k * 0.9);
         return (
           <div key={i} style={{ position: "absolute", left: `${p.x * 100}%`, top: `${p.y * 100}%`, width: r, height: r, marginLeft: -r / 2, marginTop: -r / 2,
-            borderRadius: 999, background: `rgba(255,255,255,${0.35 * (1 - k)})`, border: `${size * 0.05}px solid rgba(255,255,255,${0.8 * (1 - k)})` }} />
+            borderRadius: 999, background: `rgba(255,255,255,${0.3 * (1 - k)})`, border: `${size * 0.06}px solid ${color}`, opacity: 1 - k,
+            boxShadow: `0 0 ${size * 0.4}px ${color}` }} />
         );
       })}
     </>
@@ -41,17 +42,18 @@ const Taps: React.FC<{ file: string; cueAt?: number; size: number }> = ({ file, 
 };
 
 // The phone with a demo clip, camera moves, taps, and the "Prototype · sample data" label pinned on top.
-export const PhoneScreen: React.FC<{ file: string; width: number; cueAt?: number; enter?: boolean }> = ({ file, width, cueAt, enter = true }) => {
+export const PhoneScreen: React.FC<{ file: string; width: number; cueAt?: number; enter?: boolean; color?: string }> = ({ file, width, cueAt, enter = true, color = C.red }) => {
   const f = useCurrentFrame();
   const cam = useScreenCamera(file, cueAt);
   const rise = enter ? interpolate(f, [0, 10], [60, 0], { extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) }) : 0;
   const o = enter ? interpolate(f, [0, 6], [0, 1], { extrapolateRight: "clamp" }) : 1;
   return (
-    <div style={{ transform: `translateY(${rise}px)`, opacity: o }}>
+    <div style={{ position: "relative", transform: `translateY(${rise}px)`, opacity: o }}>
+      <div style={{ position: "absolute", inset: "-8% -30%", background: `radial-gradient(50% 50% at 50% 50%, ${color}40, transparent 70%)`, filter: "blur(20px)" }} />
       <PhoneFrame width={width}>
         <div style={{ position: "absolute", inset: 0, transform: `scale(${cam.s})`, transformOrigin: `${cam.fx * 100}% ${cam.fy * 100}%` }}>
           <ScreenClip file={file} trim={screenTrim(file, cueAt)} />
-          <Taps file={file} cueAt={cueAt} size={width * 0.16} />
+          <Taps file={file} cueAt={cueAt} size={width * 0.16} color={color} />
         </div>
         <ProtoLabel width={width} />
       </PhoneFrame>

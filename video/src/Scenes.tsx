@@ -58,7 +58,7 @@ const Hook: React.FC<SceneProps> = (p) => {
   return (
     <AbsoluteFill>
       <Backdrop glow="rgba(255,59,48,.12)" />
-      <TextBlock landscape={p.landscape} logo headline={b.headline} sub={p.sub} headlineSize={p.landscape ? 110 : 104} style={textStyle(p.landscape)} />
+      <TextBlock landscape={p.landscape} headline={b.headline} sub={p.sub} headlineSize={p.landscape ? 120 : 112} style={textStyle(p.landscape)} />
       <Visual landscape={p.landscape}>
         {p.noFootage ? <div style={{ marginTop: p.landscape ? 0 : 80 }}><NotificationPile width={p.landscape ? 760 : 900} /></div> : <FootageCard b={b} landscape={p.landscape} />}
       </Visual>
@@ -85,9 +85,9 @@ const Intro: React.FC<SceneProps> = (p) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const b = beat(3);
-  const shut = interpolate(f, [4, 16], [-70, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.in(Easing.cubic) });
-  const chev = spring({ frame: f - 18, fps, config: { damping: 14, stiffness: 160 } });
-  const word = interpolate(f, [24, 34], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const shut = interpolate(f, [1, 9], [-70, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.in(Easing.cubic) });
+  const chev = spring({ frame: f - 9, fps, config: { damping: 14, stiffness: 160 } });
+  const word = interpolate(f, [12, 20], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const s = p.landscape ? 0.72 : 1;
   return (
     <AbsoluteFill style={{ background: C.red, alignItems: "center", justifyContent: "center", paddingBottom: p.landscape ? 0 : 260 }}>
@@ -97,8 +97,8 @@ const Intro: React.FC<SceneProps> = (p) => {
           <Icon size={320 * s} shackleY={shut} chevronY={(1 - chev) * 60} chevronOpacity={Math.min(1, chev * 1.5)} field={C.red} />
         </div>
         <div style={{ opacity: word, transform: `translateY(${(1 - word) * 20}px)` }}><Wordmark size={140 * s} color="#fff" /></div>
-        <div style={{ font: `800 ${84 * s}px/1.05 ${F.head}`, letterSpacing: "-0.03em", color: "#fff", textAlign: "center", marginTop: 10 * s }}>
-          <Words text={b.headline} delay={36} hotColor={C.bg} />
+        <div style={{ font: `800 ${(p.landscape ? 84 : 74) * s}px/1.05 ${F.head}`, letterSpacing: "-0.03em", color: "#fff", textAlign: "center", marginTop: 10 * s }}>
+          <Words text={b.headline} delay={18} hotColor={C.bg} stagger={1} />
         </div>
       </div>
     </AbsoluteFill>
@@ -111,10 +111,11 @@ const Feature: React.FC<SceneProps & { id: BeatId; extra?: React.ReactNode; phon
   const phoneFrames = p.phoneFrames ?? p.frames;
   return (
     <AbsoluteFill>
-      <Backdrop />
-      <TextBlock landscape={p.landscape} chapter={b.chapter} headline={b.headline} sub={p.sub ?? b.sub} extra={p.extra} style={textStyle(p.landscape)} />
+      <Backdrop color={b.color} />
+      <TextBlock landscape={p.landscape} chapter={b.chapter} headline={b.headline} sub={p.sub ?? b.sub} extra={p.extra} style={textStyle(p.landscape)}
+        color={b.color === "#F4F4F6" ? C.red : b.color} step={p.id - 4} />
       <Visual landscape={p.landscape}>
-        <Sequence durationInFrames={phoneFrames} layout="none"><PhoneScreen file={b.screen!} width={p.landscape ? PHONE_W.landscape : PHONE_W.portrait} cueAt={p.cueAt} /></Sequence>
+        <Sequence durationInFrames={phoneFrames} layout="none"><PhoneScreen file={b.screen!} width={p.landscape ? PHONE_W.landscape : PHONE_W.portrait} cueAt={p.cueAt} color={b.color === "#F4F4F6" ? "#FFFFFF" : b.color} /></Sequence>
         {p.after && <Sequence from={phoneFrames} layout="none">{p.after}</Sequence>}
       </Visual>
     </AbsoluteFill>
@@ -142,10 +143,11 @@ const Leagues: React.FC<SceneProps> = (p) => (
 const Recap: React.FC<SceneProps> = (p) => {
   const f = useCurrentFrame();
   const b = beat(12);
-  const cols: [string, string, string, string[]][] = [
-    ["Compete", "The reason you open it.", C.red, ["Lock in", "Points unlock apps", "Battles", "Leagues"]],
-    ["Plan", "The reason you keep it.", C.blue, ["Daily goals", "Day planner", "AI coach"]],
+  const cols: [string, string, string, [string, string][]][] = [
+    ["Compete", "The reason you open it.", C.red, [["Lock in", "#FF3B30"], ["Quit early = 0", "#FF8A1F"], ["Points", "#F5C451"], ["Battles", "#3B8BFF"], ["Leagues", "#34D07F"]]],
+    ["Plan", "The reason you keep it.", "#2FD3C7", [["Planner", "#2FD3C7"], ["AI coach", "#A774FF"]]],
   ];
+
   const k = p.landscape ? 0.9 : 1;
   let n = 0;
   return (
@@ -160,13 +162,13 @@ const Recap: React.FC<SceneProps> = (p) => {
               <div style={{ font: `800 ${54 * k}px ${F.head}`, letterSpacing: "-0.02em", color: C.txt }}>{name}</div>
               <div style={{ font: `500 ${30 * k}px ${F.body}`, color: C.mut, marginBottom: 18 * k }}>{line}</div>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 14 * k }}>
-                {items.map((it) => {
+                {items.map(([it, dot]) => {
                   const d = 10 + n++ * 4;
                   const o = interpolate(f, [d, d + 6], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
                   return (
                     <div key={it} style={{ opacity: o, transform: `scale(${0.9 + 0.1 * o})`, display: "flex", alignItems: "center", gap: 12 * k, font: `600 ${32 * k}px ${F.body}`,
                       color: C.txt, background: C.s2, border: `2px solid ${C.line}`, borderRadius: 16 * k, padding: `${12 * k}px ${20 * k}px` }}>
-                      <span style={{ width: 14 * k, height: 14 * k, borderRadius: 99, background: color, display: "inline-block" }} />{it}
+                      <span style={{ width: 14 * k, height: 14 * k, borderRadius: 99, background: dot, display: "inline-block" }} />{it}
                     </div>
                   );
                 })}

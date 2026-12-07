@@ -2,10 +2,13 @@
 // Times are in seconds. `npm run prepare-assets` writes out/outstudy-master.srt from the voiceover lines below,
 // so record the voiceover from this file and the captions will match.
 //
-// Structure (72 s): hook, the problem, meet Outstudy, the home screen, then one chapter per feature
+// Structure (66 s): hook, the problem, meet Outstudy, the home screen, then one chapter per feature
 // (lock in, the zero rule, points, battles, leagues, planner, AI coach), a recap, and the ask.
 
+
 export const FPS = 30;
+// Music tempo. Every scene lasts a whole number of seconds, so each cut lands on a beat of the music (120 BPM = 2 beats a second).
+export const BPM = 120;
 
 export type BeatId = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13;
 
@@ -23,37 +26,38 @@ export type Beat = {
   shot?: string; // what the footage shows (for the placeholder)
   screen?: string; // demo clip in public/screens
   vo: string; // voiceover line (for recording, and the .srt)
+  color: string; // the chapter colour: label, highlights, glow and tap rings
   sfx: Sfx[];
 };
 
 export const BEATS: Beat[] = [
-  { id: 1, start: 0, end: 3.5, headline: "Your phone's been winning.", footage: "01-phone-grab.mp4", shot: "Close-up: phone buzzing on open notes, a hand grabs it",
+  { id: 1, start: 0, end: 3, color: "#FF3B30", headline: "Your phone's been winning.", footage: "01-phone-grab.mp4", shot: "Close-up: phone buzzing on open notes, a hand grabs it",
     vo: "Be honest. Your phone's been winning.", sfx: [{ file: "buzz.wav", at: 0.15, volume: 0.9 }] },
-  { id: 2, start: 3.5, end: 7.5, headline: "Focus apps are easy to ignore.", sub: "So we made studying a game you can win.", footage: "02-face-down.mp4", shot: "Phone goes face down on the desk",
-    vo: "Focus apps are easy to ignore. So we made studying a game you can actually win.", sfx: [{ file: "low-hit.wav", at: 1.9 }] },
-  { id: 3, start: 7.5, end: 11, headline: "Studying, but competitive.",
-    vo: "This is Outstudy. Studying, but competitive.", sfx: [{ file: "lock-click.wav", at: 0.55 }] },
-  { id: 4, start: 11, end: 15, chapter: "The app", headline: "Your home screen.", sub: "Your streak, your points, and the mate you're battling.", screen: "home.mp4",
-    vo: "Here's your home screen. Your streak, your points, and the mate you're battling.", sfx: [{ file: "tick.wav", at: 1.0, volume: 0.5 }, { file: "tick.wav", at: 2.4, volume: 0.5 }] },
-  { id: 5, start: 15, end: 22, chapter: "01 · Lock in", headline: "Lock in. Apps blocked.", sub: "Pick 25, 50 or 90 minutes. TikTok and co. get blocked.", screen: "lockin.mp4",
-    vo: "Pick a session, 25, 50 or 90 minutes, and lock in. Your distracting apps get blocked.", sfx: [{ file: "tick.wav", mark: "pick", volume: 0.5 }, { file: "countdown.wav", mark: "start", dt: 0.05, volume: 0.7 }] },
-  { id: 6, start: 22, end: 26, chapter: "02 · The rule", headline: "Quit early = zero.", sub: "All or nothing. No half sessions.", screen: "zero.mp4",
+  { id: 2, start: 3, end: 7, color: "#FF3B30", headline: "Focus apps are easy to ignore.", sub: "So we made studying a game you can win.", footage: "02-face-down.mp4", shot: "Phone goes face down on the desk",
+    vo: "Focus apps are easy to ignore. So we made studying a game you can win.", sfx: [{ file: "low-hit.wav", at: 1.9, volume: 0.6 }] },
+  { id: 3, start: 7, end: 9, color: "#FF3B30", headline: "Studying, but competitive.",
+    vo: "This is Outstudy. Studying, but competitive.", sfx: [{ file: "lock-click.wav", at: 0.5 }] },
+  { id: 4, start: 9, end: 13, color: "#F4F4F6", chapter: "The app", headline: "Your home screen.", sub: "Your streak, your daily goal, and the mate you're battling.", screen: "home.mp4",
+    vo: "Here's your home screen. Your streak, your daily goal, and the mate you're battling.", sfx: [] },
+  { id: 5, start: 13, end: 19, color: "#FF3B30", chapter: "01 · Lock in", headline: "Lock in. Apps blocked.", sub: "Pick 25, 50 or 90 minutes. TikTok and co. get blocked.", screen: "lockin.mp4",
+    vo: "Pick 25, 50 or 90 minutes and lock in. Your distracting apps get blocked.", sfx: [{ file: "tick.wav", mark: "pick", volume: 0.5 }, { file: "countdown.wav", mark: "start", dt: 0.05, volume: 0.6 }] },
+  { id: 6, start: 19, end: 23, color: "#FF8A1F", chapter: "02 · The rule", headline: "Quit early = zero.", sub: "All or nothing. No half sessions.", screen: "zero.mp4",
     vo: "Quit early? The whole session scores zero.", sfx: [{ file: "low-hit.wav", mark: "zero" }] },
-  { id: 7, start: 26, end: 33.5, chapter: "03 · Points", headline: "Study earns points.", sub: "1 minute = 1 point. Spend them to unlock an app for 15 min.", screen: "points.mp4",
-    vo: "Finish, and every minute earns a point. Spend points to unlock TikTok or Instagram for 15 minutes.", sfx: [{ file: "coin.wav", mark: "result" }, { file: "coin.wav", mark: "unlock", volume: 0.6 }] },
-  { id: 8, start: 33.5, end: 41, chapter: "04 · Battles", headline: "Beat your mates.", sub: "1 day to 30 days. Most minutes locked in wins.", screen: "battle.mp4",
+  { id: 7, start: 23, end: 30, color: "#F5C451", chapter: "03 · Points", headline: "Study earns points.", sub: "1 minute = 1 point. Spend them to unlock an app for 15 min.", screen: "points.mp4",
+    vo: "Every minute earns a point. Spend points to unlock TikTok or Instagram for 15 minutes.", sfx: [{ file: "coin.wav", mark: "result" }, { file: "coin.wav", mark: "unlock", volume: 0.6 }] },
+  { id: 8, start: 30, end: 37, color: "#3B8BFF", chapter: "04 · Battles", headline: "Beat your mates.", sub: "1 day to 30 days. Most minutes locked in wins.", screen: "battle.mp4",
     footage: "08-library-rivals.mp4", shot: "You and a mate at the library, glancing at each other's phones",
-    vo: "Challenge a mate, or a random rival, for a day or up to a month. Most minutes locked in wins.", sfx: [{ file: "tick.wav", mark: "pick", volume: 0.5 }, { file: "tick.wav", mark: "challenge", volume: 0.5 }] },
-  { id: 9, start: 41, end: 47, chapter: "05 · Leagues", headline: "Climb your league.", sub: "Mates, course, world. Wood to Diamond.", screen: "leagues.mp4",
-    vo: "Climb the leagues against your mates, your course and the world. Wood, all the way to Diamond.", sfx: [{ file: "rise.wav", at: 3.2, volume: 0.6 }] },
-  { id: 10, start: 47, end: 53, chapter: "06 · Planner", headline: "Your day, sorted.", sub: "Today's tasks, colour-coded deadlines. Unfinished stuff rolls over.", screen: "plan.mp4",
-    vo: "It's a planner too. Today's tasks, deadlines colour-coded, and anything unfinished rolls over.", sfx: [{ file: "tick.wav", mark: "tick", volume: 0.5 }, { file: "tick.wav", mark: "tick2", volume: 0.5 }] },
-  { id: 11, start: 53, end: 60, chapter: "07 · AI coach", headline: "Tell it your exam.", sub: "The AI coach turns it into a day-by-day plan.", screen: "coach.mp4",
-    vo: "Stuck? Tell the AI coach about your exam, and it builds your plan, day by day.", sfx: [{ file: "tick.wav", mark: "add", volume: 0.6 }] },
-  { id: 12, start: 60, end: 64.5, headline: "One app. Two sides.",
-    vo: "Compete with your mates. Plan with the coach. All in one app.", sfx: [{ file: "rise.wav", at: 0.1, volume: 0.5 }] },
-  { id: 13, start: 64.5, end: 72, headline: "Get early access.",
-    vo: "Outstudy isn't out yet. Get early access. Link below.", sfx: [{ file: "lock-click.wav", at: 0.3 }] },
+    vo: "Challenge a mate or a random rival, for a day or a month. Most minutes locked in wins.", sfx: [{ file: "tick.wav", mark: "pick", volume: 0.5 }, { file: "tick.wav", mark: "challenge", volume: 0.5 }] },
+  { id: 9, start: 37, end: 43, color: "#34D07F", chapter: "05 · Leagues", headline: "Climb your league.", sub: "Mates, course, world. Wood to Diamond.", screen: "leagues.mp4",
+    vo: "Climb the leagues against your mates, your course and the world.", sfx: [{ file: "rise.wav", at: 2.6, volume: 0.5 }] },
+  { id: 10, start: 43, end: 49, color: "#2FD3C7", chapter: "06 · Planner", headline: "Your day, sorted.", sub: "Tick off today's tasks. Deadlines colour-coded by how close they are.", screen: "plan.mp4",
+    vo: "It's a planner too. Tick off today's tasks, with deadlines colour-coded by how close they are.", sfx: [{ file: "tick.wav", mark: "tick", volume: 0.5 }, { file: "tick.wav", mark: "tick2", volume: 0.5 }, { file: "tick.wav", mark: "tick3", volume: 0.5 }] },
+  { id: 11, start: 49, end: 56, color: "#A774FF", chapter: "07 · AI coach", headline: "Tell it your exam.", sub: "The AI coach turns it into a day-by-day plan.", screen: "coach.mp4",
+    vo: "Tell the AI coach about your exam, and it builds your plan, day by day.", sfx: [{ file: "tick.wav", mark: "add", volume: 0.6 }] },
+  { id: 12, start: 56, end: 60, color: "#FF3B30", headline: "One app. Two sides.",
+    vo: "Compete with your mates. Plan with the coach. One app.", sfx: [] },
+  { id: 13, start: 60, end: 66, color: "#FF3B30", headline: "Get early access.",
+    vo: "Outstudy isn't out yet. Get early access at the link.", sfx: [{ file: "lock-click.wav", at: 0.3 }] },
 ];
 
 export const beat = (id: BeatId) => BEATS.find((b) => b.id === id)!;
@@ -91,13 +95,17 @@ export const CUTS: Record<string, CutItem[]> = {
   Master: BEATS.map((b) => ({ id: b.id, seconds: +(b.end - b.start).toFixed(2) })),
   // TikTok and Reels: hook, meet Outstudy, lock in, zero, points, battles, ask
   Cut30: [
-    { id: 1, seconds: 3 }, { id: 3, seconds: 2.5 }, { id: 5, seconds: 5, cueAt: 0.5 }, { id: 6, seconds: 3 },
-    { id: 7, seconds: 5.5, cueAt: 0.6 }, { id: 8, seconds: 5.5 }, { id: 13, seconds: 5.5 },
+    { id: 1, seconds: 3 }, { id: 3, seconds: 2 }, { id: 5, seconds: 5, cueAt: 0.5 }, { id: 6, seconds: 3 },
+    { id: 7, seconds: 6, cueAt: 0.6 }, { id: 8, seconds: 5 }, { id: 13, seconds: 6 },
   ],
   // YouTube Shorts: opens right on the red 0 as the hook, then lock in, points, battles, AI coach, ask
   Shorts30: [
-    { id: 6, seconds: 3, cueAt: 0.3 }, { id: 5, seconds: 5, cueAt: 0.5 }, { id: 7, seconds: 5.5, cueAt: 0.6 },
-    { id: 8, seconds: 5.5 }, { id: 11, seconds: 5.5, cueAt: 0.2 }, { id: 13, seconds: 5.5 },
+    { id: 6, seconds: 3, cueAt: 0.3 }, { id: 5, seconds: 5, cueAt: 0.5 }, { id: 7, seconds: 6, cueAt: 0.6 },
+    { id: 8, seconds: 5 }, { id: 11, seconds: 5, cueAt: 0.2 }, { id: 13, seconds: 6 },
+  ],
+  // 15 s ad: the zero hook, lock in, battles, ask (short ads keep the most viewers to the end)
+  Cut15: [
+    { id: 6, seconds: 3, cueAt: 0.3 }, { id: 5, seconds: 4, cueAt: 0.4 }, { id: 8, seconds: 4, cueAt: 0.1 }, { id: 13, seconds: 4 },
   ],
 };
 

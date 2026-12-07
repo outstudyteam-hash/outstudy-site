@@ -10,7 +10,7 @@ Film on your phone: vertical (9:16), 1080p or better, daylight, phone on somethi
 | `thumbnail.jpg` (optional) | Any strong photo for the left side of the YouTube thumbnail (otherwise the logo shows) | |
 
 Voiceover (clip-on mic, quiet room), either:
-- `voiceover.wav`: one 72-second take that follows the timings in `src/script.ts` (read the `vo` lines), or
+- `voiceover.wav`: one 66-second take that follows the timings in `src/script.ts` (read the `vo` lines), or
 - `vo-01.wav` ... `vo-13.wav`: one file per beat (each starts at the start of its beat).
 
 Then run `npm run render:all` again. Missing files show a "DROP ... HERE" placeholder instead of breaking the render.

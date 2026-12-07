@@ -144,6 +144,11 @@ h1 .r{color:var(--red)}
 .badge{width:44px;height:44px;flex:none}
 .task{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:10px;background:var(--s2);border:1px solid var(--line);margin-bottom:5px;font-size:13px;font-weight:500;cursor:pointer}
 .task input{width:18px;height:18px;accent-color:var(--red);margin:0;flex:none}
+.today{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+.tbar{height:6px;border-radius:9px;background:var(--s2);margin-bottom:12px;overflow:hidden}.tbar i{display:block;height:100%;width:0;background:var(--green);border-radius:9px;transition:width .4s ease}
+.task.done span:not(.tag){color:var(--mut);text-decoration:line-through;text-decoration-color:var(--mut)}.task.done input{accent-color:var(--green)}
+.dl{display:flex;gap:10px;align-items:center;padding:9px 10px 9px 12px;border-radius:10px;background:var(--s2);border:1px solid var(--line);border-left-width:4px;margin-bottom:5px;font-size:13px;font-weight:500}
+.dl.r{border-left-color:var(--red)}.dl.a{border-left-color:var(--gold)}.dl.g{border-left-color:var(--green)}
 .tag{font-size:10.5px;font-weight:600;border-radius:6px;padding:2px 7px;white-space:nowrap;margin-left:auto}
 .tag.r{background:rgba(255,59,48,.15);color:#FF7A72}.tag.a{background:rgba(245,196,81,.14);color:var(--gold)}.tag.g{background:rgba(52,208,127,.14);color:var(--green)}.tag.b{background:rgba(59,139,255,.15);color:#8DB9FF}
 .bub{border-radius:14px;padding:9px 11px;margin-bottom:8px;font-size:12.5px;line-height:1.45;max-width:90%}
@@ -270,7 +275,7 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
               <div class="top">
                 <div><div class="n"><i style="background:var(--red)"></i>You</div><div class="s" id="meScore">6h 10m</div></div>
                 <div class="x">VS</div>
-                <div style="text-align:right"><div class="n"><i style="background:var(--blue)"></i>Sean</div><div class="s">5h 40m</div></div>
+                <div style="text-align:right"><div class="n"><i style="background:var(--blue)"></i>Mark</div><div class="s">5h 40m</div></div>
               </div>
               <div class="split"><i id="split" style="width:52%"></i><u></u></div>
               <div class="meta" id="vsMeta">7-day battle · 3 days left · you're 0h 30m ahead</div>
@@ -296,7 +301,7 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
               <div class="top">
                 <div><div class="n"><i style="background:var(--red)"></i>You</div><div class="s">6h 10m</div></div>
                 <div class="x">VS</div>
-                <div style="text-align:right"><div class="n"><i style="background:var(--blue)"></i>Sean</div><div class="s">5h 40m</div></div>
+                <div style="text-align:right"><div class="n"><i style="background:var(--blue)"></i>Mark</div><div class="s">5h 40m</div></div>
               </div>
               <div class="split"><i style="width:52%"></i><u></u></div>
               <div class="meta">Live · 3 days left</div>
@@ -320,20 +325,20 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
           </div>
 
           <div class="view" id="v-plan" role="tabpanel" aria-labelledby="t-plan">
-            <p class="vt" style="margin-bottom:4px">Today</p>
-            <p class="k" style="margin:0 0 10px">1 task rolled over from yesterday.</p>
+            <div class="today"><p class="vt" style="margin:0">Today</p><span class="k" id="taskCount">0 of 4 done</span></div>
+            <div class="tbar"><i id="taskBar"></i></div>
             <div id="tasks"></div>
             <p class="vt" style="font-size:16px;margin:14px 0 8px">Deadlines</p>
-            <div class="task"><span>Stats assignment</span><span class="tag r">2 days</span></div>
-            <div class="task"><span>Marketing essay</span><span class="tag a">6 days</span></div>
-            <div class="task"><span>Accounting exam</span><span class="tag g">14 days</span></div>
+            <div class="dl r"><span>Stats assignment</span><span class="tag r">2 days</span></div>
+            <div class="dl a"><span>Marketing essay</span><span class="tag a">6 days</span></div>
+            <div class="dl g"><span>Accounting exam</span><span class="tag g">14 days</span></div>
           </div>
 
           <div class="view" id="v-coach" role="tabpanel" aria-labelledby="t-coach">
             <p class="vt">AI coach</p>
             <div class="bub u">Stats exam on 20 Dec. I've done nothing. Help.</div>
             <div class="bub a"><div class="ai">✦ Coach</div>14 days is enough. Here's the plan:<ol><li>Days 1–5: one topic a day, 2 × 50 min</li><li>Days 6–10: past papers, 90 min</li><li>Days 11–14: weak spots + one mock</li></ol></div>
-            <div class="bub a" id="coachMore" style="display:none"><div class="ai">✦ Coach</div>Added to your plan. First lock-in: 50 min on probability, today at 4pm. Sean's ahead by 30 min this week, so this one counts.</div>
+            <div class="bub a" id="coachMore" style="display:none"><div class="ai">✦ Coach</div>Added to your plan. First lock-in: 50 min on probability, today at 4pm. Mark's ahead by 30 min this week, so this one counts.</div>
             <button class="btn sm" style="width:100%" id="coachAdd">Add to my plan</button>
           </div>
 
@@ -645,7 +650,7 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
     show("resWrap");
     $("#resBig").textContent = done ? "+" + plan : "0";
     $("#resBig").className = "result " + (done ? "win" : "zero");
-    $("#resTxt").textContent = done ? "Locked in for " + plan + " min. +" + plan + " points, and further ahead of Sean." : "You quit early, so that session scores zero. Sean says thanks.";
+    $("#resTxt").textContent = done ? "Locked in for " + plan + " min. +" + plan + " points, and further ahead of Mark." : "You quit early, so that session scores zero. Mark says thanks.";
     $("#endBtn").textContent = "Back"; $("#endBtn").dataset.back = "1";
     today += mins; me += mins; pts += mins;
     $("#todayMin").textContent = fmt(today); $("#meScore").textContent = fmt(me);
@@ -677,7 +682,7 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
   });
 
   const boards = {
-    friends: [["Sean", 340], ["You", 370, 1], ["Aoife", 315], ["Cian", 290], ["Niamh", 240]],
+    friends: [["Mark", 340], ["You", 370, 1], ["Emma", 315], ["Jake", 290], ["Sophie", 240]],
     college: [["Business", 18420], ["Law", 17310], ["Engineering", 16050], ["Medicine", 15880], ["Arts", 14200]],
     world: [["Priya, India", 9140], ["Tom, UK", 8710], ["Lucía, Spain", 8395], ["Ken, Japan", 8020], ["Ama, Ghana", 7860]]
   };
@@ -702,7 +707,11 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
   tasks.forEach(t => {
     const row = document.createElement("label"); row.className = "task";
     const cb = document.createElement("input"); cb.type = "checkbox";
-    cb.addEventListener("change", () => { track("demo-task-tick"); if (cb.checked) pop("Done"); });
+    cb.addEventListener("change", () => {
+      track("demo-task-tick"); row.classList.toggle("done", cb.checked);
+      const n = $$("#tasks input:checked").length;
+      $("#taskCount").textContent = n + " of " + tasks.length + " done"; $("#taskBar").style.width = (100 * n / tasks.length) + "%";
+    });
     const sp = document.createElement("span"); sp.textContent = t[0];
     const tg = document.createElement("span"); tg.className = "tag " + t[2]; tg.textContent = t[1];
     row.append(cb, sp, tg); $("#tasks").appendChild(row);

@@ -159,8 +159,9 @@ await record("leagues", async (p, mark, tap) => {
 });
 await record("plan", async (p, mark, tap) => {
   await wait(700); await tap(".tabs button[data-v='plan']", "tab"); await shown(p, "#v-plan.on");
-  await wait(1800); await tap("#tasks label:nth-child(1) input", "tick");
-  await wait(1100); await tap("#tasks label:nth-child(2) input", "tick2");
+  await wait(1500); await tap("#tasks label:nth-child(1) input", "tick");
+  await wait(1000); await tap("#tasks label:nth-child(2) input", "tick2");
+  await wait(1000); await tap("#tasks label:nth-child(3) input", "tick3");
   await wait(2600);
 });
 await record("coach", async (p, mark, tap) => {

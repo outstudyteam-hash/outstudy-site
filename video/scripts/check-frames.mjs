@@ -7,10 +7,10 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const out = path.resolve(root, "../checks/video");
 fs.mkdirSync(out, { recursive: true });
-const times = [2, 9, 13, 19, 24, 30, 37, 45, 57, 68];
+const times = [1, 5, 8, 11, 16, 21, 27, 34, 40, 46, 53, 58, 63];
 const files = { Master916: "outstudy-master-916.mp4", Master169: "outstudy-master-169.mp4", Cut30: "outstudy-cut30.mp4", Shorts30: "outstudy-shorts30.mp4",
   Master916NoFootage: "outstudy-master-916-nofootage.mp4", Master169NoFootage: "outstudy-master-169-nofootage.mp4",
-  Cut30NoFootage: "outstudy-cut30-nofootage.mp4", Shorts30NoFootage: "outstudy-shorts30-nofootage.mp4" };
+  Cut30NoFootage: "outstudy-cut30-nofootage.mp4", Shorts30NoFootage: "outstudy-shorts30-nofootage.mp4", Cut15: "outstudy-cut15.mp4" };
 for (const [c, f] of Object.entries(files)) {
   const src = path.join(root, "out", f);
   if (!fs.existsSync(src)) { console.log("skip", c, "(not rendered)"); continue; }

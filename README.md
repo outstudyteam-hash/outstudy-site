@@ -5,7 +5,7 @@ The website measures real interest; the video explains the idea. No fake users, 
 
 ```
 site/      landing page + playable demo (single index.html, no build step), privacy page, 404, share image, fonts
-video/     Remotion project: 72 s explainer (9:16 and 16:9), 30 s cuts, thumbnails, with and without filmed footage
+video/     Remotion project: 66 s explainer (9:16 and 16:9), 30 s and 15 s cuts, original score, thumbnails, with and without filmed footage
 checks/    site and video check scripts and their screenshots
 reference/ the approved design, logo and caption file this was built from
 .github/   GitHub Actions: runs the site checks on every push, then publishes the site to GitHub Pages
@@ -84,17 +84,22 @@ npm run check           # saves check frames into ../checks/video/
 
 | File | Use |
 |---|---|
-| `outstudy-master-916.mp4` | TikTok, Reels, LinkedIn (72 s) |
+| `outstudy-master-916.mp4` | TikTok, Reels, LinkedIn (66 s) |
 | `outstudy-master-169.mp4` | YouTube main. Upload `outstudy-master.srt` as the captions |
 | `outstudy-cut30.mp4` | TikTok/Reels 30 s: hook, lock in, zero, points, battles, sign-up |
 | `outstudy-shorts30.mp4` | YouTube Shorts 30 s: opens on the red 0 |
+| `outstudy-cut15.mp4` | 15 s ad: the zero hook, lock in, battles, sign-up |
 | `*-nofootage.mp4` | The same four, with animated scenes in place of the three filmed clips: postable now |
 | `outstudy-thumbnail.png` | YouTube thumbnail (uses `public/footage/thumbnail.jpg` if you add one, otherwise the logo) |
 
-**Structure (72 s):** hook (0–3.5), the problem (3.5–7.5), meet Outstudy (7.5–11), the home screen, then one chapter per feature:
+**Structure (66 s):** hook (0–3), the problem (3–7), meet Outstudy (7–9), the home screen, then one chapter per feature:
 01 Lock in, 02 The rule (quit early = zero), 03 Points, 04 Battles, 05 Leagues, 06 Planner, 07 AI coach; a recap (Compete / Plan) and the sign-up.
 Every scene has a chapter label, a headline and one plain line that explains it. The text has its own area (top in 9:16, left in 16:9)
-and never sits on the phone. No names and no founder scene.
+and never sits on the phone. Each feature has its own colour and a 7-step progress bar shows where you are.
+No names and no founder scene. Why it's built this way, with sources: `video/RESEARCH.md`.
+
+**Music:** an original score composed in code for each cut (`npm run music`, also part of `render:all`), so there's nothing to license.
+To use a different track, put it at `video/public/music/bed.mp3`.
 
 - Shot list, on-screen text, timings, voiceover lines and sounds: `src/script.ts` (one source of truth). Record the voiceover from the `vo`
   lines there; `npm run prepare-assets` writes `out/outstudy-master.srt` from the same lines.

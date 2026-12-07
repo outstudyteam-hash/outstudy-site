@@ -12,7 +12,7 @@ export const ScoreBar: React.FC<{ width: number; you?: string; rival?: string; s
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
         <div><div style={{ color: C.mut, font: `600 ${24 * u}px ${F.body}`, letterSpacing: ".1em" }}>■ YOU</div><div style={{ font: `800 ${64 * u}px ${F.head}`, color: C.txt, fontVariantNumeric: "tabular-nums" }}>{you}</div></div>
         <div style={{ color: C.mut, font: `700 ${26 * u}px ${F.body}`, paddingBottom: 14 * u }}>VS</div>
-        <div style={{ textAlign: "right" }}><div style={{ color: C.mut, font: `600 ${24 * u}px ${F.body}`, letterSpacing: ".1em" }}>SEAN ■</div><div style={{ font: `800 ${64 * u}px ${F.head}`, color: C.txt, fontVariantNumeric: "tabular-nums" }}>{rival}</div></div>
+        <div style={{ textAlign: "right" }}><div style={{ color: C.mut, font: `600 ${24 * u}px ${F.body}`, letterSpacing: ".1em" }}>MARK ■</div><div style={{ font: `800 ${64 * u}px ${F.head}`, color: C.txt, fontVariantNumeric: "tabular-nums" }}>{rival}</div></div>
       </div>
       <div style={{ display: "flex", gap: 4 * u, height: 14 * u, marginTop: 18 * u, borderRadius: 8 * u, overflow: "hidden" }}>
         <div style={{ width: `${s * 100}%`, background: C.red }} /><div style={{ flex: 1, background: C.blue }} />

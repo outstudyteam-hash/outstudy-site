@@ -7,18 +7,20 @@ import { BEATS, CutItem, FPS, beat } from "./script";
 // noFootage: text visuals stand in for the three filmed clips (postable before anything is filmed).
 // No captions are burned in: every scene already carries its headline and one explaining line, and
 // out/outstudy-master.srt (from the voiceover lines) is for YouTube's caption upload.
-export type VideoProps = { cut: CutItem[]; landscape: boolean; siteUrl?: string; noFootage?: boolean };
+// track: which score to play (public/music/score-<track>.wav, composed for this cut by scripts/make-music.py).
+// A music/bed.mp3 you add yourself (e.g. from TikTok's Commercial Music Library) replaces it in every cut.
+export type VideoProps = { cut: CutItem[]; landscape: boolean; siteUrl?: string; noFootage?: boolean; track?: string };
 
 const pad2 = (n: number) => String(n).padStart(2, "0");
 
-export const OutstudyVideo: React.FC<VideoProps> = ({ cut, landscape, siteUrl, noFootage = false }) => {
+export const OutstudyVideo: React.FC<VideoProps> = ({ cut, landscape, siteUrl, noFootage = false, track = "master" }) => {
   let at = 0;
   const items = cut.map((c) => { const from = at; const frames = Math.round(c.seconds * FPS); at += frames; return { ...c, from, frames }; });
   const total = at;
   const fullVo = has("footage/voiceover.wav");
   const anyVo = fullVo || BEATS.some((b) => has(`footage/vo-${pad2(b.id)}.wav`));
   const isMaster = cut.length === BEATS.length && cut.every((c, i) => c.id === BEATS[i].id && c.seconds === +(BEATS[i].end - BEATS[i].start).toFixed(2));
-  const music = has("music/bed.mp3") ? "music/bed.mp3" : has("sfx/bed-placeholder.wav") ? "sfx/bed-placeholder.wav" : null;
+  const music = has("music/bed.mp3") ? "music/bed.mp3" : has(`music/score-${track}.wav`) ? `music/score-${track}.wav` : has("sfx/bed-placeholder.wav") ? "sfx/bed-placeholder.wav" : null;
   const end = items.find((i) => i.id === 13);
 
   return (
@@ -45,10 +47,10 @@ export const OutstudyVideo: React.FC<VideoProps> = ({ cut, landscape, siteUrl, n
       {music ? (
         <Audio src={staticFile(music)} loop={duration(music) * FPS < total}
           volume={(f) => {
-            const v = anyVo ? 0.16 : 0.32;
-            const fadeIn = interpolate(f, [0, 8], [0, 1], { extrapolateRight: "clamp" });
-            const fadeOut = interpolate(f, [total - 30, total], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-            return v * fadeIn * fadeOut * (end && f >= end.from ? 0.8 : 1);
+            const v = anyVo ? 0.14 : 0.42;
+            const fadeIn = interpolate(f, [0, 2], [0, 1], { extrapolateRight: "clamp" });
+            const fadeOut = interpolate(f, [total - 12, total], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+            return v * fadeIn * fadeOut;
           }} />
       ) : null}
     </AbsoluteFill>

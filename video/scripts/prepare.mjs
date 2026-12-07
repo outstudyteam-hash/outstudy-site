@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { BEATS, voChunks } from "../src/script.ts";
+import { BEATS, CUTS, voChunks } from "../src/script.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const pub = path.join(root, "public");
@@ -33,8 +33,12 @@ const srt = BEATS.flatMap((b) => voChunks(b).map((c) => `${++n}\n${ts(b.start + 
 fs.mkdirSync(path.join(root, "out"), { recursive: true });
 fs.writeFileSync(path.join(root, "out/outstudy-master.srt"), srt);
 
-const want = ["footage/01-phone-grab.mp4", "footage/02-face-down.mp4", "footage/08-library-rivals.mp4", "music/bed.mp3"];
+const want = ["footage/01-phone-grab.mp4", "footage/02-face-down.mp4", "footage/08-library-rivals.mp4"];
 const missing = want.filter(w => !files[w]);
 const vo = files["footage/voiceover.wav"] ? "voiceover.wav" : Object.keys(files).filter(f => /footage\/vo-\d\d\.wav$/.test(f)).length + " per-beat vo files";
 console.log(`assets: ${Object.keys(files).length} files, voiceover: ${vo}. SRT written (${n} cues).`);
 if (missing.length) console.log("placeholders will show for: " + missing.join(", "));
+
+// Cut structure for the music generator (scripts/make-music.py)
+
+fs.writeFileSync(path.join(root, "scripts/.cuts.json"), JSON.stringify(CUTS));

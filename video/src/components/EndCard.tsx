@@ -20,7 +20,7 @@ export const EndCard: React.FC<{ siteUrl?: string; landscape?: boolean }> = ({ s
         </div>
         <div style={{ opacity: o(8), background: C.red, color: "#fff", font: `700 ${56 * k}px ${F.body}`, padding: `${30 * k}px ${64 * k}px`, borderRadius: 24 * k,
           boxShadow: "0 20px 60px rgba(255,59,48,.35)", letterSpacing: "-0.01em" }}>Get early access</div>
-        <div style={{ opacity: o(14), font: `600 ${44 * k}px ${F.body}`, color: C.txt }}>{siteUrl || "Link below"}</div>
+        <div style={{ opacity: o(14), font: `600 ${44 * k}px ${F.body}`, color: C.txt }}>{siteUrl || (landscape ? "Link below" : "Link in bio")}</div>
         <div style={{ opacity: o(20), display: "flex", alignItems: "center", gap: 14, font: `600 ${30 * k}px ${F.body}`, color: C.mut,
           border: `2px solid ${C.line}`, borderRadius: 999, padding: `${10 * k}px ${26 * k}px`, background: C.s1 }}>
           <span style={{ width: 14 * k, height: 14 * k, borderRadius: 99, background: C.green, display: "inline-block" }} />Not out yet · iPhone and Android

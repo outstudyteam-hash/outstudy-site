@@ -13,16 +13,19 @@ export const RemotionRoot: React.FC = () => (
     {SETS.map(([suffix, noFootage]) => (
       <React.Fragment key={suffix || "footage"}>
         <Composition id={"Master916" + suffix} component={OutstudyVideo} width={1080} height={1920} fps={FPS} durationInFrames={cutFrames(CUTS.Master)}
-          defaultProps={{ cut: CUTS.Master, landscape: false, siteUrl: SITE_URL, noFootage } satisfies VideoProps} />
+          defaultProps={{ cut: CUTS.Master, landscape: false, siteUrl: SITE_URL, noFootage, track: "master" } satisfies VideoProps} />
         {/* YouTube: upload out/outstudy-master.srt as captions */}
         <Composition id={"Master169" + suffix} component={OutstudyVideo} width={1920} height={1080} fps={FPS} durationInFrames={cutFrames(CUTS.Master)}
-          defaultProps={{ cut: CUTS.Master, landscape: true, siteUrl: SITE_URL, noFootage } satisfies VideoProps} />
+          defaultProps={{ cut: CUTS.Master, landscape: true, siteUrl: SITE_URL, noFootage, track: "master" } satisfies VideoProps} />
         <Composition id={"Cut30" + suffix} component={OutstudyVideo} width={1080} height={1920} fps={FPS} durationInFrames={cutFrames(CUTS.Cut30)}
-          defaultProps={{ cut: CUTS.Cut30, landscape: false, siteUrl: SITE_URL, noFootage } satisfies VideoProps} />
+          defaultProps={{ cut: CUTS.Cut30, landscape: false, siteUrl: SITE_URL, noFootage, track: "cut30" } satisfies VideoProps} />
         <Composition id={"Shorts30" + suffix} component={OutstudyVideo} width={1080} height={1920} fps={FPS} durationInFrames={cutFrames(CUTS.Shorts30)}
-          defaultProps={{ cut: CUTS.Shorts30, landscape: false, siteUrl: SITE_URL, noFootage } satisfies VideoProps} />
+          defaultProps={{ cut: CUTS.Shorts30, landscape: false, siteUrl: SITE_URL, noFootage, track: "shorts30" } satisfies VideoProps} />
         <Still id={"Thumbnail" + suffix} component={Thumbnail} width={1280} height={720} defaultProps={{ noFootage }} />
       </React.Fragment>
     ))}
+    {/* 15 s ad (no filmed clips in it, so one version) */}
+    <Composition id="Cut15" component={OutstudyVideo} width={1080} height={1920} fps={FPS} durationInFrames={cutFrames(CUTS.Cut15)}
+      defaultProps={{ cut: CUTS.Cut15, landscape: false, siteUrl: SITE_URL, noFootage: true, track: "cut15" } satisfies VideoProps} />
   </>
 );
