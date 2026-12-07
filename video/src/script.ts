@@ -45,7 +45,7 @@ export const BEATS: Beat[] = [
   { id: 6, start: 19, end: 23, color: "#FF8A1F", chapter: "02 · The rule", headline: "Quit early = zero.", sub: "All or nothing. No half sessions.", screen: "zero.mp4",
     vo: "But quit early, and the whole session scores zero.", voShort: "Quit early? You score zero.", sfx: [{ file: "low-hit.wav", mark: "zero" }] },
   { id: 7, start: 23, end: 30, color: "#F5C451", chapter: "03 · Points", headline: "Study time = points.", sub: "Every minute you study earns a point. Spend points to unlock an app for 15 min.", screen: "points.mp4",
-    vo: "Every minute you study earns a point. Spend points to unlock TikTok for fifteen minutes.", voShort: "Every minute earns a point. Spend them on screen time.", sfx: [{ file: "coin.wav", mark: "result" }, { file: "coin.wav", mark: "unlock", volume: 0.6 }] },
+    vo: "Every minute you study earns a point. Spend points to unlock TikTok for fifteen minutes.", voShort: "Every minute earns a point. Spend them on screen time.", sfx: [{ file: "coin.wav", mark: "result" }, { file: "tick.wav", mark: "unlock", volume: 0.5 }, { file: "coin.wav", mark: "spend", volume: 0.7 }] },
   { id: 8, start: 30, end: 37, color: "#3B8BFF", chapter: "04 · Study battles", headline: "Study battles.", sub: "Challenge a friend. Whoever studies more in 1 to 30 days wins.", screen: "battle.mp4",
     footage: "08-library-rivals.mp4", shot: "You and a friend at the library, glancing at each other's phones",
     vo: "Then challenge a friend to a study battle. Whoever studies more, wins.", voShort: "Challenge a friend. Most study wins.", sfx: [{ file: "tick.wav", mark: "pick", volume: 0.5 }, { file: "tick.wav", mark: "challenge", volume: 0.5 }] },
@@ -77,11 +77,11 @@ export const SCREENS: Record<string, ScreenCue> = {
     { mark: "pick", dt: -0.6, scale: 1.4, fx: 0.5, fy: 0.5 }, { mark: "start", dt: 0.3, scale: 1, fx: 0.5, fy: 0.5 }, { mark: "timer", dt: 0.3, scale: 1.3, fx: 0.5, fy: 0.37 }] },
   "zero.mp4": { mark: "zero", at: 1.0, zooms: [{ mark: "zero", dt: 0, scale: 1.75, fx: 0.5, fy: 0.41, ramp: 0.17 }] },
   "points.mp4": { mark: "result", at: 1.3, zooms: [
-    { at: 0, scale: 1.3, fx: 0.5, fy: 0.42 }, { mark: "home", dt: -0.1, scale: 1.4, fx: 0.5, fy: 0.1 }, { mark: "unlock", dt: -0.7, scale: 1.5, fx: 0.5, fy: 0.7 }] },
+    { at: 0, scale: 1.3, fx: 0.5, fy: 0.42 }, { mark: "home", dt: -0.1, scale: 1.4, fx: 0.5, fy: 0.1 }, { mark: "unlock", dt: -0.6, scale: 1.45, fx: 0.5, fy: 0.74 }] },
   "battle.mp4": { mark: "home", at: 0.3, zooms: [
     { at: 0, scale: 1.5, fx: 0.5, fy: 0.22 }, { mark: "tab", dt: 0.1, scale: 1, fx: 0.5, fy: 0.5 }, { mark: "pick", dt: -0.5, scale: 1.4, fx: 0.5, fy: 0.38 }, { mark: "challenge", dt: 0.3, scale: 1.3, fx: 0.5, fy: 0.45 }] },
   "leagues.mp4": { mark: "tab", at: 0.3, zooms: [
-    { mark: "tab", dt: 0.4, scale: 1.4, fx: 0.5, fy: 0.15 }, { mark: "courses", dt: -0.4, scale: 1.25, fx: 0.5, fy: 0.45 }] },
+    { mark: "tab", dt: 0.4, scale: 1.4, fx: 0.5, fy: 0.15 }, { mark: "majors", dt: -0.4, scale: 1.25, fx: 0.5, fy: 0.45 }] },
   "plan.mp4": { mark: "tab", at: 0.3, zooms: [
     { mark: "tab", dt: 0.3, scale: 1.4, fx: 0.5, fy: 0.22 }, { mark: "tick2", dt: 0.9, scale: 1.35, fx: 0.5, fy: 0.5 }] },
   "coach.mp4": { mark: "tab", at: 0.3, zooms: [
@@ -106,7 +106,7 @@ export const CUTS: Record<string, CutItem[]> = {
   ],
   // 15 s ad: what it is, lock in, points = screen time, study battles, ask (short ads keep the most viewers to the end)
   Cut15: [
-    { id: 3, seconds: 2 }, { id: 5, seconds: 3, cueAt: 0.3 }, { id: 7, seconds: 4, cueAt: 0.4 }, { id: 8, seconds: 3, cueAt: 0.1 }, { id: 13, seconds: 3 },
+    { id: 3, seconds: 2 }, { id: 5, seconds: 3, cueAt: 0.3 }, { id: 7, seconds: 4, cueAt: -0.7 }, { id: 8, seconds: 3, cueAt: 0.1 }, { id: 13, seconds: 3 },
   ],
 };
 

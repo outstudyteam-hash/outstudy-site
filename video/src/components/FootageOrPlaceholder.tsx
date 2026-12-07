@@ -9,7 +9,7 @@ export const FootageOrPlaceholder: React.FC<{ file: string; shot: string; landsc
   if (has(rel)) {
     const v = <OffthreadVideo src={staticFile(rel)} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} />;
     if (!landscape) return <AbsoluteFill>{v}</AbsoluteFill>;
-    // 16:9: vertical clip centred, blurred copy behind
+    // 16:9: vertical clip centered, blurred copy behind
     return (
       <AbsoluteFill style={{ background: C.bg }}>
         <AbsoluteFill style={{ filter: "blur(40px) brightness(.45)", transform: "scale(1.15)" }}>{v}</AbsoluteFill>

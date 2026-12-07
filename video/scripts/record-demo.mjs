@@ -139,10 +139,12 @@ await record("points", async (p, mark, tap) => {
   await shown(p, "#timerWrap[style*='flex']"); await wait(1300);
   await p.clock.runFor(15000); // skip the rest of the 25 min (the demo runs at 120x)
   await p.waitForFunction(() => document.querySelector("#resBig").textContent.trim() === "+25"); mark("result");
-  await wait(2200);
-  await tap("#endBtn"); await shown(p, "#v-home.on"); mark("home"); await wait(1800);
-  await tap("#apps .app:nth-child(1) button", "unlock"); await p.waitForFunction(() => document.querySelector("#apps .app button").textContent === "Open");
-  await wait(2600);
+  await wait(1300);
+  await tap("#endBtn"); await shown(p, "#v-home.on"); mark("home"); await wait(900);
+  // Spending points: tap Unlock, the sheet shows your points, the cost and what's left, then tap Spend.
+  await tap("#apps .app:nth-child(1) button", "unlock"); await shown(p, "#sheet.on");
+  await wait(1100); await tap("#shGo", "spend"); await p.waitForFunction(() => document.querySelector("#apps .app button").textContent.startsWith("Open"));
+  await wait(2400);
 });
 await record("battle", async (p, mark, tap) => {
   await wait(1800); mark("home");
@@ -153,7 +155,7 @@ await record("battle", async (p, mark, tap) => {
 });
 await record("leagues", async (p, mark, tap) => {
   await wait(700); await tap(".tabs button[data-v='ranks']", "tab"); await shown(p, "#v-ranks.on");
-  await wait(2000); await tap("[data-lb='college']", "courses");
+  await wait(2000); await tap("[data-lb='college']", "majors");
   await wait(2000); await tap("[data-lb='world']", "world");
   await wait(2400);
 });

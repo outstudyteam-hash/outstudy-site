@@ -21,13 +21,14 @@ export type SceneProps = {
   siteUrl?: string;
 };
 
-// The "visual" area: below the text in 9:16 (clear of the bottom 380px of TikTok/Reels UI), right of it in 16:9.
-const VISUAL_916: React.CSSProperties = { position: "absolute", left: 0, right: 0, top: 500, height: 1050, display: "flex", justifyContent: "center", alignItems: "flex-start" };
+// The "visual" area: below the text in 9:16, right of it in 16:9. The phone is big on purpose: only its tab bar dips into
+// the bottom strip where TikTok/Reels put their caption, and the caption sits on the left, clear of the centered phone.
+const VISUAL_916: React.CSSProperties = { position: "absolute", left: 0, right: 0, top: 460, height: 1460, display: "flex", justifyContent: "center", alignItems: "flex-start" };
 const VISUAL_169: React.CSSProperties = { position: "absolute", left: 1040, right: 0, top: 0, bottom: 0, display: "flex", justifyContent: "center", alignItems: "center" };
-const PHONE_W = { portrait: 480, landscape: 400 };
+const PHONE_W = { portrait: 580, landscape: 460 };
 
 const Visual: React.FC<{ landscape: boolean; children: React.ReactNode; top?: number }> = ({ landscape, children, top }) => (
-  <div style={landscape ? VISUAL_169 : top ? { ...VISUAL_916, top, height: 1550 - top } : VISUAL_916}>{children}</div>
+  <div style={landscape ? VISUAL_169 : top ? { ...VISUAL_916, top, height: 1920 - top } : VISUAL_916}>{children}</div>
 );
 
 // A filmed clip in a rounded 9:16 card (or a labelled placeholder until it's filmed).
@@ -136,7 +137,7 @@ const Battles: React.FC<SceneProps> = (p) => {
 
 // 9. Ranked: the shields light up under the headline.
 const Leagues: React.FC<SceneProps> = (p) => (
-  <Feature {...p} id={9} top={660} phoneW={400} extra={<div style={{ marginTop: 10 }}><ShieldRow width={p.landscape ? 760 : 840} delay={24} /></div>} />
+  <Feature {...p} id={9} top={640} phoneW={480} extra={<div style={{ marginTop: 10 }}><ShieldRow width={p.landscape ? 760 : 840} delay={24} /></div>} />
 );
 
 // 12. Recap: Compete and Plan, side by side.
@@ -206,7 +207,7 @@ const PointsRule: React.FC<{ landscape: boolean }> = ({ landscape }) => {
 export const SCENES: Record<BeatId, React.FC<SceneProps>> = {
   1: Hook, 2: Problem, 3: Intro,
   4: (p) => <Feature {...p} id={4} />, 5: (p) => <Feature {...p} id={5} />, 6: (p) => <Feature {...p} id={6} />,
-  7: (p) => <Feature {...p} id={7} top={600} phoneW={440} extra={<PointsRule landscape={p.landscape} />} />,
+  7: (p) => <Feature {...p} id={7} top={560} phoneW={520} extra={<PointsRule landscape={p.landscape} />} />,
   8: Battles, 9: Leagues,
   10: (p) => <Feature {...p} id={10} />, 11: (p) => <Feature {...p} id={11} />,
   12: Recap, 13: End,
