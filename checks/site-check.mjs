@@ -90,7 +90,7 @@ for (const [w, h, tag] of [[1440, 1000, "desktop"], [390, 844, "phone"]]) {
     await page.click(".tabs button[data-v='battles']");
     ok("demo: tabs expose aria-selected", (await page.getAttribute("#t-battles", "aria-selected")) === "true");
     await page.click("#lenChips .chip:nth-child(5)");
-    ok("demo: battle length shows a message", (await page.textContent("#battleMsg")).includes("30-day battle"));
+    ok("demo: battle length shows a message", (await page.textContent("#battleMsg")).includes("30-day study battle"));
     // Empty form ID shows a fallback, never a blank box
     ok("sign-up box has a fallback when no Tally ID", (await page.textContent("#formBox")).includes("The list opens very soon"));
     // Download never downloads
