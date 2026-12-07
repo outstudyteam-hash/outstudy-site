@@ -27,7 +27,7 @@ export const Thumbnail: React.FC<{ noFootage?: boolean }> = ({ noFootage = false
         <div style={{ font: `800 104px/0.98 ${F.head}`, letterSpacing: "-0.04em", color: C.txt }}>
           Beat your <span style={{ color: C.red }}>mates</span> at studying
         </div>
-        <div style={{ font: `600 26px ${F.body}`, color: C.mut }}>Battles · Leagues · AI coach</div>
+        <div style={{ font: `600 26px ${F.body}`, color: C.mut }}>The competitive study app</div>
       </div>
     </AbsoluteFill>
   );

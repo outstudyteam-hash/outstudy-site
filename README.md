@@ -88,12 +88,12 @@ npm run check           # saves check frames into ../checks/video/
 | `outstudy-master-169.mp4` | YouTube main. Upload `outstudy-master.srt` as the captions |
 | `outstudy-cut30.mp4` | TikTok/Reels 30 s: hook, lock in, zero, points, battles, sign-up |
 | `outstudy-shorts30.mp4` | YouTube Shorts 30 s: opens on the red 0 |
-| `outstudy-cut15.mp4` | 15 s ad: the zero hook, lock in, battles, sign-up |
+| `outstudy-cut15.mp4` | 15 s ad: "the competitive study app", lock in, points, study battles, sign-up |
 | `*-nofootage.mp4` | The same four, with animated scenes in place of the three filmed clips: postable now |
 | `outstudy-thumbnail.png` | YouTube thumbnail (uses `public/footage/thumbnail.jpg` if you add one, otherwise the logo) |
 
 **Structure (66 s):** hook (0–3), the problem (3–7), meet Outstudy (7–9), the home screen, then one chapter per feature:
-01 Lock in, 02 The rule (quit early = zero), 03 Points, 04 Battles, 05 Leagues, 06 Planner, 07 AI coach; a recap (Compete / Plan) and the sign-up.
+01 Lock in, 02 The rule (quit early = zero), 03 Points (= screen time), 04 Study battles, 05 Ranked, 06 Planner, 07 AI coach; a recap and the sign-up.
 Every scene has a chapter label, a headline and one plain line that explains it. The text has its own area (top in 9:16, left in 16:9)
 and never sits on the phone. Each feature has its own colour and a 7-step progress bar shows where you are.
 No names and no founder scene. Why it's built this way, with sources: `video/RESEARCH.md`.

@@ -89,7 +89,7 @@ export const BattleBoard: React.FC<{ width: number }> = ({ width }) => {
   const k = width / 900;
   return (
     <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 46 * k, width }}>
-      <div style={{ font: `600 ${28 * k}px ${F.body}`, color: C.red, letterSpacing: ".16em" }}>LIVE BATTLE · SAMPLE DATA</div>
+      <div style={{ font: `600 ${28 * k}px ${F.body}`, color: C.red, letterSpacing: ".16em" }}>LIVE STUDY BATTLE · SAMPLE DATA</div>
       <ScoreBar width={width} />
       <div style={{ display: "flex", gap: 18 * k }}>
         {lens.map((l, i) => (

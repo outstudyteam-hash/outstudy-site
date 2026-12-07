@@ -26,8 +26,8 @@ const VISUAL_916: React.CSSProperties = { position: "absolute", left: 0, right: 
 const VISUAL_169: React.CSSProperties = { position: "absolute", left: 1040, right: 0, top: 0, bottom: 0, display: "flex", justifyContent: "center", alignItems: "center" };
 const PHONE_W = { portrait: 480, landscape: 400 };
 
-const Visual: React.FC<{ landscape: boolean; children: React.ReactNode }> = ({ landscape, children }) => (
-  <div style={landscape ? VISUAL_169 : VISUAL_916}>{children}</div>
+const Visual: React.FC<{ landscape: boolean; children: React.ReactNode; top?: number }> = ({ landscape, children, top }) => (
+  <div style={landscape ? VISUAL_169 : top ? { ...VISUAL_916, top, height: 1550 - top } : VISUAL_916}>{children}</div>
 );
 
 // A filmed clip in a rounded 9:16 card (or a labelled placeholder until it's filmed).
@@ -106,7 +106,7 @@ const Intro: React.FC<SceneProps> = (p) => {
 };
 
 // 4 to 11. A feature: chapter, headline, one explaining line, and the demo in the phone.
-const Feature: React.FC<SceneProps & { id: BeatId; extra?: React.ReactNode; phoneFrames?: number; after?: React.ReactNode }> = (p) => {
+const Feature: React.FC<SceneProps & { id: BeatId; extra?: React.ReactNode; phoneFrames?: number; after?: React.ReactNode; top?: number; phoneW?: number }> = (p) => {
   const b = beat(p.id);
   const phoneFrames = p.phoneFrames ?? p.frames;
   return (
@@ -114,8 +114,8 @@ const Feature: React.FC<SceneProps & { id: BeatId; extra?: React.ReactNode; phon
       <Backdrop color={b.color} />
       <TextBlock landscape={p.landscape} chapter={b.chapter} headline={b.headline} sub={p.sub ?? b.sub} extra={p.extra} style={textStyle(p.landscape)}
         color={b.color === "#F4F4F6" ? C.red : b.color} step={p.id - 4} />
-      <Visual landscape={p.landscape}>
-        <Sequence durationInFrames={phoneFrames} layout="none"><PhoneScreen file={b.screen!} width={p.landscape ? PHONE_W.landscape : PHONE_W.portrait} cueAt={p.cueAt} color={b.color === "#F4F4F6" ? "#FFFFFF" : b.color} /></Sequence>
+      <Visual landscape={p.landscape} top={p.top}>
+        <Sequence durationInFrames={phoneFrames} layout="none"><PhoneScreen file={b.screen!} width={p.landscape ? PHONE_W.landscape : p.phoneW ?? PHONE_W.portrait} cueAt={p.cueAt} color={b.color === "#F4F4F6" ? "#FFFFFF" : b.color} /></Sequence>
         {p.after && <Sequence from={phoneFrames} layout="none">{p.after}</Sequence>}
       </Visual>
     </AbsoluteFill>
@@ -134,9 +134,9 @@ const Battles: React.FC<SceneProps> = (p) => {
   return <Feature {...p} id={8} phoneFrames={phoneFrames} after={phoneFrames < p.frames ? after : undefined} />;
 };
 
-// 9. Leagues: the shields light up under the headline.
+// 9. Ranked: the shields light up under the headline.
 const Leagues: React.FC<SceneProps> = (p) => (
-  <Feature {...p} id={9} sub={p.sub ?? "Mates, course, world."} extra={<div style={{ marginTop: 10 }}><ShieldRow width={p.landscape ? 760 : 840} delay={24} /></div>} />
+  <Feature {...p} id={9} top={660} phoneW={400} extra={<div style={{ marginTop: 10 }}><ShieldRow width={p.landscape ? 760 : 840} delay={24} /></div>} />
 );
 
 // 12. Recap: Compete and Plan, side by side.
@@ -144,7 +144,7 @@ const Recap: React.FC<SceneProps> = (p) => {
   const f = useCurrentFrame();
   const b = beat(12);
   const cols: [string, string, string, [string, string][]][] = [
-    ["Compete", "The reason you open it.", C.red, [["Lock in", "#FF3B30"], ["Quit early = 0", "#FF8A1F"], ["Points", "#F5C451"], ["Battles", "#3B8BFF"], ["Leagues", "#34D07F"]]],
+    ["Compete", "The reason you open it.", C.red, [["Lock in", "#FF3B30"], ["Quit early = 0", "#FF8A1F"], ["Points = screen time", "#F5C451"], ["Study battles", "#3B8BFF"], ["Ranked", "#34D07F"]]],
     ["Plan", "The reason you keep it.", "#2FD3C7", [["Planner", "#2FD3C7"], ["AI coach", "#A774FF"]]],
   ];
 
@@ -183,9 +183,30 @@ const Recap: React.FC<SceneProps> = (p) => {
 
 const End: React.FC<SceneProps> = (p) => <EndCard landscape={p.landscape} siteUrl={p.siteUrl} />;
 
+// Points in one glance: what you earn, what you spend it on.
+const PointsRule: React.FC<{ landscape: boolean }> = ({ landscape }) => {
+  const f = useCurrentFrame();
+  const pill = (d: number, label: string, value: string, color: string) => {
+    const o = interpolate(f, [d, d + 8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+    return (
+      <div style={{ opacity: o, transform: `translateY(${(1 - o) * 10}px)`, display: "flex", alignItems: "center", gap: 14, background: C.s1, border: `2px solid ${C.line}`,
+        borderRadius: 18, padding: "12px 18px", font: `600 ${landscape ? 30 : 30}px ${F.body}`, color: C.txt }}>
+        <span style={{ color: C.mut }}>{label}</span><span style={{ color }}>{value}</span>
+      </div>
+    );
+  };
+  return (
+    <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginTop: 4 }}>
+      {pill(18, "Study 50 min", "+50", C.green)}
+      {pill(30, "15 min TikTok", "−60", C.gold)}
+    </div>
+  );
+};
+
 export const SCENES: Record<BeatId, React.FC<SceneProps>> = {
   1: Hook, 2: Problem, 3: Intro,
-  4: (p) => <Feature {...p} id={4} />, 5: (p) => <Feature {...p} id={5} />, 6: (p) => <Feature {...p} id={6} />, 7: (p) => <Feature {...p} id={7} />,
+  4: (p) => <Feature {...p} id={4} />, 5: (p) => <Feature {...p} id={5} />, 6: (p) => <Feature {...p} id={6} />,
+  7: (p) => <Feature {...p} id={7} top={600} phoneW={440} extra={<PointsRule landscape={p.landscape} />} />,
   8: Battles, 9: Leagues,
   10: (p) => <Feature {...p} id={10} />, 11: (p) => <Feature {...p} id={11} />,
   12: Recap, 13: End,

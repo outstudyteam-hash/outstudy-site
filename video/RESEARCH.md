@@ -4,7 +4,7 @@ Short notes on the research behind the edit, and what each finding changed.
 
 | Finding | What it changed |
 |---|---|
-| The first 3 seconds decide whether people keep watching. Don't open on a logo; open on a bold line, direct address or a pattern interrupt. Hook text: 6–10 words. ([MB Adv, TikTok creative best practices](https://www.mbadv.agency/tiktok-ads/creative-best-practices)) | Frame 1 is "Your phone's been winning." with buzzing notifications, no logo. The Shorts and 15 s cuts open on the red "Quit early = zero" screen. |
+| The first 3 seconds decide whether people keep watching. Don't open on a logo; open on a bold line, direct address or a pattern interrupt. Hook text: 6–10 words. ([MB Adv, TikTok creative best practices](https://www.mbadv.agency/tiktok-ads/creative-best-practices)) | Frame 1 is "Your phone's been winning." with buzzing notifications, no logo. The Shorts and 15 s cuts open on "The competitive study app", so nobody has to guess what it is. |
 | App-install ads: show the app UI between seconds 3 and 10. (same source) | The app is on screen from 0:09 in the master, and by 0:05 in the 30 s cuts. |
 | 9–15 s ads keep the most viewers to the end; 21–34 s is a tested variant. (same source) | Added a 15 s cut (`outstudy-cut15.mp4`) beside the 30 s cuts and the 66 s master. |
 | Keep text out of the top and bottom edges of a 1080×1920 frame (platform UI). (same source) | Text sits in its own area at the top, the phone below, and nothing is in the bottom 380 px or the right-hand 140 px. |
