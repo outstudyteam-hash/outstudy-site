@@ -247,7 +247,9 @@ h2{font:800 clamp(34px,4.6vw,54px)/1.05 "Inter Tight",sans-serif;letter-spacing:
 .wl{background:radial-gradient(50% 80% at 15% 0%,rgba(255,59,48,.14),transparent),var(--bg)}
 .wl .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:start}
 .formbox{background:#fff;color:#0A0A0D;border-radius:20px;padding:22px;min-height:200px;font-weight:500}
-.formbox iframe{width:100%;border:0;min-height:440px}
+.formbox iframe{width:100%;border:0;min-height:440px;display:block}
+.formAlt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;border-top:1px solid #E6E6EC;margin-top:12px;padding-top:14px}
+.formAlt .k{margin:0;color:#55555F;font-size:14px}
 .formbox.empty{background:var(--s1);color:var(--txt);border:1px solid var(--line)}
 .formbox.empty h3{font:800 26px/1.15 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:0 0 8px}
 .formbox.empty p{color:var(--mut);margin:0 0 18px}
@@ -628,17 +630,26 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
   const track = name => { try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({ path: name, title: name, event: true }); } catch (e) {} };
 
   if (TALLY_FORM_ID) {
+    // Tally's standard embed: the iframe carries data-tally-src and Tally's script loads and sizes it.
+    // If the script can't run (blocked, offline, an in-app preview), the src is set directly after a moment.
+    const formUrl = "https://tally.so/embed/" + TALLY_FORM_ID + "?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1&source=" + encodeURIComponent(source); // "source" = Tally hidden field
     const f = document.createElement("iframe");
-    f.src = "https://tally.so/embed/" + TALLY_FORM_ID + "?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1&source=" + encodeURIComponent(source); // "source" = Tally hidden field
-    f.title = "Outstudy early access"; f.loading = "lazy";
-    f.style.minHeight = "460px";
-    // A plain link to the same form, for browsers or previews that block embedded forms
-    const alt = document.createElement("p"); alt.className = "k"; alt.style.marginTop = "10px";
-    const al = document.createElement("a"); al.href = "https://tally.so/r/" + TALLY_FORM_ID + "?source=" + encodeURIComponent(source); al.target = "_blank"; al.rel = "noopener";
-    al.textContent = "Form not showing? Open it here"; al.style.display = "inline-block"; al.style.padding = "12px 0"; al.addEventListener("click", () => track("waitlist-open-form"));
-    alt.append(al);
+    f.dataset.tallySrc = formUrl; f.title = "Outstudy early access"; f.width = "100%"; f.height = "620";
+    f.style.minHeight = "620px";
+    const load = () => { if (!f.src) f.src = formUrl; };
+    // Always a big, plain button to the same form, so nobody is ever stuck on an empty box
+    const alt = document.createElement("div"); alt.className = "formAlt";
+    const al = document.createElement("a"); al.className = "btn"; al.href = "https://tally.so/r/" + TALLY_FORM_ID + "?source=" + encodeURIComponent(source);
+    al.target = "_blank"; al.rel = "noopener"; al.textContent = "Open the sign-up form";
+    al.addEventListener("click", () => track("waitlist-open-form"));
+    const note = document.createElement("p"); note.className = "k"; note.textContent = "Form not showing? Open it here. It takes 30 seconds.";
+    alt.append(note, al);
     $("#formBox").textContent = ""; $("#formBox").append(f, alt);
-    const t = document.createElement("script"); t.async = true; t.src = "https://tally.so/widgets/embed.js"; document.body.appendChild(t);
+    const t = document.createElement("script"); t.async = true; t.src = "https://tally.so/widgets/embed.js";
+    t.onload = () => { try { window.Tally && window.Tally.loadEmbeds(); } catch (e) {} setTimeout(load, 1500); };
+    t.onerror = load;
+    document.body.appendChild(t);
+    setTimeout(load, 4000);
   }
   if (!TALLY_FORM_ID) {
     // No form yet: never show an empty box. Offer email sign-up instead, or say when it opens.

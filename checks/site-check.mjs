@@ -92,7 +92,9 @@ for (const [w, h, tag] of [[1440, 1000, "desktop"], [390, 844, "phone"]]) {
     await page.click("#lenChips .chip:nth-child(5)");
     ok("demo: battle length shows a message", (await page.textContent("#battleMsg")).includes("30-day study battle"));
     // Empty form ID shows a fallback, never a blank box
-    ok("sign-up box embeds the Tally form, with a plain link as backup", (await page.$$('#formBox iframe[src*="tally.so/embed/"]')).length === 1 && (await page.textContent("#formBox")).includes("Open it here"));
+    ok("sign-up box embeds the Tally form, with a button to the form as backup", (await page.$$('#formBox iframe[data-tally-src*="tally.so/embed/"]')).length === 1 && (await page.textContent("#formBox")).includes("Open the sign-up form") && (await page.getAttribute("#formBox a.btn", "href")).startsWith("https://tally.so/r/o9yyAx"));
+    await page.waitForSelector('#formBox iframe[src*="tally.so/embed/"]', { state: "attached", timeout: 6000 }).catch(() => {});
+    ok("sign-up iframe gets its src even when Tally's script can't load", (await page.$$('#formBox iframe[src*="tally.so/embed/"]')).length === 1);
     // Download never downloads
     await page.click("#dl");
     ok("download opens 'Not out yet.'", await page.isVisible("#modal.on") && (await page.textContent("#mt")) === "Not out yet.");
