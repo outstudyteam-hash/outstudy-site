@@ -16,6 +16,34 @@ const NOTES: [string, string, string][] = [
   ["Snapchat", "You have new Snaps", "#F5C451"],
   ["YouTube", "Recommended for you", "#FF3B30"],
 ];
+// App-style icons in each app's brand colors: simple generic glyphs (note, camera, bubble, play), not the apps' actual logos.
+const AppIcon: React.FC<{ app: string; size: number }> = ({ app, size }) => {
+  const tile = (bg: string, glyph: React.ReactNode) => (
+    <div style={{ width: size, height: size, borderRadius: size * 0.24, background: bg, display: "grid", placeItems: "center", flex: "none",
+      boxShadow: "inset 0 0 0 1px rgba(255,255,255,.08)" }}>
+      <svg viewBox="0 0 24 24" width={size * 0.62} height={size * 0.62}>{glyph}</svg>
+    </div>
+  );
+  const note = (c: string, dx: number, dy: number) => (
+    <path transform={`translate(${dx} ${dy})`} fill={c} d="M13 3h3c.3 2 1.8 3.4 4 3.6v3c-1.5 0-2.9-.5-4-1.3V15a5 5 0 1 1-5-5v3.1a2 2 0 1 0 2 1.9z" />
+  );
+  switch (app) {
+    case "Group chat":
+      return tile("linear-gradient(180deg,#5BE06F,#25B83E)", <path fill="#fff" d="M12 3C6.5 3 2 6.8 2 11.4c0 2.5 1.3 4.7 3.4 6.2L4.6 21l4-2.1c1.1.3 2.2.5 3.4.5 5.5 0 10-3.8 10-8.4S17.5 3 12 3z" />);
+    case "TikTok":
+      return tile("#000", <>{note("#25F4EE", -0.9, -0.6)}{note("#FE2C55", 0.9, 0.6)}{note("#fff", 0, 0)}</>);
+    case "Instagram":
+      return tile("radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285AEB 90%)",
+        <g fill="none" stroke="#fff" strokeWidth={2.2}><rect x="3.5" y="3.5" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.3" cy="6.7" r="0.6" fill="#fff" /></g>);
+    case "Snapchat":
+      return tile("#FFFC00", <path fill="#fff" stroke="#111" strokeWidth={1.6} strokeLinejoin="round" d="M12 4C7 4 3 7.2 3 11.2c0 2.3 1.3 4.3 3.4 5.6L5.8 20l3.7-1.9c.8.2 1.6.3 2.5.3 5 0 9-3.2 9-7.2S17 4 12 4z" />);
+    case "YouTube":
+      return tile("#FF0000", <path fill="#fff" d="M8.5 5.5v13l10.5-6.5z" />);
+    default:
+      return tile("#24242C", <circle cx="12" cy="12" r="6" fill="#888" />);
+  }
+};
+
 export const NotificationPile: React.FC<{ width: number }> = ({ width }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -30,8 +58,7 @@ export const NotificationPile: React.FC<{ width: number }> = ({ width }) => {
           <div key={n[0]} style={{ opacity: s, transform: `translateY(${(1 - s) * -40}px) translateX(${shake}px)`,
             display: "flex", alignItems: "center", gap: 22 * k, background: "rgba(26,26,33,.95)", border: `2px solid ${C.line}`, borderRadius: 28 * k,
             padding: `${24 * k}px ${28 * k}px`, boxShadow: "0 20px 50px rgba(0,0,0,.4)" }}>
-            <div style={{ width: 68 * k, height: 68 * k, borderRadius: 16 * k, background: "#24242C", display: "grid", placeItems: "center",
-              font: `800 ${30 * k}px ${F.head}`, color: n[2], flex: "none" }}>{n[0][0]}</div>
+            <AppIcon app={n[0]} size={68 * k} />
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ display: "flex", justifyContent: "space-between", font: `700 ${32 * k}px ${F.body}`, color: C.txt }}>
                 <span>{n[0]}</span><span style={{ font: `500 ${24 * k}px ${F.body}`, color: C.mut }}>now</span>
@@ -45,7 +72,7 @@ export const NotificationPile: React.FC<{ width: number }> = ({ width }) => {
   );
 };
 
-// The phone flips face down, then it's you vs your mate.
+// The phone flips face down, then it's you vs your friend.
 export const FaceDownVs: React.FC<{ width: number; flipAt?: number }> = ({ width, flipAt = 0 }) => {
   const f = useCurrentFrame();
   const flip = interpolate(f, [flipAt, flipAt + 14], [0, 180], ease);
@@ -68,7 +95,7 @@ export const FaceDownVs: React.FC<{ width: number; flipAt?: number }> = ({ width
       <div style={{ position: "absolute", display: "flex", alignItems: "center", gap: 50 * k, opacity: vs, transform: `scale(${0.9 + vs * 0.1})` }}>
         <Side name="You" color={C.red} k={k} />
         <div style={{ font: `800 ${70 * k}px ${F.head}`, color: C.mut }}>VS</div>
-        <Side name="Your mate" color={C.blue} k={k} />
+        <Side name="Your friend" color={C.blue} k={k} />
       </div>
     </div>
   );

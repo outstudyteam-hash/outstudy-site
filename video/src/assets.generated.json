@@ -60,7 +60,67 @@
     "music/score-shorts30.wav": {
       "duration": 30.1
     },
-    "brand/outstudy-icon.svg": {}
+    "brand/outstudy-icon.svg": {},
+    "voice/vo-01-short.wav": {
+      "duration": 1.85275
+    },
+    "voice/vo-01.wav": {
+      "duration": 1.826792
+    },
+    "voice/vo-02.wav": {
+      "duration": 3.248125
+    },
+    "voice/vo-03.wav": {
+      "duration": 1.006375
+    },
+    "voice/vo-04.wav": {
+      "duration": 2.646542
+    },
+    "voice/vo-05-short.wav": {
+      "duration": 1.85275
+    },
+    "voice/vo-05.wav": {
+      "duration": 4.555208
+    },
+    "voice/vo-06-short.wav": {
+      "duration": 1.596667
+    },
+    "voice/vo-06.wav": {
+      "duration": 2.5385
+    },
+    "voice/vo-07-short.wav": {
+      "duration": 2.718625
+    },
+    "voice/vo-07.wav": {
+      "duration": 4.893292
+    },
+    "voice/vo-08-short.wav": {
+      "duration": 2.030667
+    },
+    "voice/vo-08.wav": {
+      "duration": 3.774333
+    },
+    "voice/vo-09.wav": {
+      "duration": 3.360583
+    },
+    "voice/vo-10.wav": {
+      "duration": 4.079583
+    },
+    "voice/vo-11-short.wav": {
+      "duration": 2.838792
+    },
+    "voice/vo-11.wav": {
+      "duration": 3.799333
+    },
+    "voice/vo-12.wav": {
+      "duration": 2.862833
+    },
+    "voice/vo-13-short.wav": {
+      "duration": 1.46325
+    },
+    "voice/vo-13.wav": {
+      "duration": 3.006625
+    }
   },
   "markers": {
     "home.mp4": {

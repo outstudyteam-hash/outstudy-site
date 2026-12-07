@@ -62,7 +62,7 @@ export const TextBlock: React.FC<{
 export const TEXT_916: React.CSSProperties = { left: 70, right: 170, top: 120 };
 export const TEXT_169: React.CSSProperties = { left: 130, width: 860, top: 0, bottom: 0, justifyContent: "center" };
 
-// Seven features, seven segments: the current one lights up in its colour, the ones already shown stay lit softly.
+// Seven features, seven segments: the current one lights up in its color, the ones already shown stay lit softly.
 export const RAIL_COLORS = ["#FF3B30", "#FF8A1F", "#F5C451", "#3B8BFF", "#34D07F", "#2FD3C7", "#A774FF"];
 export const Rail: React.FC<{ step: number; landscape: boolean }> = ({ step, landscape }) => {
   const f = useCurrentFrame();

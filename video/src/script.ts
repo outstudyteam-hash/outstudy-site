@@ -25,8 +25,9 @@ export type Beat = {
   footage?: string; // file in public/footage (your filmed clips; animated scenes stand in without them)
   shot?: string; // what the footage shows (for the placeholder)
   screen?: string; // demo clip in public/screens
-  vo: string; // voiceover line (for recording, and the .srt)
-  color: string; // the chapter colour: label, highlights, glow and tap rings
+  vo: string; // voiceover line (public/voice/vo-XX.wav is made from it by scripts/make-voice.py, and the .srt)
+  voShort?: string; // shorter line for cuts where the scene is shorter than in the master
+  color: string; // the chapter color: label, highlights, glow and tap rings
   sfx: Sfx[];
 };
 
@@ -34,30 +35,30 @@ export const BEATS: Beat[] = [
   { id: 1, start: 0, end: 3, color: "#FF3B30", headline: "Your phone's been winning.", footage: "01-phone-grab.mp4", shot: "Close-up: phone buzzing on open notes, a hand grabs it",
     vo: "Be honest. Your phone's been winning.", sfx: [{ file: "buzz.wav", at: 0.15, volume: 0.9 }] },
   { id: 2, start: 3, end: 7, color: "#FF3B30", headline: "Focus apps are easy to ignore.", sub: "So we made studying a game you can win.", footage: "02-face-down.mp4", shot: "Phone goes face down on the desk",
-    vo: "Focus apps are easy to ignore. So we made studying a game you can win.", sfx: [{ file: "low-hit.wav", at: 1.9, volume: 0.6 }] },
+    vo: "Focus apps? Easy to ignore. So we made studying a game.", sfx: [{ file: "low-hit.wav", at: 1.9, volume: 0.6 }] },
   { id: 3, start: 7, end: 9, color: "#FF3B30", headline: "The competitive study app.",
-    vo: "This is Outstudy. The competitive study app.", sfx: [{ file: "lock-click.wav", at: 0.5 }] },
-  { id: 4, start: 9, end: 13, color: "#F4F4F6", chapter: "The app", headline: "Your home screen.", sub: "Your streak, your daily goal, and the mate you're battling.", screen: "home.mp4",
-    vo: "Here's your home screen. Your streak, your daily goal, and the mate you're battling.", sfx: [] },
-  { id: 5, start: 13, end: 19, color: "#FF3B30", chapter: "01 · Lock in", headline: "Lock in. Apps blocked.", sub: "Pick 25, 50 or 90 minutes. TikTok and co. get blocked.", screen: "lockin.mp4",
-    vo: "Pick 25, 50 or 90 minutes and lock in. Your distracting apps get blocked.", sfx: [{ file: "tick.wav", mark: "pick", volume: 0.5 }, { file: "countdown.wav", mark: "start", dt: 0.05, volume: 0.6 }] },
+    vo: "This is Outstudy.", sfx: [{ file: "lock-click.wav", at: 0.5 }] },
+  { id: 4, start: 9, end: 13, color: "#F4F4F6", chapter: "The app", headline: "Your home screen.", sub: "Your streak, your daily goal, and the friend you're battling.", screen: "home.mp4",
+    vo: "Here's your home. Your streak, your goal, and your rival.", sfx: [] },
+  { id: 5, start: 13, end: 19, color: "#FF3B30", chapter: "01 · Lock in", headline: "Lock in. Apps blocked.", sub: "Pick 25, 50 or 90 minutes. TikTok and the rest get blocked.", screen: "lockin.mp4",
+    vo: "Pick 25, 50 or 90 minutes and lock in. Your distracting apps? Blocked.", voShort: "Lock in, and your apps get blocked.", sfx: [{ file: "tick.wav", mark: "pick", volume: 0.5 }, { file: "countdown.wav", mark: "start", dt: 0.05, volume: 0.6 }] },
   { id: 6, start: 19, end: 23, color: "#FF8A1F", chapter: "02 · The rule", headline: "Quit early = zero.", sub: "All or nothing. No half sessions.", screen: "zero.mp4",
-    vo: "Quit early? The whole session scores zero.", sfx: [{ file: "low-hit.wav", mark: "zero" }] },
+    vo: "But quit early, and the whole session scores zero.", voShort: "Quit early? You score zero.", sfx: [{ file: "low-hit.wav", mark: "zero" }] },
   { id: 7, start: 23, end: 30, color: "#F5C451", chapter: "03 · Points", headline: "Study time = points.", sub: "Every minute you study earns a point. Spend points to unlock an app for 15 min.", screen: "points.mp4",
-    vo: "Every minute earns a point. Spend points to unlock TikTok or Instagram for 15 minutes.", sfx: [{ file: "coin.wav", mark: "result" }, { file: "coin.wav", mark: "unlock", volume: 0.6 }] },
-  { id: 8, start: 30, end: 37, color: "#3B8BFF", chapter: "04 · Study battles", headline: "Study battles.", sub: "Challenge a mate. Whoever studies more in 1 to 30 days wins.", screen: "battle.mp4",
-    footage: "08-library-rivals.mp4", shot: "You and a mate at the library, glancing at each other's phones",
-    vo: "Challenge a mate to a study battle, for a day or a month. Whoever studies more wins.", sfx: [{ file: "tick.wav", mark: "pick", volume: 0.5 }, { file: "tick.wav", mark: "challenge", volume: 0.5 }] },
+    vo: "Every minute you study earns a point. Spend points to unlock TikTok for fifteen minutes.", voShort: "Every minute earns a point. Spend them on screen time.", sfx: [{ file: "coin.wav", mark: "result" }, { file: "coin.wav", mark: "unlock", volume: 0.6 }] },
+  { id: 8, start: 30, end: 37, color: "#3B8BFF", chapter: "04 · Study battles", headline: "Study battles.", sub: "Challenge a friend. Whoever studies more in 1 to 30 days wins.", screen: "battle.mp4",
+    footage: "08-library-rivals.mp4", shot: "You and a friend at the library, glancing at each other's phones",
+    vo: "Then challenge a friend to a study battle. Whoever studies more, wins.", voShort: "Challenge a friend. Most study wins.", sfx: [{ file: "tick.wav", mark: "pick", volume: 0.5 }, { file: "tick.wav", mark: "challenge", volume: 0.5 }] },
   { id: 9, start: 37, end: 43, color: "#34D07F", chapter: "05 · Ranked", headline: "Study more, rank up.", sub: "Your study minutes earn your rank, from Wood to Diamond.", screen: "leagues.mp4",
-    vo: "Your study minutes earn your rank, from Wood to Diamond.", sfx: [{ file: "rise.wav", at: 2.6, volume: 0.5 }] },
-  { id: 10, start: 43, end: 49, color: "#2FD3C7", chapter: "06 · Planner", headline: "Your day, sorted.", sub: "Tick off today's tasks. Deadlines colour-coded by how close they are.", screen: "plan.mp4",
-    vo: "It's a planner too. Tick off today's tasks, with deadlines colour-coded by how close they are.", sfx: [{ file: "tick.wav", mark: "tick", volume: 0.5 }, { file: "tick.wav", mark: "tick2", volume: 0.5 }, { file: "tick.wav", mark: "tick3", volume: 0.5 }] },
+    vo: "Your study time ranks you up, all the way from Wood to Diamond.", sfx: [{ file: "rise.wav", at: 2.6, volume: 0.5 }] },
+  { id: 10, start: 43, end: 49, color: "#2FD3C7", chapter: "06 · Planner", headline: "Your day, planned.", sub: "Check off today's tasks. Deadlines color-coded by how close they are.", screen: "plan.mp4",
+    vo: "There's a planner too. Check off today's tasks and see every deadline coming.", sfx: [{ file: "tick.wav", mark: "tick", volume: 0.5 }, { file: "tick.wav", mark: "tick2", volume: 0.5 }, { file: "tick.wav", mark: "tick3", volume: 0.5 }] },
   { id: 11, start: 49, end: 56, color: "#A774FF", chapter: "07 · AI coach", headline: "Tell it your exam.", sub: "The AI coach turns it into a day-by-day plan.", screen: "coach.mp4",
-    vo: "Tell the AI coach about your exam, and it builds your plan, day by day.", sfx: [{ file: "tick.wav", mark: "add", volume: 0.6 }] },
+    vo: "Got an exam? Tell the AI coach, and it builds your plan, day by day.", voShort: "Tell the AI coach your exam. It builds your plan.", sfx: [{ file: "tick.wav", mark: "add", volume: 0.6 }] },
   { id: 12, start: 56, end: 60, color: "#FF3B30", headline: "Study more. Scroll less.",
-    vo: "Study more, scroll less, and beat your mates doing it.", sfx: [] },
+    vo: "Study more. Scroll less. And beat your friends doing it.", sfx: [] },
   { id: 13, start: 60, end: 66, color: "#FF3B30", headline: "Get early access.",
-    vo: "Outstudy isn't out yet. Get early access at the link.", sfx: [{ file: "lock-click.wav", at: 0.3 }] },
+    vo: "Outstudy is free to play. Get early access at the link.", voShort: "Get early access at the link.", sfx: [{ file: "lock-click.wav", at: 0.3 }] },
 ];
 
 export const beat = (id: BeatId) => BEATS.find((b) => b.id === id)!;
@@ -112,7 +113,7 @@ export const CUTS: Record<string, CutItem[]> = {
 export const cutFrames = (items: CutItem[]) => items.reduce((n, i) => n + Math.round(i.seconds * FPS), 0);
 
 // Words shown in red
-export const HIGHLIGHT = ["zero", "mates", "battles", "rank", "points", "outstudy", "blocked", "study", "sorted", "exam", "early", "win", "less"];
+export const HIGHLIGHT = ["zero", "friends", "battles", "rank", "points", "outstudy", "blocked", "study", "planned", "exam", "early", "win", "less"];
 
 // Voiceover lines split into short caption chunks (2 to 5 words), spread evenly over the beat.
 export const voChunks = (b: Beat, seconds = b.end - b.start) => {
@@ -123,7 +124,12 @@ export const voChunks = (b: Beat, seconds = b.end - b.start) => {
     cur.push(w);
     if (cur.length >= 5 || (/[.,?!]$/.test(w) && cur.length >= 2)) { chunks.push(cur.join(" ")); cur = []; }
   }
-  if (cur.length) chunks.push(cur.join(" "));
-  const each = seconds / chunks.length;
-  return chunks.map((text, i) => ({ text, start: i * each, end: (i + 1) * each }));
+  if (cur.length) {
+    if (cur.length === 1 && chunks.length) chunks[chunks.length - 1] += " " + cur[0];
+    else chunks.push(cur.join(" "));
+  }
+  // Time each chunk by its length, roughly how long it takes to say.
+  const total = chunks.reduce((a, c) => a + c.length + 4, 0);
+  let t = 0;
+  return chunks.map((text) => { const start = t; t += ((text.length + 4) / total) * seconds; return { text, start, end: t }; });
 };

@@ -1,6 +1,6 @@
 # Outstudy
 
-A demand test for a student startup (Trinity College Dublin, Digital Entrepreneurship & AI). The app is not out yet.
+A demand test for a student startup. The app is not out yet.
 The website measures real interest; the video explains the idea. No fake users, reviews, download counts or results anywhere.
 
 ```
@@ -40,7 +40,7 @@ Deploying somewhere else? Run `npm run set-url -- https://your.address` and uplo
 
 **Results tracker:** the "Outstudy demand test results" Claude Sheet (funnel, sign-ups by source, survey answers). Type the counts in; the rates work themselves out.
 
-**Tally form fields:** Email (required) · First name · College (dropdown: Trinity, UCD, DCU, Other) · Course · Year ·
+**Tally form fields:** Email (required) · First name · School (free text) · College or high school? · Major or class · Year ·
 "How many hours do you lose to your phone on a study day?" (0–1, 1–2, 2–4, 4+) · "Would you battle a friend on Outstudy?"
 (Yes / Maybe / No) · consent checkbox "I'm 16 or older and happy to get launch emails" (required) · hidden field `source`.
 
@@ -61,7 +61,7 @@ deploy if they fail. Lighthouse: `npx lighthouse <url> --form-factor=mobile`.
 3. The live URL is `https://<your-username>.github.io/outstudy-site/`.
 4. Custom domain (optional): add a `site/CNAME` file containing the domain, then at your registrar add four `A` records
    for the apex to `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   (or a `CNAME` record for `www` to `<your-username>.github.io`), and tick "Enforce HTTPS".
+   (or a `CNAME` record for `www` to `<your-username>.github.io`), and check "Enforce HTTPS".
 
 **Git author:** commits are by "D. Roberts" <outstudy.team@gmail.com>.
 
@@ -91,14 +91,19 @@ npm run check           # saves check frames into ../checks/video/
 **Structure (66 s):** hook (0–3), the problem (3–7), meet Outstudy (7–9), the home screen, then one chapter per feature:
 01 Lock in, 02 The rule (quit early = zero), 03 Points (= screen time), 04 Study battles, 05 Ranked, 06 Planner, 07 AI coach; a recap and the sign-up.
 Every scene has a chapter label, a headline and one plain line that explains it. The text has its own area (top in 9:16, left in 16:9)
-and never sits on the phone. Each feature has its own colour and a 7-step progress bar shows where you are.
+and never sits on the phone. Each feature has its own color and a 7-step progress bar shows where you are.
 No names and no founder scene. Why it's built this way, with sources: `video/RESEARCH.md`.
 
 **Music:** an original score composed in code for each cut (`npm run music`, also part of `render:all`), so there's nothing to license.
 To use a different track, put it at `video/public/music/bed.mp3`.
 
-- Shot list, on-screen text, timings, voiceover lines and sounds: `src/script.ts` (one source of truth). Record the voiceover from the `vo`
-  lines there; `npm run prepare-assets` writes `out/outstudy-master.srt` from the same lines.
+- Shot list, on-screen text, timings, voiceover lines and sounds: `src/script.ts` (one source of truth).
+- **Voiceover:** generated with [Kokoro](https://github.com/thewh1teagle/kokoro-onnx) (Apache 2.0, runs offline), US English voice
+  `af_heart`, from the `vo` lines (and the shorter `voShort` lines for the 30 s and 15 s cuts). `npm run voice` rebuilds
+  `public/voice/vo-XX.wav`; it needs `kokoro-v1.0.onnx` and `voices-v1.0.bin` from the kokoro-onnx releases in the folder named by
+  `KOKORO_DIR`. Each line is fitted to its scene and starts 0.2 s after the cut; the music ducks under it. To use your own voice or
+  a paid voice (e.g. ElevenLabs), drop `vo-01.wav` ... `vo-13.wav` into `public/footage/`: those win over the generated files.
+  `npm run prepare-assets` writes `out/outstudy-master.srt`, timed to the voice.
 - **Demo clips line up by themselves.** `npm run record` waits for each state in the demo (never fixed delays) and saves
   `public/screens/markers.json`: the second in each clip when a key moment happens (the tap, the +25, the red 0). Scenes, punch-in zooms and
   sound effects are placed by those markers (`SCREENS` in `src/script.ts`), so changing the site never means re-tuning timings by hand.

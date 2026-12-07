@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Outstudy – the competitive study app</title>
-<meta name="description" content="Outstudy is a study app that makes studying competitive. Lock in to study with your apps blocked, earn points you spend on screen time, win study battles against your mates and climb ranked. Get early access.">
+<meta name="description" content="Outstudy is a study app that makes studying competitive. Lock in to study with your apps blocked, earn points you spend on screen time, win study battles against your friends and climb ranked. Get early access.">
 <meta property="og:title" content="Outstudy – the competitive study app">
-<meta property="og:description" content="A study app that blocks your apps while you study, pays you in screen time, and lets you battle your mates. Get early access.">
+<meta property="og:description" content="A study app that blocks your apps while you study, pays you in screen time, and lets you battle your friends. Get early access.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Outstudy">
 <meta property="og:url" content="__SITE_URL__/">
 <meta property="og:image" content="__SITE_URL__/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Outstudy: Your phone's been winning. Beat your mates instead.">
+<meta property="og:image:alt" content="Outstudy: Your phone's been winning. Beat your friends instead.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Outstudy – the competitive study app">
-<meta name="twitter:description" content="A study app that blocks your apps while you study, pays you in screen time, and lets you battle your mates. Get early access.">
+<meta name="twitter:description" content="A study app that blocks your apps while you study, pays you in screen time, and lets you battle your friends. Get early access.">
 <meta name="twitter:image" content="__SITE_URL__/og-image.png">
 <link rel="canonical" href="__SITE_URL__/">
 <meta name="theme-color" content="#0A0A0D">
@@ -27,10 +27,10 @@
 /* Fonts are served from this site (no Google Fonts request, so no visitor IP goes to Google). Inter + Inter Tight, SIL Open Font Licence. */
 @font-face{font-family:"Inter Tight";src:url(fonts/InterTight-latin-var.woff2) format("woff2");font-weight:600 800;font-style:normal;font-display:swap}
 @font-face{font-family:Inter;src:url(fonts/Inter-latin-var.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
-/* VOICE: a confident mate, not a teacher. Short, direct, competitive, serious about the work.
+/* VOICE: a confident friend, not a teacher. Short, direct, competitive, serious about the work.
    IDEA: a premium sports-app scoreboard (red corner = you, blue = your rival) on top of a real study planner with an AI coach.
    PICTURE: the playable phone.
-   COLOUR and TYPE: near-black, red (you), blue (rival), gold only for points; Inter Tight headlines, Inter body, tabular numbers.
+   COLOR and TYPE: near-black, red (you), blue (rival), gold only for points; Inter Tight headlines, Inter body, tabular numbers.
    LAYOUT: hero, video, how it works (the study loop + points), Compete + Plan, ranked, free vs pro, rules, early access, footer. */
 :root{--bg:#0A0A0D;--s1:#121217;--s2:#1A1A21;--line:#26262F;--red:#FF3B30;--red-d:#E0281E;--blue:#3B8BFF;--gold:#F5C451;--green:#34D07F;--txt:#F4F4F6;--mut:#9A9AA6}
 *{box-sizing:border-box;min-width:0}
@@ -264,7 +264,7 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
     <div>
       <div class="pill"><i></i>The competitive study app · early access soon</div>
       <h1>Studying, but <span class="r">you can win it.</span></h1>
-      <p class="lead">Outstudy is a study app. Start a study session and your distracting apps are blocked. Every minute you study earns a point, and you spend points to unlock TikTok, Instagram and the rest. Your study time also counts in study battles against your mates and in your rank.</p>
+      <p class="lead">Outstudy is a study app. Start a study session and your distracting apps are blocked. Every minute you study earns a point, and you spend points to unlock TikTok, Instagram and the rest. Your study time also counts in study battles against your friends and in your rank.</p>
       <ul class="pts">
         <li><b>●</b> Study sessions that block apps</li><li><b>●</b> Points you spend on screen time</li><li><b>●</b> Study battles</li><li><b>●</b> Ranked</li>
         <li class="p"><b>●</b> Goals and planner</li><li class="p"><b>●</b> AI study coach</li>
@@ -328,7 +328,7 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
             <div class="card">
               <div class="k" style="margin-bottom:8px">New battle: pick a length</div>
               <div class="chips" id="lenChips" role="group" aria-label="Battle length"><button class="chip">1d</button><button class="chip">3d</button><button class="chip on">7d</button><button class="chip">14d</button><button class="chip">30d</button></div>
-              <div class="row" style="gap:8px"><button class="btn sm" style="flex:1" data-demo="challenge-friend">Challenge a mate</button><button class="btn sm blue" style="flex:1" data-demo="random-rival">Random rival</button></div>
+              <div class="row" style="gap:8px"><button class="btn sm" style="flex:1" data-demo="challenge-friend">Challenge a friend</button><button class="btn sm blue" style="flex:1" data-demo="random-rival">Random rival</button></div>
             </div>
             <p class="msg" id="battleMsg" aria-live="polite"></p>
           </div>
@@ -339,7 +339,7 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
               <svg class="badge" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4l24 10v18c0 14-10 24-24 28C18 56 8 46 8 32V14z" fill="#C3CAD3"/><path d="M32 11l18 8v13c0 11-8 19-18 22-10-3-18-11-18-22V19z" fill="#8C96A3"/><path d="M23 35l9-9 9 9" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
               <div style="flex:1"><div style="font:700 17px 'Inter Tight'">Silver II</div><div class="k">5h 20m more study to Gold</div><div class="bar"><i style="width:68%"></i></div></div>
             </div>
-            <div class="chips"><button class="chip on" data-lb="friends">Mates</button><button class="chip" data-lb="college">Courses</button><button class="chip" data-lb="world">World</button></div>
+            <div class="chips"><button class="chip on" data-lb="friends">Friends</button><button class="chip" data-lb="college">Majors</button><button class="chip" data-lb="world">World</button></div>
             <ol id="lbList"></ol>
           </div>
 
@@ -355,8 +355,8 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
 
           <div class="view" id="v-coach" role="tabpanel" aria-labelledby="t-coach">
             <p class="vt">AI coach</p>
-            <div class="bub u">Stats exam on 20 Dec. I've done nothing. Help.</div>
-            <div class="bub a"><div class="ai">✦ Coach</div>14 days is enough. Here's the plan:<ol><li>Days 1–5: one topic a day, 2 × 50 min</li><li>Days 6–10: past papers, 90 min</li><li>Days 11–14: weak spots + one mock</li></ol></div>
+            <div class="bub u">Stats final on Dec 20. I've done nothing. Help.</div>
+            <div class="bub a"><div class="ai">✦ Coach</div>14 days is enough. Here's the plan:<ol><li>Days 1–5: one topic a day, 2 × 50 min</li><li>Days 6–10: practice exams, 90 min</li><li>Days 11–14: weak spots + one practice test</li></ol></div>
             <div class="bub a" id="coachMore" style="display:none"><div class="ai">✦ Coach</div>Added to your plan. First lock-in: 50 min on probability, today at 4pm. Mark's ahead by 30 min this week, so this one counts.</div>
             <button class="btn sm" style="width:100%" id="coachAdd">Add to my plan</button>
           </div>
@@ -448,8 +448,8 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
       <div class="col">
         <h3>Compete</h3>
         <p>The reason you open it.</p>
-        <div class="it"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20L14 10M14 4l6 6-3 3-6-6zM20 20L10 10M4 10l6-6"/></svg></div><div><h4>Study battles</h4><p>Challenge a mate, or a random student, to see who studies more over 1 to 30 days. The score is minutes studied with your phone locked. Quit a session early and it adds nothing.</p></div></div>
-        <div class="it"><div class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h10v6a5 5 0 0 1-10 0zM4 5h3v3a3 3 0 0 1-3-3zM20 5h-3v3a3 3 0 0 0 3-3zM10 15h4v3h3v3H7v-3h3z"/></svg></div><div><h4>Ranked</h4><p>Your study minutes earn your rank, from Wood to Diamond. See where you stand against your mates, your course and the world. New season every semester.</p></div></div>
+        <div class="it"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20L14 10M14 4l6 6-3 3-6-6zM20 20L10 10M4 10l6-6"/></svg></div><div><h4>Study battles</h4><p>Challenge a friend, or a random student, to see who studies more over 1 to 30 days. The score is minutes studied with your phone locked. Quit a session early and it adds nothing.</p></div></div>
+        <div class="it"><div class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h10v6a5 5 0 0 1-10 0zM4 5h3v3a3 3 0 0 1-3-3zM20 5h-3v3a3 3 0 0 0 3-3zM10 15h4v3h3v3H7v-3h3z"/></svg></div><div><h4>Ranked</h4><p>Your study minutes earn your rank, from Wood to Diamond. See where you stand against your friends, your course and the world. New season every semester.</p></div></div>
         <div class="it"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></div><div><h4>Points buy screen time</h4><p>Every minute studied earns a point. Spend points to unlock TikTok, Instagram and the rest for 15 minutes. Your worst distraction costs the most.</p></div></div>
       </div>
       <div class="col p">
@@ -469,7 +469,7 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
   <div class="wrap">
     <p class="eyebrow">Ranked</p>
     <h2>Study more, rank up.</h2>
-    <p class="sub">Every minute you lock in moves you up, from Wood to Diamond. Your rank shows on your profile and in every study battle, so your mates can see it. Everyone starts at Wood and ranks reset every semester.</p>
+    <p class="sub">Every minute you lock in moves you up, from Wood to Diamond. Your rank shows on your profile and in every study battle, so your friends can see it. Everyone starts at Wood and ranks reset every semester.</p>
     <div class="ladder" id="ladder" tabindex="0" aria-label="Ranks"></div>
   </div>
 </section>
@@ -482,11 +482,11 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
     <div class="plans">
       <div class="plan">
         <h3>Free</h3>
-        <p class="price">€0</p>
+        <p class="price">$0</p>
         <ul>
           <li>Study sessions that block your apps</li>
           <li>Points, and screen-time unlocks</li>
-          <li>Study battles with your mates</li>
+          <li>Study battles with your friends</li>
           <li>Ranked, Wood to Diamond</li>
           <li>Daily goals and day planner</li>
           <li>AI coach: 3 study plans a month</li>
@@ -494,7 +494,7 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
       </div>
       <div class="plan pro">
         <h3>Outstudy Pro <span class="tagp">Planned</span></h3>
-        <p class="price">€2.99 <small>a month</small></p>
+        <p class="price">$2.99 <small>a month</small></p>
         <ul>
           <li><b>Everything in Free</b></li>
           <li>Unlimited AI coach, and it re-plans your week when you fall behind</li>
@@ -512,7 +512,7 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
 <section class="band rules">
   <div class="wrap">
     <div><h3>Quit early, <span>score zero.</span></h3><p>Every lock-in is all or nothing.</p></div>
-    <div><h3>Someone's always <span>ahead.</span></h3><p>Live scores. You'll know when your mate passes you.</p></div>
+    <div><h3>Someone's always <span>ahead.</span></h3><p>Live scores. You'll know when your friend passes you.</p></div>
     <div><h3>Built by a <span>student.</span></h3><p>Made by a student who loses hours to their phone too.</p></div>
   </div>
 </section>
@@ -526,7 +526,7 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
       <p class="lead">Outstudy isn't out yet. Get on the list and you're in before launch.</p>
       <ul class="perks">
         <li>Access before anyone else</li>
-        <li>Bring your mates into the first study battles</li>
+        <li>Bring your friends into the first study battles</li>
         <li>A founding-member badge on your profile</li>
       </ul>
       <p class="priv">Ages 16+. We only use your email to tell you about Outstudy's launch and early access, and you can leave the list any time. Answers may be used, only as totals or without names, to shape the app. <a href="privacy.html">Privacy</a></p>
@@ -727,7 +727,7 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
     track("demo-" + b.dataset.demo);
     $("#battleMsg").textContent = b.dataset.demo === "random-rival"
       ? "Matching you with a rival at your rank comes in the real app. Get early access to play for real."
-      : "Battle invites go out in the real app. Get early access and bring your mates.";
+      : "Battle invites go out in the real app. Get early access and bring your friends.";
   }));
   $("#coachAdd").addEventListener("click", e => {
     track("demo-coach-add-plan");
@@ -781,7 +781,7 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
 
   const boards = {
     friends: [["Mark", 340], ["You", 370, 1], ["Emma", 315], ["Jake", 290], ["Sophie", 240]],
-    college: [["Business", 18420], ["Law", 17310], ["Engineering", 16050], ["Medicine", 15880], ["Arts", 14200]],
+    college: [["Business", 18420], ["Computer Science", 17310], ["Engineering", 16050], ["Biology", 15880], ["Psychology", 14200]],
     world: [["Priya, India", 9140], ["Tom, UK", 8710], ["Lucía, Spain", 8395], ["Ken, Japan", 8020], ["Ama, Ghana", 7860]]
   };
   const renderLb = k => {

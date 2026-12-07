@@ -1,163 +1,151 @@
 1
-00:00:00,000 --> 00:00:01,500
+00:00:00,200 --> 00:00:00,781
 Be honest.
 
 2
-00:00:01,500 --> 00:00:03,000
+00:00:00,781 --> 00:00:02,027
 Your phone's been winning.
 
 3
-00:00:03,000 --> 00:00:04,333
-Focus apps are easy to
+00:00:03,200 --> 00:00:03,950
+Focus apps?
 
 4
-00:00:04,333 --> 00:00:05,667
-ignore. So we made studying
+00:00:03,950 --> 00:00:04,899
+Easy to ignore.
 
 5
-00:00:05,667 --> 00:00:07,000
-a game you can win.
+00:00:04,899 --> 00:00:06,448
+So we made studying a game.
 
 6
-00:00:07,000 --> 00:00:08,000
+00:00:07,200 --> 00:00:08,206
 This is Outstudy.
 
 7
-00:00:08,000 --> 00:00:09,000
-The competitive study app.
+00:00:09,200 --> 00:00:09,994
+Here's your home.
 
 8
-00:00:09,000 --> 00:00:10,000
-Here's your home screen.
-
-9
-00:00:10,000 --> 00:00:11,000
+00:00:09,994 --> 00:00:10,599
 Your streak,
 
+9
+00:00:10,599 --> 00:00:11,128
+your goal,
+
 10
-00:00:11,000 --> 00:00:12,000
-your daily goal,
+00:00:11,128 --> 00:00:11,847
+and your rival.
 
 11
-00:00:12,000 --> 00:00:13,000
-and the mate you're battling.
-
-12
-00:00:13,000 --> 00:00:14,500
+00:00:13,200 --> 00:00:13,859
 Pick 25,
 
-13
-00:00:14,500 --> 00:00:16,000
+12
+00:00:13,859 --> 00:00:15,176
 50 or 90 minutes and
 
-14
-00:00:16,000 --> 00:00:17,500
+13
+00:00:15,176 --> 00:00:15,834
 lock in.
 
+14
+00:00:15,834 --> 00:00:17,755
+Your distracting apps? Blocked.
+
 15
-00:00:17,500 --> 00:00:19,000
-Your distracting apps get blocked.
+00:00:19,200 --> 00:00:20,046
+But quit early,
 
 16
-00:00:19,000 --> 00:00:21,000
-Quit early?
+00:00:20,046 --> 00:00:21,739
+and the whole session scores zero.
 
 17
-00:00:21,000 --> 00:00:23,000
-The whole session scores zero.
+00:00:23,200 --> 00:00:24,750
+Every minute you study earns
 
 18
-00:00:23,000 --> 00:00:25,333
-Every minute earns a point.
+00:00:24,750 --> 00:00:25,332
+a point.
 
 19
-00:00:25,333 --> 00:00:27,667
+00:00:25,332 --> 00:00:26,931
 Spend points to unlock TikTok
 
 20
-00:00:27,667 --> 00:00:30,000
-or Instagram for 15 minutes.
+00:00:26,931 --> 00:00:28,093
+for fifteen minutes.
 
 21
-00:00:30,000 --> 00:00:31,750
-Challenge a mate to a
+00:00:30,200 --> 00:00:31,615
+Then challenge a friend to
 
 22
-00:00:31,750 --> 00:00:33,500
-study battle,
+00:00:31,615 --> 00:00:32,512
+a study battle.
 
 23
-00:00:33,500 --> 00:00:35,250
-for a day or a
+00:00:32,512 --> 00:00:33,974
+Whoever studies more, wins.
 
 24
-00:00:35,250 --> 00:00:37,000
-month. Whoever studies more wins.
+00:00:37,200 --> 00:00:38,535
+Your study time ranks you
 
 25
-00:00:37,000 --> 00:00:40,000
-Your study minutes earn your
+00:00:38,535 --> 00:00:39,640
+up, all the way from
 
 26
-00:00:40,000 --> 00:00:43,000
-rank, from Wood to Diamond.
+00:00:39,640 --> 00:00:40,561
+Wood to Diamond.
 
 27
-00:00:43,000 --> 00:00:44,500
-It's a planner too.
+00:00:43,200 --> 00:00:44,419
+There's a planner too.
 
 28
-00:00:44,500 --> 00:00:46,000
-Tick off today's tasks,
+00:00:44,419 --> 00:00:45,873
+Check off today's tasks and
 
 29
-00:00:46,000 --> 00:00:47,500
-with deadlines colour-coded by how
+00:00:45,873 --> 00:00:47,280
+see every deadline coming.
 
 30
-00:00:47,500 --> 00:00:49,000
-close they are.
+00:00:49,200 --> 00:00:49,950
+Got an exam?
 
 31
-00:00:49,000 --> 00:00:50,750
-Tell the AI coach about
+00:00:49,950 --> 00:00:50,982
+Tell the AI coach,
 
 32
-00:00:50,750 --> 00:00:52,500
-your exam,
-
-33
-00:00:52,500 --> 00:00:54,250
+00:00:50,982 --> 00:00:52,296
 and it builds your plan,
 
-34
-00:00:54,250 --> 00:00:56,000
+33
+00:00:52,296 --> 00:00:52,999
 day by day.
 
+34
+00:00:56,200 --> 00:00:56,851
+Study more.
+
 35
-00:00:56,000 --> 00:00:57,000
-Study more,
+00:00:56,851 --> 00:00:57,545
+Scroll less.
 
 36
-00:00:57,000 --> 00:00:58,000
-scroll less,
+00:00:57,545 --> 00:00:59,063
+And beat your friends doing it.
 
 37
-00:00:58,000 --> 00:00:59,000
-and beat your mates doing
+00:01:00,200 --> 00:01:01,606
+Outstudy is free to play.
 
 38
-00:00:59,000 --> 00:01:00,000
-it.
-
-39
-00:01:00,000 --> 00:01:02,000
-Outstudy isn't out yet.
-
-40
-00:01:02,000 --> 00:01:04,000
-Get early access at the
-
-41
-00:01:04,000 --> 00:01:06,000
-link.
+00:01:01,606 --> 00:01:03,207
+Get early access at the link.

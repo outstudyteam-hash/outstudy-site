@@ -25,7 +25,7 @@ export const Thumbnail: React.FC<{ noFootage?: boolean }> = ({ noFootage = false
       <div style={{ position: "absolute", left: 600, right: 50, top: 70, bottom: 60, display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
         <Lockup icon={64} text={44} />
         <div style={{ font: `800 104px/0.98 ${F.head}`, letterSpacing: "-0.04em", color: C.txt }}>
-          Beat your <span style={{ color: C.red }}>mates</span> at studying
+          Beat your <span style={{ color: C.red }}>friends</span> at studying
         </div>
         <div style={{ font: `600 26px ${F.body}`, color: C.mut }}>The competitive study app</div>
       </div>
