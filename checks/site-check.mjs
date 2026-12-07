@@ -26,7 +26,7 @@ for (const [w, h, tag] of [[1440, 1000, "desktop"], [390, 844, "phone"]]) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: tag === "phone" ? 2 : 1 });
   const page = await ctx.newPage();
   const errors = [];
-  page.on("console", m => { if (m.type() === "error") errors.push(m.text()); });
+  page.on("console", m => { if (m.type() === "error" && !/net::ERR_(TUNNEL_CONNECTION_FAILED|NAME_NOT_RESOLVED|INTERNET_DISCONNECTED|PROXY)/.test(m.text())) errors.push(m.text()); }); // blocked third-party hosts (offline/sandboxed runs) are not site errors
   page.on("pageerror", e => errors.push(String(e)));
   const requests = []; page.on("request", r => requests.push(r.url()));
   await page.goto(url, { waitUntil: "networkidle" });
@@ -92,7 +92,7 @@ for (const [w, h, tag] of [[1440, 1000, "desktop"], [390, 844, "phone"]]) {
     await page.click("#lenChips .chip:nth-child(5)");
     ok("demo: battle length shows a message", (await page.textContent("#battleMsg")).includes("30-day study battle"));
     // Empty form ID shows a fallback, never a blank box
-    ok("sign-up box has a fallback when no Tally ID", (await page.textContent("#formBox")).includes("The list opens very soon"));
+    ok("sign-up box embeds the Tally form, with a plain link as backup", (await page.$$('#formBox iframe[src*="tally.so/embed/"]')).length === 1 && (await page.textContent("#formBox")).includes("Open it here"));
     // Download never downloads
     await page.click("#dl");
     ok("download opens 'Not out yet.'", await page.isVisible("#modal.on") && (await page.textContent("#mt")) === "Not out yet.");

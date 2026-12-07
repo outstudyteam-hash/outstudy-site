@@ -507,7 +507,7 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
 {
   /* ---------- SETTINGS: fill these in (see setup guide) ---------- */
   const GOATCOUNTER_CODE = "";   // e.g. "outstudy" from outstudy.goatcounter.com
-  const TALLY_FORM_ID = "";      // e.g. "wMxbQ4" from tally.so/r/wMxbQ4
+  const TALLY_FORM_ID = "o9yyAx";  // from tally.so/r/o9yyAx
   const YOUTUBE_VIDEO_ID = "";   // e.g. "dQw4w9WgXcQ" from the YouTube link
   const CONTACT_EMAIL = "outstudy.team@gmail.com";  // used if the form isn't set up yet
   /* ---------------------------------------------------------------- */
@@ -529,7 +529,13 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
     const f = document.createElement("iframe");
     f.src = "https://tally.so/embed/" + TALLY_FORM_ID + "?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1&source=" + encodeURIComponent(source); // "source" = Tally hidden field
     f.title = "Outstudy early access"; f.loading = "lazy";
-    $("#formBox").textContent = ""; $("#formBox").appendChild(f);
+    f.style.minHeight = "460px";
+    // A plain link to the same form, for browsers or previews that block embedded forms
+    const alt = document.createElement("p"); alt.className = "k"; alt.style.marginTop = "10px";
+    const al = document.createElement("a"); al.href = "https://tally.so/r/" + TALLY_FORM_ID + "?source=" + encodeURIComponent(source); al.target = "_blank"; al.rel = "noopener";
+    al.textContent = "Form not showing? Open it here"; al.style.display = "inline-block"; al.style.padding = "12px 0"; al.addEventListener("click", () => track("waitlist-open-form"));
+    alt.append(al);
+    $("#formBox").textContent = ""; $("#formBox").append(f, alt);
     const t = document.createElement("script"); t.async = true; t.src = "https://tally.so/widgets/embed.js"; document.body.appendChild(t);
   }
   if (!TALLY_FORM_ID) {
