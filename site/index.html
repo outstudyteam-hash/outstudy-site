@@ -31,7 +31,7 @@
    IDEA: a premium sports-app scoreboard (red corner = you, blue = your rival) on top of a real study planner with an AI coach.
    PICTURE: the playable phone.
    COLOUR and TYPE: near-black, red (you), blue (rival), gold only for points; Inter Tight headlines, Inter body, tabular numbers.
-   LAYOUT: hero, how it works (the study loop + points), Compete + Plan, ranked, rules, video, early access, footer. */
+   LAYOUT: hero, video, how it works (the study loop + points), Compete + Plan, ranked, rules, video, early access, footer. */
 :root{--bg:#0A0A0D;--s1:#121217;--s2:#1A1A21;--line:#26262F;--red:#FF3B30;--red-d:#E0281E;--blue:#3B8BFF;--gold:#F5C451;--green:#34D07F;--txt:#F4F4F6;--mut:#9A9AA6}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -202,8 +202,9 @@ h2{font:800 clamp(34px,4.6vw,54px)/1.05 "Inter Tight",sans-serif;letter-spacing:
 .rules h3{font:800 clamp(24px,2.6vw,30px)/1.1 "Inter Tight";letter-spacing:-.03em;margin:0 0 8px}
 .rules h3 span{color:var(--red)}
 .rules p{margin:0;color:var(--mut)}
-.video{max-width:900px;margin:0 auto;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:var(--s1);color:var(--mut);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;border:1px solid var(--line)}
-.video iframe{width:100%;height:100%;border:0}
+.video{max-width:900px;margin:0 auto;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000;color:var(--mut);display:flex;align-items:center;justify-content:center;text-align:center;border:1px solid var(--line)}
+.video iframe,.video video{width:100%;height:100%;border:0;display:block;background:#000}
+#video{padding-top:clamp(20px,3vw,40px)}
 .wl{background:radial-gradient(50% 80% at 15% 0%,rgba(255,59,48,.14),transparent),var(--bg)}
 .wl .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:start}
 .formbox{background:#fff;color:#0A0A0D;border-radius:20px;padding:22px;min-height:200px;font-weight:500}
@@ -380,6 +381,21 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
   </div>
 </section>
 
+<section class="band" id="video">
+  <div class="wrap">
+    <p class="eyebrow">Watch</p>
+    <h2>See it in a minute.</h2>
+    <p class="sub">Study sessions, points, study battles, ranked, and the planner behind them.</p>
+    <div class="video" id="videoBox">
+      <video id="explainer" controls playsinline preload="none" poster="media/outstudy-explainer-poster.jpg" width="1280" height="720">
+        <source src="media/outstudy-explainer.mp4" type="video/mp4">
+        <track kind="captions" src="media/outstudy-explainer.vtt" srclang="en" label="English">
+        Your browser can't play this video.
+      </video>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="how">
   <div class="wrap">
     <p class="eyebrow">How it works</p>
@@ -453,18 +469,10 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
   <div class="wrap">
     <div><h3>Quit early, <span>score zero.</span></h3><p>Every lock-in is all or nothing.</p></div>
     <div><h3>Someone's always <span>ahead.</span></h3><p>Live scores. You'll know when your mate passes you.</p></div>
-    <div><h3>Built by a <span>student.</span></h3><p>Made at Trinity College Dublin by someone who loses hours to their phone too.</p></div>
+    <div><h3>Built by a <span>student.</span></h3><p>Made by a student who loses hours to their phone too.</p></div>
   </div>
 </section>
 
-<section class="band" id="video">
-  <div class="wrap">
-    <p class="eyebrow">Watch</p>
-    <h2>The whole thing in a minute.</h2>
-    <p class="sub">Study sessions, points, study battles, ranked, and the planner behind them.</p>
-    <div class="video" id="videoBox">The video goes here soon.</div>
-  </div>
-</section>
 
 <section class="band wl" id="waitlist">
   <div class="wrap">
@@ -477,7 +485,7 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
         <li>Bring your mates into the first study battles</li>
         <li>A founding-member badge on your profile</li>
       </ul>
-      <p class="priv">Ages 16+. We only use your email to tell you about Outstudy's launch and early access, and you can leave the list any time. Answers may be used, without names, in a student project at Trinity College Dublin. <a href="privacy.html">Privacy</a></p>
+      <p class="priv">Ages 16+. We only use your email to tell you about Outstudy's launch and early access, and you can leave the list any time. Answers may be used, only as totals or without names, to shape the app. <a href="privacy.html">Privacy</a></p>
     </div>
     <div class="formbox" id="formBox">The sign-up form loads here.</div>
   </div>
@@ -560,6 +568,13 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
     v.src = "https://www.youtube-nocookie.com/embed/" + YOUTUBE_VIDEO_ID;
     v.title = "Outstudy explainer video"; v.allow = "encrypted-media; picture-in-picture"; v.allowFullscreen = true;
     $("#videoBox").textContent = ""; $("#videoBox").appendChild(v);
+  }
+
+  const ex = $("#explainer");
+  if (ex) {
+    let started = false, done = false;
+    ex.addEventListener("play", () => { if (!started) { started = true; track("video-play"); } });
+    ex.addEventListener("ended", () => { if (!done) { done = true; track("video-complete"); } });
   }
 
   /* funnel: did they try the demo (once per visit), and did the sign-up form come into view (once per visit) */
