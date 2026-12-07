@@ -31,7 +31,7 @@
    IDEA: a premium sports-app scoreboard (red corner = you, blue = your rival) on top of a real study planner with an AI coach.
    PICTURE: the playable phone.
    COLOUR and TYPE: near-black, red (you), blue (rival), gold only for points; Inter Tight headlines, Inter body, tabular numbers.
-   LAYOUT: hero, video, how it works (the study loop + points), Compete + Plan, ranked, rules, video, early access, footer. */
+   LAYOUT: hero, video, how it works (the study loop + points), Compete + Plan, ranked, free vs pro, rules, early access, footer. */
 :root{--bg:#0A0A0D;--s1:#121217;--s2:#1A1A21;--line:#26262F;--red:#FF3B30;--red-d:#E0281E;--blue:#3B8BFF;--gold:#F5C451;--green:#34D07F;--txt:#F4F4F6;--mut:#9A9AA6}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -192,6 +192,14 @@ h2{font:800 clamp(34px,4.6vw,54px)/1.05 "Inter Tight",sans-serif;letter-spacing:
 .ptsbox h3{font:700 18px "Inter Tight";margin:0 0 10px}.ptsbox h3 small{font:500 13px Inter;color:var(--mut)}
 .plist{list-style:none;margin:0;padding:0}.plist li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
 .plist li:last-child{border-bottom:0}.plist b{font-weight:600;white-space:nowrap;text-align:right}.plist .g{color:var(--green)}.plist .r{color:#FF7A72}.plist .y{color:var(--gold)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.plan{background:var(--s1);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,30px)}
+.plan.pro{border-color:rgba(245,196,81,.55);background:linear-gradient(180deg,rgba(245,196,81,.08),var(--s1) 45%)}
+.plan h3{font:700 24px "Inter Tight";letter-spacing:-.02em;margin:0;display:flex;align-items:center;gap:10px}
+.tagp{font:600 12px Inter;color:var(--gold);border:1px solid rgba(245,196,81,.5);border-radius:99px;padding:3px 9px}
+.price{font:800 40px/1.1 "Inter Tight";margin:8px 0 14px}.price small{font:500 15px Inter;color:var(--mut)}
+.plan ul{list-style:none;margin:0;padding:0}.plan li{padding:9px 0 9px 26px;border-top:1px solid var(--line);position:relative;font-size:15px}
+.plan li::before{content:"✓";position:absolute;left:2px;color:var(--green);font-weight:700}.plan.pro li::before{color:var(--gold)}
 .ladder{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 16px;scroll-snap-type:x mandatory;scrollbar-width:thin}
 .rk{flex:0 0 132px;scroll-snap-align:start;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:16px 10px;text-align:center}
 .rk svg{width:52px;height:52px}
@@ -245,6 +253,7 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
       <a class="hide" href="#how" data-goatcounter-click="nav-how">How it works</a>
       <a class="hide" href="#features" data-goatcounter-click="nav-features">Features</a>
       <a class="hide" href="#ranked" data-goatcounter-click="nav-ranked">Ranked</a>
+      <a class="hide" href="#pricing" data-goatcounter-click="nav-pricing">Pro</a>
       <a class="btn sm" href="#waitlist" data-goatcounter-click="nav-waitlist">Get early access</a>
     </nav>
   </div>
@@ -462,6 +471,41 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
     <h2>Study more, rank up.</h2>
     <p class="sub">Every minute you lock in moves you up, from Wood to Diamond. Your rank shows on your profile and in every study battle, so your mates can see it. Everyone starts at Wood and ranks reset every semester.</p>
     <div class="ladder" id="ladder" tabindex="0" aria-label="Ranks"></div>
+  </div>
+</section>
+
+<section class="band" id="pricing" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">Free and Pro</p>
+    <h2>The whole game is free.</h2>
+    <p class="sub">Study sessions, points, study battles and Ranked are free for everyone. Pro adds extras for people who want more. Pro never buys points or rank, so every leaderboard stays fair.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>Free</h3>
+        <p class="price">€0</p>
+        <ul>
+          <li>Study sessions that block your apps</li>
+          <li>Points, and screen-time unlocks</li>
+          <li>Study battles with your mates</li>
+          <li>Ranked, Wood to Diamond</li>
+          <li>Daily goals and day planner</li>
+          <li>AI coach: 3 study plans a month</li>
+        </ul>
+      </div>
+      <div class="plan pro">
+        <h3>Outstudy Pro <span class="tagp">Planned</span></h3>
+        <p class="price">€2.99 <small>a month</small></p>
+        <ul>
+          <li><b>Everything in Free</b></li>
+          <li>Unlimited AI coach, and it re-plans your week when you fall behind</li>
+          <li>Insights: weekly report, your best study hours, time per subject</li>
+          <li>Group battles and private leagues for your class, team or society</li>
+          <li>Streak freeze: 2 missed days a month don't break your streak</li>
+          <li>Themes, app icons and profile badges</li>
+        </ul>
+      </div>
+    </div>
+    <p class="k" style="margin-top:12px">Planned pricing. It may change before launch.</p>
   </div>
 </section>
 
