@@ -1,0 +1,41 @@
+# Runs the site checks on every push and pull request. On a push to main that passes,
+# publishes site/ to GitHub Pages with the live address filled in (share image, canonical, sitemap, 404).
+# One-time setup: repo Settings -> Pages -> Source: "GitHub Actions".
+name: Check and deploy site
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: { group: pages-${{ github.ref }}, cancel-in-progress: true }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run check
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: site-screenshots, path: "checks/*.png" }
+  deploy:
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.deployment.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v6
+      - id: pages
+        uses: actions/configure-pages@v5
+      - run: node site/tools/set-url.mjs "${{ steps.pages.outputs.base_url }}" _site
+      - uses: actions/upload-pages-artifact@v4
+        with: { path: _site }
+      - id: deployment
+        uses: actions/deploy-pages@v4

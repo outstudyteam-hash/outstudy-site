@@ -1,0 +1,29 @@
+{
+  "name": "outstudy-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare-assets": "node scripts/prepare.mjs",
+    "studio": "npm run prepare-assets && remotion studio",
+    "record": "node scripts/record-demo.mjs",
+    "sfx": "python3 scripts/make-sfx.py",
+    "check": "node scripts/check-frames.mjs",
+    "render:all": "node scripts/render-all.mjs",
+    "render:nofootage": "ONLY=Master916NoFootage,Master169NoFootage,Cut30NoFootage,Shorts30NoFootage,ThumbnailNoFootage node scripts/render-all.mjs",
+    "render:916": "ONLY=Master916 node scripts/render-all.mjs",
+    "loudnorm": "node scripts/loudnorm.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.548",
+    "@remotion/fonts": "^4.0.548",
+    "@remotion/google-fonts": "^4.0.548",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "playwright": "^1.63.0",
+    "typescript": "^7.0.2"
+  }
+}

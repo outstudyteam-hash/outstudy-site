@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outstudy – Battle your friends at studying</title>
+<meta name="description" content="Battle your friends for study time, climb your league and earn points to unlock your apps. Set goals, plan your day and get an AI study coach. Get early access to Outstudy.">
+<meta property="og:title" content="Outstudy – Battle your friends at studying">
+<meta property="og:description" content="Your phone's been winning. Beat your mates instead. Get early access.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Outstudy">
+<meta property="og:url" content="__SITE_URL__/">
+<meta property="og:image" content="__SITE_URL__/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Outstudy: Your phone's been winning. Beat your mates instead.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Outstudy – Battle your friends at studying">
+<meta name="twitter:description" content="Your phone's been winning. Beat your mates instead. Get early access.">
+<meta name="twitter:image" content="__SITE_URL__/og-image.png">
+<link rel="canonical" href="__SITE_URL__/">
+<meta name="theme-color" content="#0A0A0D">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/InterTight-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Fonts are served from this site (no Google Fonts request, so no visitor IP goes to Google). Inter + Inter Tight, SIL Open Font Licence. */
+@font-face{font-family:"Inter Tight";src:url(fonts/InterTight-latin-var.woff2) format("woff2");font-weight:600 800;font-style:normal;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/Inter-latin-var.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+/* VOICE: a confident mate, not a teacher. Short, direct, competitive, serious about the work.
+   IDEA: a premium sports-app scoreboard (red corner = you, blue = your rival) on top of a real study planner with an AI coach.
+   PICTURE: the playable phone.
+   COLOUR and TYPE: near-black, red (you), blue (rival), gold only for points; Inter Tight headlines, Inter body, tabular numbers.
+   LAYOUT: hero, Compete + Plan (equal weight), how it works, leagues, rules, video, early access, footer. */
+:root{--bg:#0A0A0D;--s1:#121217;--s2:#1A1A21;--line:#26262F;--red:#FF3B30;--red-d:#E0281E;--blue:#3B8BFF;--gold:#F5C451;--green:#34D07F;--txt:#F4F4F6;--mut:#9A9AA6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+.hd{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.03em}
+header{position:sticky;top:0;z-index:20;background:rgba(10,10,13,.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;font:700 21px "Inter Tight",sans-serif;letter-spacing:-.03em;text-decoration:none}
+.brand svg{width:30px;height:30px}
+nav{display:flex;gap:24px;align-items:center;font-weight:500;font-size:15px}
+nav a{text-decoration:none;color:var(--mut);display:inline-flex;align-items:center;min-height:44px}
+nav a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:12px;border:1px solid transparent;font:700 19px/1 Inter,system-ui,sans-serif;letter-spacing:-.01em;cursor:pointer;text-decoration:none;color:#fff;background:var(--red);box-shadow:0 8px 24px rgba(255,59,48,.25);transition:background .15s,transform .15s}
+.btn:hover{background:var(--red-d)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;border-color:#3A3A45;box-shadow:none}
+.btn.ghost:hover{background:var(--s2)}
+.btn.blue{background:var(--blue);box-shadow:none}
+.btn.sm{min-height:40px;padding:0 16px;font-size:14px;font-weight:600;letter-spacing:0;border-radius:10px;box-shadow:none}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.scr button:focus-visible,.scr input:focus-visible{outline-offset:1px}
+.task:focus-within{border-color:#fff}
+.hero{position:relative;padding:clamp(32px,6vw,80px) 0 clamp(56px,8vw,104px);background:radial-gradient(50% 60% at 80% 40%,rgba(255,59,48,.16),transparent 70%),radial-gradient(40% 50% at 0% 100%,rgba(59,139,255,.10),transparent 70%)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.25;-webkit-mask-image:radial-gradient(70% 70% at 50% 40%,#000,transparent);mask-image:radial-gradient(70% 70% at 50% 40%,#000,transparent);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,5vw,64px);align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--s1);border-radius:999px;padding:6px 14px;font-weight:500;font-size:14px;color:var(--mut);margin-bottom:22px}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--green)}
+h1{font:800 clamp(42px,5.6vw,72px)/1.02 "Inter Tight",sans-serif;letter-spacing:-.03em;margin:0 0 20px;text-wrap:balance}
+h1 .r{color:var(--red)}
+.lead{font-size:clamp(18px,1.6vw,20px);max-width:32em;margin:0 0 22px;color:#D6D6DD}
+.pts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px;padding:0;list-style:none}
+.pts li{font-size:14px;font-weight:500;border:1px solid var(--line);background:var(--s1);border-radius:8px;padding:6px 10px;color:#E4E4EA}
+.pts li b{color:var(--red);font-weight:600}
+.pts li.p b{color:var(--blue)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.note{font-size:14px;color:var(--mut);margin-top:18px}
+.trydemo{display:none;align-items:center;gap:6px;min-height:44px;margin-top:4px;font-weight:600;color:var(--txt);text-decoration:none;border-bottom:1px solid #3A3A45;width:max-content}
+@media(max-width:860px){.trydemo{display:inline-flex}}
+.stage{position:relative}
+.tryit{position:absolute;z-index:5;top:8px;right:4%;font:600 12px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:8px}
+.tryit::before{content:"";width:28px;height:1px;background:var(--mut)}
+.phone{width:min(340px,100%);margin:0 auto;aspect-ratio:340/700;background:#050507;border-radius:48px;padding:10px;box-shadow:0 40px 90px rgba(0,0,0,.65),0 0 0 1px #2E2E38,0 0 120px rgba(255,59,48,.12);position:relative}
+.scr{position:relative;width:100%;height:100%;background:var(--s1);color:#fff;border-radius:39px;overflow:hidden;display:flex;flex-direction:column;font-size:14px}
+.notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:92px;height:25px;background:#050507;border-radius:20px;z-index:6}
+.proto{position:absolute;top:40px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:9.5px;font-weight:600;border:1px solid var(--line);color:var(--mut);padding:2px 8px;border-radius:6px;z-index:8;letter-spacing:.06em;text-transform:uppercase;background:var(--s1)}
+.view{flex:1;overflow:auto;padding:64px 14px 10px;display:none;scrollbar-width:none}
+.view.on{display:block}
+.vt{font:700 20px "Inter Tight";letter-spacing:-.02em;margin:0 0 10px}
+.hud{display:flex;gap:6px;margin-bottom:10px}
+.hud span{flex:1;background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:6px 4px;text-align:center;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+.hud small{display:block;font-size:9.5px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.07em}
+.vs{background:var(--s2);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}
+.vs .top{display:flex;justify-content:space-between;align-items:flex-end}
+.vs .n{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
+.vs .n i{display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:0}
+.vs .s{font:800 22px "Inter Tight";letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.vs .x{font:700 11px Inter;color:var(--mut);padding-bottom:6px}
+.split{display:flex;height:6px;border-radius:4px;overflow:hidden;margin:8px 0 6px;gap:2px}
+.split i{display:block;background:var(--red);transition:width .6s}.split u{display:block;flex:1;background:var(--blue)}
+.vs .meta{font-size:11px;color:var(--mut)}
+.goal{display:flex;align-items:center;gap:10px;background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:10px;font-size:12.5px}
+.goal .gr{width:30px;height:30px;flex:none}
+.goal b{font-weight:600;display:block}
+.goal small{color:var(--mut)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.chip{border:1px solid var(--line);background:transparent;color:#D6D6DD;border-radius:9px;padding:7px 12px;font:600 12.5px Inter,sans-serif;cursor:pointer;min-height:40px}
+.chip.on{background:#fff;color:#0A0A0D;border-color:#fff}
+.big{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:16px;background:var(--red);color:#fff;font:700 20px "Inter Tight",sans-serif;letter-spacing:-.01em;padding:17px 0;cursor:pointer;margin:0 0 12px;box-shadow:0 10px 30px rgba(255,59,48,.35)}
+.big:hover{background:var(--red-d)}
+.big svg{width:20px;height:20px}
+.card{background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.k{font-size:11.5px;color:var(--mut);font-weight:500}
+.bar{height:6px;border-radius:4px;background:#2A2A33;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:4px;background:var(--gold);transition:width .6s}
+.app{display:flex;align-items:center;gap:8px;padding:4px 0;border-top:1px solid var(--line);font-size:13px;font-weight:500}
+.app:first-of-type{border-top:0}
+.app b{width:20px;height:20px;border-radius:6px;background:#2A2A33;display:grid;place-items:center;font-size:11px;font-weight:600;color:var(--mut)}
+.app .pr{margin-left:auto;color:var(--gold);font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.app button{border:1px solid #3A3A45;background:transparent;color:#fff;border-radius:8px;padding:5px 12px;font:600 11.5px Inter,sans-serif;cursor:pointer;min-height:40px}
+.app button:hover:not(:disabled){border-color:var(--gold);color:var(--gold)}
+.app button:disabled{color:#5C5C68;cursor:default}
+.app button.open{border-color:var(--green);color:var(--green)}
+.coin{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--gold);margin-right:5px;vertical-align:0}
+.lock{position:absolute;inset:0;z-index:4;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 22px;background:radial-gradient(60% 45% at 50% 42%,rgba(255,59,48,.22),transparent),#08080B}
+.lock.on{display:flex}
+.count{font:800 110px "Inter Tight";letter-spacing:-.05em;color:#fff;animation:pop .6s ease-out}
+@keyframes pop{0%{transform:scale(1.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.ring{width:200px;height:200px}
+.lock .t{font:800 46px "Inter Tight";letter-spacing:-.03em;margin:-128px 0 84px;font-variant-numeric:tabular-nums}
+.lock strong{font:700 13px Inter;color:var(--red);letter-spacing:.18em;text-transform:uppercase}
+.lock small{color:var(--mut);font-size:12.5px;max-width:26ch}
+.apps{display:flex;gap:8px;margin:14px 0}
+.apps span{width:32px;height:32px;border-radius:9px;background:#1E1E25;border:1px solid var(--line);display:grid;place-items:center}
+.apps span::after{content:"";width:14px;height:2px;background:var(--red);transform:rotate(-40deg)}
+.endb{margin-top:16px;background:none;border:1px solid #3A3A45;color:#D6D6DD;border-radius:10px;padding:9px 16px;font:600 13px Inter,sans-serif;cursor:pointer;min-height:40px}
+.result{font:800 64px "Inter Tight";letter-spacing:-.04em;line-height:1;margin:6px 0 8px;font-variant-numeric:tabular-nums}
+.result.zero{color:var(--red)}.result.win{color:var(--gold)}
+.xp{position:absolute;z-index:7;left:50%;top:44%;transform:translateX(-50%);font:700 22px "Inter Tight";color:var(--gold);pointer-events:none;animation:fly 1.2s ease-out forwards}
+@keyframes fly{0%{opacity:0;transform:translate(-50%,8px)}20%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-60px)}}
+.lb ol{list-style:none;margin:0;padding:0}
+.lb li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;font-size:13px;font-weight:500;margin-bottom:4px;background:var(--s2);border:1px solid var(--line)}
+.lb li b{width:20px;font-size:12px;color:var(--mut);font-weight:600;text-align:center}
+.lb li.me{border-color:var(--red);background:rgba(255,59,48,.1)}
+.lb .m{margin-left:auto;font-variant-numeric:tabular-nums;color:#D6D6DD}
+.rank{display:flex;align-items:center;gap:12px}
+.badge{width:44px;height:44px;flex:none}
+.task{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:10px;background:var(--s2);border:1px solid var(--line);margin-bottom:5px;font-size:13px;font-weight:500;cursor:pointer}
+.task input{width:18px;height:18px;accent-color:var(--red);margin:0;flex:none}
+.tag{font-size:10.5px;font-weight:600;border-radius:6px;padding:2px 7px;white-space:nowrap;margin-left:auto}
+.tag.r{background:rgba(255,59,48,.15);color:#FF7A72}.tag.a{background:rgba(245,196,81,.14);color:var(--gold)}.tag.g{background:rgba(52,208,127,.14);color:var(--green)}.tag.b{background:rgba(59,139,255,.15);color:#8DB9FF}
+.bub{border-radius:14px;padding:9px 11px;margin-bottom:8px;font-size:12.5px;line-height:1.45;max-width:90%}
+.bub.u{background:var(--red);margin-left:auto;border-bottom-right-radius:4px}
+.bub.a{background:var(--s2);border:1px solid var(--line);border-bottom-left-radius:4px}
+.bub.a ol{margin:6px 0 0;padding-left:18px}
+.ai{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8DB9FF;margin-bottom:4px}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);background:#0D0D11;border-top:1px solid var(--line);padding:4px 4px 10px}
+.tabs button{border:0;background:none;padding:7px 0;font:600 10px Inter,sans-serif;color:#8A8A96;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:48px;border-radius:10px}
+.tabs button svg{width:20px;height:20px}
+.tabs button.on{color:#fff}
+.tabs button.on svg{color:var(--red)}
+.msg{font-size:12px;color:var(--gold);min-height:1em;margin:6px 0 0}
+.band{padding:clamp(64px,9vw,112px) 0}
+.eyebrow{font:600 13px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:0 0 12px}
+h2{font:800 clamp(34px,4.6vw,54px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.035em;margin:0 0 14px;text-wrap:balance}
+.sub{color:var(--mut);max-width:38em;margin:0 0 44px;font-size:18px}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:20px}
+.col{background:var(--s1);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,32px);position:relative;overflow:hidden}
+.col::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--red)}
+.col.p::before{background:var(--blue)}
+.col h3{font:700 24px "Inter Tight";letter-spacing:-.02em;margin:0 0 4px}
+.col>p{color:var(--mut);margin:0 0 18px}
+.it{display:flex;gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.it .ico{width:40px;height:40px;flex:none;border-radius:10px;display:grid;place-items:center;background:rgba(255,59,48,.12);color:var(--red)}
+.col.p .it .ico{background:rgba(59,139,255,.12);color:var(--blue)}
+.it .ico svg{width:22px;height:22px}
+.it h4{font:600 17px Inter;margin:0 0 2px}
+.it p{margin:0;color:var(--mut);font-size:15.5px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;counter-reset:s}
+.step{border-top:1px solid #3A3A45;padding-top:18px}
+.step::before{counter-increment:s;content:"0" counter(s);display:block;font:700 14px Inter;color:var(--red);margin-bottom:10px;letter-spacing:.06em}
+.step h3{font:700 22px "Inter Tight";letter-spacing:-.02em;margin:0 0 6px}
+.step p{margin:0;color:var(--mut)}
+.ladder{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 16px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.rk{flex:0 0 132px;scroll-snap-align:start;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:16px 10px;text-align:center}
+.rk svg{width:52px;height:52px}
+.rk b{display:block;font:700 17px "Inter Tight";margin-top:8px}
+.rk small{color:var(--mut);font-size:13px}
+.rules{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--s1)}
+.rules .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:28px}
+.rules h3{font:800 clamp(24px,2.6vw,30px)/1.1 "Inter Tight";letter-spacing:-.03em;margin:0 0 8px}
+.rules h3 span{color:var(--red)}
+.rules p{margin:0;color:var(--mut)}
+.video{max-width:900px;margin:0 auto;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:var(--s1);color:var(--mut);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;border:1px solid var(--line)}
+.video iframe{width:100%;height:100%;border:0}
+.wl{background:radial-gradient(50% 80% at 15% 0%,rgba(255,59,48,.14),transparent),var(--bg)}
+.wl .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.formbox{background:#fff;color:#0A0A0D;border-radius:20px;padding:22px;min-height:200px;font-weight:500}
+.formbox iframe{width:100%;border:0;min-height:440px}
+.formbox.empty{background:var(--s1);color:var(--txt);border:1px solid var(--line)}
+.formbox.empty h3{font:800 26px/1.15 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:0 0 8px}
+.formbox.empty p{color:var(--mut);margin:0 0 18px}
+.perks{list-style:none;padding:0;margin:0 0 20px}
+.perks li{display:flex;gap:10px;align-items:center;margin-bottom:10px;font-weight:500}
+.perks li::before{content:"";width:20px;height:20px;flex:none;border-radius:6px;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.priv{font-size:13px;color:var(--mut);margin-top:14px}
+footer{padding:36px 0;font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+footer .fl{display:flex;gap:20px}
+footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D6D6DD}
+.modal{position:fixed;inset:0;background:rgba(5,5,7,.7);display:none;align-items:center;justify-content:center;z-index:50;padding:18px}
+.modal.on{display:flex}
+.mbox{background:var(--s1);border:1px solid var(--line);border-radius:22px;max-width:420px;width:100%;padding:30px;text-align:center}
+.mbox h3{font:800 30px "Inter Tight";letter-spacing:-.03em;margin:0 0 8px}
+.mbox p{color:var(--mut);margin:0 0 22px}
+.mbox .ctas{justify-content:center}
+.stick{display:none;position:fixed;left:12px;right:12px;bottom:14px;z-index:30}
+@media(max-width:860px){.hero .wrap,.wl .wrap{grid-template-columns:minmax(0,1fr)}nav a.hide{display:none}.tryit{display:none}}
+.stick{transition:opacity .2s,transform .2s}.stick.off{opacity:0;transform:translateY(16px);pointer-events:none;visibility:hidden}
+@media(max-width:600px){.stick{display:flex}body{padding-bottom:84px}header .btn{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Outstudy home">
+      <svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="114" fill="#FF3B30"/><path d="M184 250V178a72 72 0 0 1 144 0v72" fill="none" stroke="#fff" stroke-width="46" stroke-linecap="round"/><circle cx="256" cy="318" r="124" fill="#fff"/><path d="M198 348l58-58 58 58" fill="none" stroke="#FF3B30" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      outstudy
+    </a>
+    <nav>
+      <a class="hide" href="#features" data-goatcounter-click="nav-features">Features</a>
+      <a class="hide" href="#how" data-goatcounter-click="nav-how">How it works</a>
+      <a class="hide" href="#leagues" data-goatcounter-click="nav-leagues">Leagues</a>
+      <a class="btn sm" href="#waitlist" data-goatcounter-click="nav-waitlist">Get early access</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="pill"><i></i>Early access opening soon</div>
+      <h1>Your phone's been winning. <span class="r">Beat your mates instead.</span></h1>
+      <p class="lead">Battle your friends for study time and climb your league. Earn points to unlock your apps. Set goals, plan your day and let the AI coach build the plan.</p>
+      <ul class="pts">
+        <li><b>●</b> Battles</li><li><b>●</b> Leagues</li><li><b>●</b> Points unlock apps</li>
+        <li class="p"><b>●</b> Goals</li><li class="p"><b>●</b> Day planner</li><li class="p"><b>●</b> AI coach</li>
+      </ul>
+      <div class="ctas">
+        <a class="btn" href="#waitlist" data-goatcounter-click="hero-waitlist">Get early access</a>
+        <button class="btn ghost" type="button" id="dl" data-goatcounter-click="download-click">Download</button>
+      </div>
+      <p class="note">Coming to iPhone and Android. The phone on this page is a working prototype. Try it.</p>
+      <a class="trydemo" href="#demo" data-goatcounter-click="hero-try-demo">Try the demo <span aria-hidden="true">↓</span></a>
+    </div>
+
+    <div class="stage" id="demo">
+      <div class="tryit" aria-hidden="true">Try it</div>
+      <div class="phone" aria-label="Playable prototype of the Outstudy app">
+        <div class="scr">
+          <div class="notch"></div>
+          <div class="proto">Prototype · sample data</div>
+
+          <div class="view on" id="v-home" role="tabpanel" aria-labelledby="t-home">
+            <div class="hud">
+              <span><small>Streak</small>6 days</span>
+              <span><small>Today</small><em id="todayMin" style="font-style:normal">2h 15m</em></span>
+              <span><small>Points</small><em id="pts" style="font-style:normal">340</em></span>
+            </div>
+            <div class="vs">
+              <div class="top">
+                <div><div class="n"><i style="background:var(--red)"></i>You</div><div class="s" id="meScore">6h 10m</div></div>
+                <div class="x">VS</div>
+                <div style="text-align:right"><div class="n"><i style="background:var(--blue)"></i>Sean</div><div class="s">5h 40m</div></div>
+              </div>
+              <div class="split"><i id="split" style="width:52%"></i><u></u></div>
+              <div class="meta" id="vsMeta">7-day battle · 3 days left · you're 0h 30m ahead</div>
+            </div>
+            <div class="goal">
+              <svg class="gr" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="#2A2A33" stroke-width="4"/><circle id="goalArc" cx="18" cy="18" r="15" fill="none" stroke="#3B8BFF" stroke-width="4" stroke-linecap="round" stroke-dasharray="94.2" stroke-dashoffset="52" transform="rotate(-90 18 18)"/></svg>
+              <div><b>Daily goal: 4h</b><small id="goalTxt">2h 15m done · 1h 45m to go</small></div>
+            </div>
+            <div class="chips" role="group" aria-label="Lock-in length">
+              <button class="chip on" data-m="25">25 min</button><button class="chip" data-m="50">50 min</button><button class="chip" data-m="90">90 min</button>
+            </div>
+            <button class="big" id="lockBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 11V8a4 4 0 0 1 8 0v3"/><rect x="5" y="11" width="14" height="10" rx="3" fill="currentColor" stroke="none"/></svg>Lock in</button>
+            <div class="card">
+              <div class="row" style="margin-bottom:4px"><span class="k">Spend points to unlock apps</span><span class="k" id="unlockTxt">All free at 4h</span></div>
+              <div id="apps"></div>
+              <p class="msg" id="appMsg" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="view" id="v-battles" role="tabpanel" aria-labelledby="t-battles">
+            <p class="vt">Battles</p>
+            <div class="vs">
+              <div class="top">
+                <div><div class="n"><i style="background:var(--red)"></i>You</div><div class="s">6h 10m</div></div>
+                <div class="x">VS</div>
+                <div style="text-align:right"><div class="n"><i style="background:var(--blue)"></i>Sean</div><div class="s">5h 40m</div></div>
+              </div>
+              <div class="split"><i style="width:52%"></i><u></u></div>
+              <div class="meta">Live · 3 days left</div>
+            </div>
+            <div class="card">
+              <div class="k" style="margin-bottom:8px">New battle: pick a length</div>
+              <div class="chips" id="lenChips" role="group" aria-label="Battle length"><button class="chip">1d</button><button class="chip">3d</button><button class="chip on">7d</button><button class="chip">14d</button><button class="chip">30d</button></div>
+              <div class="row" style="gap:8px"><button class="btn sm" style="flex:1" data-demo="challenge-friend">Challenge a mate</button><button class="btn sm blue" style="flex:1" data-demo="random-rival">Random rival</button></div>
+            </div>
+            <p class="msg" id="battleMsg" aria-live="polite"></p>
+          </div>
+
+          <div class="view lb" id="v-ranks" role="tabpanel" aria-labelledby="t-ranks">
+            <p class="vt">Leagues</p>
+            <div class="card rank">
+              <svg class="badge" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4l24 10v18c0 14-10 24-24 28C18 56 8 46 8 32V14z" fill="#C3CAD3"/><path d="M32 11l18 8v13c0 11-8 19-18 22-10-3-18-11-18-22V19z" fill="#8C96A3"/><path d="M23 35l9-9 9 9" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div style="flex:1"><div style="font:700 17px 'Inter Tight'">Silver II</div><div class="k">320 pts to Gold</div><div class="bar"><i style="width:68%"></i></div></div>
+            </div>
+            <div class="chips"><button class="chip on" data-lb="friends">Mates</button><button class="chip" data-lb="college">Courses</button><button class="chip" data-lb="world">World</button></div>
+            <ol id="lbList"></ol>
+          </div>
+
+          <div class="view" id="v-plan" role="tabpanel" aria-labelledby="t-plan">
+            <p class="vt" style="margin-bottom:4px">Today</p>
+            <p class="k" style="margin:0 0 10px">1 task rolled over from yesterday.</p>
+            <div id="tasks"></div>
+            <p class="vt" style="font-size:16px;margin:14px 0 8px">Deadlines</p>
+            <div class="task"><span>Stats assignment</span><span class="tag r">2 days</span></div>
+            <div class="task"><span>Marketing essay</span><span class="tag a">6 days</span></div>
+            <div class="task"><span>Accounting exam</span><span class="tag g">14 days</span></div>
+          </div>
+
+          <div class="view" id="v-coach" role="tabpanel" aria-labelledby="t-coach">
+            <p class="vt">AI coach</p>
+            <div class="bub u">Stats exam on 20 Dec. I've done nothing. Help.</div>
+            <div class="bub a"><div class="ai">✦ Coach</div>14 days is enough. Here's the plan:<ol><li>Days 1–5: one topic a day, 2 × 50 min</li><li>Days 6–10: past papers, 90 min</li><li>Days 11–14: weak spots + one mock</li></ol></div>
+            <div class="bub a" id="coachMore" style="display:none"><div class="ai">✦ Coach</div>Added to your plan. First lock-in: 50 min on probability, today at 4pm. Sean's ahead by 30 min this week, so this one counts.</div>
+            <button class="btn sm" style="width:100%" id="coachAdd">Add to my plan</button>
+          </div>
+
+          <nav class="tabs" aria-label="Prototype tabs" role="tablist">
+            <button class="on" data-v="home" role="tab" id="t-home" aria-controls="v-home" aria-selected="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10z"/></svg>Home</button>
+            <button data-v="battles" role="tab" id="t-battles" aria-controls="v-battles" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20L14 10M14 4l6 6-3 3-6-6zM20 20L10 10M4 10l6-6"/></svg>Battles</button>
+            <button data-v="ranks" role="tab" id="t-ranks" aria-controls="v-ranks" aria-selected="false"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h10v6a5 5 0 0 1-10 0zM4 5h3v3a3 3 0 0 1-3-3zM20 5h-3v3a3 3 0 0 0 3-3zM10 15h4v3h3v3H7v-3h3z"/></svg>Leagues</button>
+            <button data-v="plan" role="tab" id="t-plan" aria-controls="v-plan" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Plan</button>
+            <button data-v="coach" role="tab" id="t-coach" aria-controls="v-coach" aria-selected="false"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.3L20 10l-5.8 1.8L12 18l-2.2-6.2L4 10l5.8-1.7zM19 15l1 2.6 2.5.9-2.5.9L19 22l-1-2.6-2.5-.9 2.5-.9z"/></svg>Coach</button>
+          </nav>
+
+          <div class="lock" id="lock" role="dialog" aria-modal="true" aria-label="Locked in">
+            <div class="count" id="count">3</div>
+            <div id="timerWrap" style="display:none;flex-direction:column;align-items:center">
+              <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88" stroke="#1E1E25" stroke-width="10" fill="none"/><circle id="arc" cx="100" cy="100" r="88" stroke="#FF3B30" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="553" stroke-dashoffset="553" transform="rotate(-90 100 100)"/></svg>
+              <div class="t" id="clock">25:00</div>
+              <strong>Locked in</strong>
+              <div class="apps" aria-label="Blocked apps"><span></span><span></span><span></span><span></span></div>
+              <small>Apps are blocked. Demo runs at 120x speed.</small>
+            </div>
+            <div id="resWrap" style="display:none;flex-direction:column;align-items:center">
+              <div class="result" id="resBig" aria-live="polite">+50</div>
+              <small id="resTxt"></small>
+            </div>
+            <button class="endb" id="endBtn">Quit early (scores 0)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="features">
+  <div class="wrap">
+    <p class="eyebrow">One app, two sides</p>
+    <h2>Compete like a game. Plan like a pro.</h2>
+    <p class="sub">Most focus apps are easy to switch off. Outstudy gives you a rival to beat and a plan to follow, so you keep coming back.</p>
+    <div class="duo">
+      <div class="col">
+        <h3>Compete</h3>
+        <p>The reason you open it.</p>
+        <div class="it"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20L14 10M14 4l6 6-3 3-6-6zM20 20L10 10M4 10l6-6"/></svg></div><div><h4>Battles</h4><p>Challenge a friend or a random rival for 1 day to 30 days. Most minutes locked in wins. Quit a session early and it scores zero.</p></div></div>
+        <div class="it"><div class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h10v6a5 5 0 0 1-10 0zM4 5h3v3a3 3 0 0 1-3-3zM20 5h-3v3a3 3 0 0 0 3-3zM10 15h4v3h3v3H7v-3h3z"/></svg></div><div><h4>Leagues</h4><p>Climb your mates, your course, your college and the world. Wood to Diamond, with a new season every semester.</p></div></div>
+        <div class="it"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></div><div><h4>Points unlock your apps</h4><p>Every minute studied earns a point. Spend points to unlock TikTok, Instagram and the rest. Your worst distraction costs the most.</p></div></div>
+      </div>
+      <div class="col p">
+        <h3>Plan</h3>
+        <p>The reason you keep it.</p>
+        <div class="it"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></div><div><h4>Goals</h4><p>Set a daily target and big goals like "pass Stats". See exactly how far you've got, every day.</p></div></div>
+        <div class="it"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></div><div><h4>Day planner</h4><p>Today's tasks, deadlines in red, amber and green, and anything unfinished rolls over to tomorrow.</p></div></div>
+        <div class="it"><div class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.3L20 10l-5.8 1.8L12 18l-2.2-6.2L4 10l5.8-1.7z"/></svg></div><div><h4>AI coach</h4><p>Tell it your exams and deadlines. It breaks them into daily lock-ins and adjusts when life gets in the way.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="how" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2>Set it. Lock in. Win the week.</h2>
+    <p class="sub">Three steps, every day.</p>
+    <div class="steps">
+      <div class="step"><h3>Set your goal</h3><p>Add your deadlines. The AI coach turns them into today's plan.</p></div>
+      <div class="step"><h3>Lock in</h3><p>Hit the button and your apps are blocked. Finish to bank the minutes and the points.</p></div>
+      <div class="step"><h3>Beat your mates</h3><p>Your minutes count in every battle and league you're in. Spend points on screen time you earned.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="leagues" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">Leagues</p>
+    <h2>Wood to Diamond.</h2>
+    <p class="sub">Everyone starts at Wood. Ranks reset every semester, so there's always a climb.</p>
+    <div class="ladder" id="ladder" tabindex="0" aria-label="Ranks"></div>
+  </div>
+</section>
+
+<section class="band rules">
+  <div class="wrap">
+    <div><h3>Quit early, <span>score zero.</span></h3><p>Every lock-in is all or nothing.</p></div>
+    <div><h3>Someone's always <span>ahead.</span></h3><p>Live scores. You'll know when your mate passes you.</p></div>
+    <div><h3>Built by a <span>student.</span></h3><p>Made at Trinity College Dublin by someone who loses hours to their phone too.</p></div>
+  </div>
+</section>
+
+<section class="band" id="video">
+  <div class="wrap">
+    <p class="eyebrow">Watch</p>
+    <h2>The whole thing in 60 seconds.</h2>
+    <p class="sub">Battles, leagues, points, and the planner behind them.</p>
+    <div class="video" id="videoBox">The video goes here soon.</div>
+  </div>
+</section>
+
+<section class="band wl" id="waitlist">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Early access</p>
+      <h2>Get in first.</h2>
+      <p class="lead">Outstudy isn't out yet. Get on the list and you're in before launch.</p>
+      <ul class="perks">
+        <li>Access before anyone else</li>
+        <li>Bring your mates into the first battles</li>
+        <li>A founding-member badge on your profile</li>
+      </ul>
+      <p class="priv">Ages 16+. We only use your email to tell you about Outstudy's launch and early access, and you can leave the list any time. Answers may be used, without names, in a student project at Trinity College Dublin. <a href="privacy.html">Privacy</a></p>
+    </div>
+    <div class="formbox" id="formBox">The sign-up form loads here.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Outstudy. A student startup.</span>
+    <span class="fl"><a href="privacy.html">Privacy</a><a href="#top">Back to top</a></span>
+  </div>
+</footer>
+
+<a class="btn stick off" href="#waitlist" data-goatcounter-click="sticky-waitlist">Get early access</a>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="mbox">
+    <h3 id="mt">Not out yet.</h3>
+    <p>Outstudy is still being built. Get on the early access list and you'll be first in at launch.</p>
+    <div class="ctas">
+      <a class="btn" href="#waitlist" id="mJoin" data-goatcounter-click="download-to-waitlist">Get early access</a>
+      <button class="btn ghost" id="mClose">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+  /* ---------- SETTINGS: fill these in (see setup guide) ---------- */
+  const GOATCOUNTER_CODE = "";   // e.g. "outstudy" from outstudy.goatcounter.com
+  const TALLY_FORM_ID = "";      // e.g. "wMxbQ4" from tally.so/r/wMxbQ4
+  const YOUTUBE_VIDEO_ID = "";   // e.g. "dQw4w9WgXcQ" from the YouTube link
+  const CONTACT_EMAIL = "";      // e.g. "hello@outstudy.app": used if the form isn't set up yet
+  /* ---------------------------------------------------------------- */
+
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const params = new URLSearchParams(location.search);
+  const source = (params.get("utm_source") || params.get("ref") || "direct").replace(/[^a-z0-9_-]/gi, "").slice(0, 30) || "direct";
+  const reduce = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  if (GOATCOUNTER_CODE) {
+    const s = document.createElement("script");
+    s.async = true; s.src = "https://gc.zgo.at/count.js";
+    s.dataset.goatcounter = "https://" + GOATCOUNTER_CODE + ".goatcounter.com/count";
+    document.body.appendChild(s);
+  }
+  const track = name => { try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({ path: name, title: name, event: true }); } catch (e) {} };
+
+  if (TALLY_FORM_ID) {
+    const f = document.createElement("iframe");
+    f.src = "https://tally.so/embed/" + TALLY_FORM_ID + "?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1&source=" + encodeURIComponent(source); // "source" = Tally hidden field
+    f.title = "Outstudy early access"; f.loading = "lazy";
+    $("#formBox").textContent = ""; $("#formBox").appendChild(f);
+    const t = document.createElement("script"); t.async = true; t.src = "https://tally.so/widgets/embed.js"; document.body.appendChild(t);
+  }
+  if (!TALLY_FORM_ID) {
+    // No form yet: never show an empty box. Offer email sign-up instead, or say when it opens.
+    const box = $("#formBox"); box.textContent = ""; box.classList.add("empty");
+    const h = document.createElement("h3"); h.textContent = "The list opens very soon.";
+    const p = document.createElement("p");
+    box.append(h, p);
+    if (CONTACT_EMAIL) {
+      p.textContent = "Want in now? Email us and we'll add you to the early access list.";
+      const a = document.createElement("a"); a.className = "btn"; a.textContent = "Email to join";
+      a.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Outstudy early access") + "&body=" + encodeURIComponent("Add me to the Outstudy early access list. I'm 16 or older. (source: " + source + ")");
+      a.addEventListener("click", () => track("waitlist-email-click"));
+      box.append(a);
+    } else {
+      p.textContent = "Sign-ups aren't open yet. Check back in a few days.";
+    }
+  }
+  if (YOUTUBE_VIDEO_ID) {
+    const v = document.createElement("iframe");
+    v.src = "https://www.youtube-nocookie.com/embed/" + YOUTUBE_VIDEO_ID;
+    v.title = "Outstudy explainer video"; v.allow = "encrypted-media; picture-in-picture"; v.allowFullscreen = true;
+    $("#videoBox").textContent = ""; $("#videoBox").appendChild(v);
+  }
+
+  /* funnel: did they try the demo (once per visit), and did the sign-up form come into view (once per visit) */
+  const once = {};
+  const trackOnce = name => { if (!once[name]) { once[name] = 1; track(name); } };
+  $(".scr").addEventListener("click", e => { if (e.target.closest("button, input, label")) trackOnce("demo-engaged"); });
+  if ("IntersectionObserver" in window) {
+    const fo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { trackOnce("waitlist-view"); fo.disconnect(); } }), { threshold: 0.5 });
+    fo.observe($("#formBox"));
+  }
+
+  /* scroll depth: once per visit */
+  const seen = {};
+  const onScroll = () => {
+    const h = document.documentElement, max = h.scrollHeight - innerHeight;
+    if (max <= 0) return;
+    const p = scrollY / max;
+    [50, 90].forEach(n => { if (p >= n / 100 && !seen[n]) { seen[n] = 1; track("scroll-" + n); } });
+    if (seen[50] && seen[90]) removeEventListener("scroll", onScroll);
+  };
+  addEventListener("scroll", onScroll, { passive: true });
+
+  /* sticky mobile button: only once the hero button is off screen, and not over the sign-up form (one red button per screen) */
+  if ("IntersectionObserver" in window) {
+    const vis = {};
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => { vis[e.target.id || "hero"] = e.isIntersecting; });
+      $(".stick").classList.toggle("off", !!(vis.hero || vis.waitlist));
+    });
+    io.observe($(".hero .ctas")); io.observe($("#waitlist"));
+  } else $(".stick").classList.remove("off");
+
+  const modal = $("#modal");
+  $("#dl").addEventListener("click", () => { modal.classList.add("on"); $("#mJoin").focus(); });
+  const closeModal = () => modal.classList.remove("on");
+  $("#mClose").addEventListener("click", closeModal);
+  $("#mJoin").addEventListener("click", closeModal);
+  modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+  const ranks = [["Wood", "#8A6A4F", "#5E4632", "Start here"], ["Bronze", "#C98B5A", "#8F5C35", "10h"], ["Silver", "#C3CAD3", "#8C96A3", "25h"], ["Gold", "#E8C15A", "#B08D2E", "50h"], ["Platinum", "#9ED9D3", "#5BA39C", "80h"], ["Emerald", "#4CC98A", "#2A8A5A", "120h"], ["Diamond", "#9CC2FF", "#3B8BFF", "170h"], ["Locked In", "#FF3B30", "#B8231B", "Top 1%"]];
+  ranks.forEach(r => {
+    const d = document.createElement("div"); d.className = "rk";
+    d.innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4l24 10v18c0 14-10 24-24 28C18 56 8 46 8 32V14z" fill="' + r[1] + '"/><path d="M32 11l18 8v13c0 11-8 19-18 22-10-3-18-11-18-22V19z" fill="' + r[2] + '"/><path d="M23 35l9-9 9 9" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const b = document.createElement("b"); b.textContent = r[0];
+    const s = document.createElement("small"); s.textContent = r[3];
+    d.append(b, s); $("#ladder").appendChild(d);
+  });
+
+  const fmt = m => Math.floor(m / 60) + "h " + String(m % 60).padStart(2, "0") + "m";
+  let today = 135, me = 370, plan = 25, timer = null, cd = null, left = 0, pts = 340;
+  const op = 340, GOAL = 240;
+  const apps = [["TikTok", 60], ["Instagram", 50], ["YouTube", 40], ["Snapchat", 30]];
+  const pop = txt => {
+    if (reduce) return;
+    const p = document.createElement("div"); p.className = "xp"; p.textContent = txt;
+    $(".scr").appendChild(p); setTimeout(() => p.remove(), 1300);
+  };
+  const renderApps = () => {
+    $("#pts").textContent = pts;
+    const box = $("#apps"); box.textContent = "";
+    apps.forEach((a, i) => {
+      const row = document.createElement("div"); row.className = "app";
+      const b = document.createElement("b"); b.textContent = i + 1;
+      const n = document.createElement("span"); n.textContent = a[0];
+      const pr = document.createElement("span"); pr.className = "pr";
+      const c = document.createElement("i"); c.className = "coin"; pr.append(c, document.createTextNode(a[1] + " / 15m"));
+      const btn = document.createElement("button");
+      btn.textContent = a[2] ? "Open" : "Unlock"; if (a[2]) btn.className = "open";
+      btn.disabled = !a[2] && pts < a[1];
+      btn.addEventListener("click", () => {
+        if (a[2]) return;
+        pts -= a[1]; a[2] = 1; track("demo-unlock-" + a[0].toLowerCase());
+        pop("−" + a[1] + " pts");
+        $("#appMsg").textContent = a[0] + " unlocked for 15 min. Your #1 distraction costs the most.";
+        renderApps();
+      });
+      row.append(b, n, pr, btn); box.appendChild(row);
+    });
+  };
+  renderApps();
+
+  const renderGoal = () => {
+    const done = Math.min(today, GOAL);
+    $("#goalArc").setAttribute("stroke-dashoffset", String(94.2 * (1 - done / GOAL)));
+    $("#goalTxt").textContent = today >= GOAL ? fmt(today) + " done · goal hit" : fmt(today) + " done · " + fmt(GOAL - today) + " to go";
+  };
+  renderGoal();
+
+  $$(".tabs button").forEach(b => b.addEventListener("click", () => {
+    $$(".tabs button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", x === b ? "true" : "false"); });
+    $$(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + b.dataset.v));
+    track("demo-tab-" + b.dataset.v);
+  }));
+  $$("#v-home .chips .chip").forEach(c => c.addEventListener("click", () => {
+    $$("#v-home .chips .chip").forEach(x => x.classList.toggle("on", x === c));
+    plan = +c.dataset.m; track("demo-length-" + plan);
+  }));
+  $$("#lenChips .chip").forEach(c => c.addEventListener("click", () => {
+    $$("#lenChips .chip").forEach(x => x.classList.toggle("on", x === c));
+    const d = parseInt(c.textContent, 10);
+    $("#battleMsg").textContent = d + "-day battle picked. Most minutes locked in over " + (d === 1 ? "24 hours" : d + " days") + " wins.";
+    track("demo-battle-length");
+  }));
+  $$("[data-demo]").forEach(b => b.addEventListener("click", () => {
+    track("demo-" + b.dataset.demo);
+    $("#battleMsg").textContent = b.dataset.demo === "random-rival"
+      ? "Matching you with a rival at your rank comes in the real app. Get early access to play for real."
+      : "Battle invites go out in the real app. Get early access and bring your mates.";
+  }));
+  $("#coachAdd").addEventListener("click", e => {
+    track("demo-coach-add-plan");
+    $("#coachMore").style.display = "block";
+    e.currentTarget.textContent = "Added ✓"; e.currentTarget.disabled = true;
+  });
+
+  const arc = $("#arc"), L = 553;
+  const draw = () => {
+    $("#clock").textContent = String(Math.floor(left / 60)).padStart(2, "0") + ":" + String(left % 60).padStart(2, "0");
+    arc.setAttribute("stroke-dashoffset", String(L * left / (plan * 60)));
+  };
+  const show = id => ["count", "timerWrap", "resWrap"].forEach(x => { $("#" + x).style.display = x === id ? "flex" : "none"; });
+  const stop = () => { clearInterval(timer); clearInterval(cd); timer = null; cd = null; };
+  const finish = done => {
+    stop();
+    const mins = done ? plan : 0;
+    show("resWrap");
+    $("#resBig").textContent = done ? "+" + plan : "0";
+    $("#resBig").className = "result " + (done ? "win" : "zero");
+    $("#resTxt").textContent = done ? "Locked in for " + plan + " min. +" + plan + " points, and further ahead of Sean." : "You quit early, so that session scores zero. Sean says thanks.";
+    $("#endBtn").textContent = "Back"; $("#endBtn").dataset.back = "1";
+    today += mins; me += mins; pts += mins;
+    $("#todayMin").textContent = fmt(today); $("#meScore").textContent = fmt(me);
+    $("#vsMeta").textContent = "7-day battle · 3 days left · you're " + fmt(me - op) + " ahead";
+    $("#split").style.width = Math.round(100 * me / (me + op)) + "%";
+    const togo = GOAL - today;
+    $("#unlockTxt").textContent = togo > 0 ? "All free in " + fmt(togo) : "All apps free today";
+    renderApps(); renderGoal();
+    if (done) pop("+" + plan + " pts");
+    track(done ? "demo-lockin-complete" : "demo-lockin-ended-early");
+  };
+  $("#lockBtn").addEventListener("click", () => {
+    track("demo-lockin-start");
+    left = plan * 60; draw();
+    $("#endBtn").textContent = "Quit early (scores 0)"; delete $("#endBtn").dataset.back;
+    $("#lock").classList.add("on"); $("#endBtn").focus();
+    let n = 3; show("count"); $("#count").textContent = n;
+    cd = setInterval(() => {
+      n--;
+      if (n > 0) { const c = $("#count"); c.textContent = n; c.style.animation = "none"; void c.offsetWidth; c.style.animation = ""; return; }
+      clearInterval(cd); cd = null;
+      show("timerWrap");
+      timer = setInterval(() => { left = Math.max(0, left - 60); draw(); if (!left) finish(true); }, reduce ? 250 : 500);
+    }, reduce ? 300 : 700);
+  });
+  $("#endBtn").addEventListener("click", e => {
+    if (e.currentTarget.dataset.back) { $("#lock").classList.remove("on"); $("#lockBtn").focus(); return; }
+    finish(false);
+  });
+
+  const boards = {
+    friends: [["Sean", 340], ["You", 370, 1], ["Aoife", 315], ["Cian", 290], ["Niamh", 240]],
+    college: [["Business", 18420], ["Law", 17310], ["Engineering", 16050], ["Medicine", 15880], ["Arts", 14200]],
+    world: [["Priya, India", 9140], ["Tom, UK", 8710], ["Lucía, Spain", 8395], ["Ken, Japan", 8020], ["Ama, Ghana", 7860]]
+  };
+  const renderLb = k => {
+    const list = boards[k].slice().sort((a, b) => b[1] - a[1]);
+    const ol = $("#lbList"); ol.textContent = "";
+    list.forEach((r, i) => {
+      const li = document.createElement("li"); if (r[2]) li.className = "me";
+      const b = document.createElement("b"); b.textContent = i + 1;
+      const n = document.createElement("span"); n.textContent = r[0];
+      const m = document.createElement("span"); m.className = "m"; m.textContent = k === "college" ? r[1].toLocaleString() + "h" : fmt(r[1]);
+      li.append(b, n, m); ol.appendChild(li);
+    });
+  };
+  $$("[data-lb]").forEach(c => c.addEventListener("click", () => {
+    $$("[data-lb]").forEach(x => x.classList.toggle("on", x === c));
+    renderLb(c.dataset.lb); track("demo-leaderboard-" + c.dataset.lb);
+  }));
+  renderLb("friends");
+
+  const tasks = [["Stats: redo Q3 and Q4", "Rolled over", "r"], ["Stats: write up results", "50m", "b"], ["Essay: outline 3 arguments", "25m", "b"], ["Accounting: 10 past-paper MCQs", "25m", "b"]];
+  tasks.forEach(t => {
+    const row = document.createElement("label"); row.className = "task";
+    const cb = document.createElement("input"); cb.type = "checkbox";
+    cb.addEventListener("change", () => { track("demo-task-tick"); if (cb.checked) pop("Done"); });
+    const sp = document.createElement("span"); sp.textContent = t[0];
+    const tg = document.createElement("span"); tg.className = "tag " + t[2]; tg.textContent = t[1];
+    row.append(cb, sp, tg); $("#tasks").appendChild(row);
+  });
+}
+</script>
+</body>
+</html>

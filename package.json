@@ -1,0 +1,13 @@
+{
+  "name": "outstudy",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "og": "node site/tools/make-og.mjs",
+    "check": "node checks/site-check.mjs",
+    "set-url": "node site/tools/set-url.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}
