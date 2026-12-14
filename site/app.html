@@ -590,6 +590,8 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
 
   /* ---------- helpers ---------- */
   const pad = n => String(n).padStart(2, "0");
+  // "20 seconds", "about 9 minutes", "about 2 hours", "about 3 days"
+  const ago = ms => { const sec = Math.round(ms / 1000); if (sec < 90) return sec + " seconds"; const m = Math.round(sec / 60); if (m < 90) return "about " + m + " minutes"; const h = Math.round(m / 60); return h < 36 ? "about " + h + " hours" : "about " + Math.round(h / 24) + " days"; };
   const fmt = m => (m >= 60 ? Math.floor(m / 60) + "h " + pad(m % 60) + "m" : m + "m");
   const fmtGoal = m => (m % 60 ? (m / 60).toFixed(1).replace(".0", "") + "h" : m / 60 + "h").replace(/^0\.5h$/, "30m");
   const dayKey = t => { const d = new Date(t); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); };
@@ -745,14 +747,14 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
     S.active = { type: "lock", start: t, end: t + mins * 60000, len: mins, subj: last.subj, seen: t, check: 0, checkOpen: 0 };
     S.active.check = nextCheck(t, S.active.end);
     save(); track("app-lockin-start"); track("app-length-" + mins);
-    openLock();
+    wasAway = false; runLock();
   };
   const startBreak = mins => {
     const cost = mins * BREAK_RATE; if (S.active || S.pts < cost) return;
     const t = now();
     S.pts -= cost; S.spent.unshift({ t, m: mins, cost }); S.spent = S.spent.slice(0, 500);
     S.active = { type: "break", start: t, end: t + mins * 60000, len: mins, seen: t, cost };
-    save(); track("app-break-" + mins); render(); openLock();
+    save(); track("app-break-" + mins); render(); runLock();
   };
   const openLock = () => {
     const a = S.active, brk = a.type === "break";
@@ -763,8 +765,26 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
     $("#lStat").textContent = brk ? "Go on, use your phone. We'll chime when it's time to lock in again." : "Stay on this page. Leaving for more than 15 seconds scores zero.";
     $("#quit").textContent = brk ? "End break now" : "Quit early (scores 0)";
     document.body.style.overflow = "hidden"; setInert(true);
-    getWake(); draw(); clearInterval(tick); tick = setInterval(draw, 250);
     $("#quit").focus();
+  };
+  const runLock = () => { openLock(); getWake(); draw(); clearInterval(tick); tick = setInterval(draw, 250); };
+  // Away time only counts during the session: from the last moment the page was seen to now, or to the end if that came first.
+  // The away rule always runs before anything can refresh "seen" or finish a session.
+  const awayFor = (a, t) => Math.max(0, Math.min(t, a.end) - (a.seen || 0));
+  // Phone mode on a computer: another window in front counts as leaving, even when this tab is still "visible".
+  // Clicking into the music player (an iframe) moves focus inside this page, so it doesn't count.
+  const blurCounts = () => finePointer && mode() === "phone";
+  const onPage = () => document.visibilityState === "visible" && (!blurCounts() || document.hasFocus() || (document.activeElement && document.activeElement.tagName === "IFRAME"));
+  let wasAway = false;
+  const leave = () => { const a = S.active; if (!a || a.type !== "lock" || wasAway) return; wasAway = true; awayAt = now(); a.seen = awayAt; save(); };
+  // Back on the page: zero if away too long, otherwise carry on. Returns true if the session ended.
+  const comeBack = () => {
+    const a = S.active; if (!a || a.type !== "lock") { wasAway = false; return false; }
+    const t = now(), away = awayFor(a, t), gone = t - (a.seen || 0); wasAway = false; awayAt = 0;
+    if (away > AWAY_LIMIT) { finish(false, "You left the page for " + ago(gone) + "."); return true; }
+    a.seen = t; save(); getWake();
+    if (gone > 1500 && t < a.end) toast("Away " + Math.round(gone / 1000) + "s. Over 15s and the session scores zero.");
+    return false;
   };
   const closeLock = () => {
     $("#lock").classList.remove("on"); document.body.style.overflow = ""; setInert(false); document.title = BASE_TITLE;
@@ -772,8 +792,13 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
   let lastLive = -1;
   const draw = () => {
     const a = S.active; if (!a) return;
+    if (a.type === "lock") {
+      // Hidden or behind another window: draw nothing and never finish. The away rule runs when the student comes back.
+      if (!onPage()) { leave(); return; }
+      if (wasAway || awayFor(a, now()) > AWAY_LIMIT) { if (comeBack()) return; }
+    } else if (document.visibilityState !== "visible") return;
     const t = now();
-    if (document.visibilityState === "visible" && t - a.seen > 2000) { a.seen = t; save(); }
+    if (t - a.seen > 2000) { a.seen = t; save(); }
     const left = Math.max(0, a.end - t), total = a.len * 60000, s = Math.ceil(left / 1000);
     const txt = (s >= 3600 ? Math.floor(s / 3600) + ":" + pad(Math.floor(s % 3600 / 60)) : pad(Math.floor(s / 60))) + ":" + pad(s % 60);
     $("#clock").textContent = txt;
@@ -836,14 +861,14 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
   });
   $$(".brk button").forEach(b => b.addEventListener("click", () => startBreak(+b.dataset.b)));
 
-  document.addEventListener("visibilitychange", () => {
+  const awayCheck = () => {
     const a = S.active; if (!a || a.type !== "lock") return;
-    if (document.visibilityState === "hidden") { awayAt = now(); a.seen = awayAt; save(); return; }
-    const away = now() - (awayAt || a.seen); awayAt = 0;
-    if (away > AWAY_LIMIT) return finish(false, "You left the page for " + Math.round(away / 1000) + " seconds.");
-    a.seen = now(); save(); getWake();
-    if (away > 1500) toast("Away " + Math.round(away / 1000) + "s. Over 15s and the session scores zero.");
-  });
+    if (!onPage()) return leave();
+    if (wasAway || awayFor(a, now()) > AWAY_LIMIT) comeBack();
+  };
+  document.addEventListener("visibilitychange", awayCheck);
+  addEventListener("blur", () => setTimeout(awayCheck, 0)); // after the blur, activeElement says whether focus went into the music player
+  addEventListener("focus", awayCheck);
   addEventListener("pagehide", () => { if (S.active) { S.active.seen = now(); save(); } });
 
   /* ---------- planner: deadlines -> 50-minute lock-ins that adapt to what you've studied ---------- */
@@ -1760,8 +1785,13 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
   // Page reopened during a session: carry on if it was only a moment, otherwise a lock-in scores zero
   if (S.active) {
     const a = S.active;
-    if (a.type === "break") { openLock(); if (now() >= a.end) endBreak(false); }
-    else { const away = now() - (a.seen || 0); last = { len: a.len, subj: a.subj || "" }; openLock(); if (away > AWAY_LIMIT) finish(false, "The page was closed for " + Math.round(away / 1000) + " seconds."); }
+    if (a.type === "break") { runLock(); if (now() >= a.end) endBreak(false); }
+    else {
+      // The away rule runs first, before anything draws the lock screen or refreshes "seen"
+      const t = now(), away = awayFor(a, t), gone = t - (a.seen || 0); last = { len: a.len, subj: a.subj || "" };
+      if (away > AWAY_LIMIT) { openLock(); finish(false, "The page was closed for " + ago(gone) + "."); }
+      else runLock();
+    }
   }
   render();
   const hashTab = { "#plan": "#t-plan", "#you": "#t-me", "#music": "#t-music", "#recap": "#t-music" }[location.hash];

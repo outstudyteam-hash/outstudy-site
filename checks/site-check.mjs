@@ -105,7 +105,7 @@ for (const [w, h, tag] of [[1440, 1000, "desktop"], [390, 844, "phone"]]) {
   ok(`${tag}: no Google Fonts requests`, !requests.some(u => /fonts\.(googleapis|gstatic)\.com/.test(u)), requests.filter(u => /fonts\./.test(u)).join(", "));
   await ctx.close();
 }
-// Outstudy Web (app.html): a real lock-in on a fake clock. Finish -> points; leave the page > 15 s -> 0;
+// Outstudy Web (app.html): a real lock-in on a fake clock (runFor, so the page's timers tick as they would on a visible page). Finish -> points; leave the page > 15 s -> 0;
 // "Still here?" on long sessions; planner -> blocks + calendar file; challenge links round-trip and stay safe.
 {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, acceptDownloads: true });
@@ -127,26 +127,53 @@ for (const [w, h, tag] of [[1440, 1000, "desktop"], [390, 844, "phone"]]) {
 
   await page.click("#go");
   ok("app: lock screen opens", await page.isVisible("#lock.on"));
-  await page.clock.fastForward("25:01");
+  await page.clock.runFor("25:01");
   await page.waitForSelector("#resWrap.on");
   ok("app: finished 25-min lock-in shows +25", (await page.textContent("#resBig")).trim() === "+25");
   await page.screenshot({ path: path.join(out, "app-result.png") });
   await page.click("#resDone");
   ok("app: points 0 -> 25", (await page.textContent("#hPts")).trim() === "25");
 
-  await page.click("#go"); await page.clock.fastForward("02:00");
-  await setVis("hidden"); await page.clock.fastForward("00:05"); await setVis("visible");
+  await page.click("#go"); await page.clock.runFor("02:00");
+  await setVis("hidden"); await page.clock.runFor("00:05"); await setVis("visible");
   ok("app: a 5-second leave keeps the session going", await page.isVisible("#runWrap"));
-  await setVis("hidden"); await page.clock.fastForward("00:20"); await setVis("visible");
+  await setVis("hidden"); await page.clock.runFor("00:20"); await setVis("visible");
   await page.waitForSelector("#resWrap.on");
   ok("app: leaving for 20 s scores zero", (await page.textContent("#resBig")).trim() === "0" && (await page.textContent("#resTxt")).includes("left the page"));
   await page.screenshot({ path: path.join(out, "app-zero.png") });
   await page.click("#resDone");
 
+  // Hidden for the whole session (a background tab keeps its timers running): zero, not full points
+  await page.click("#go"); await page.clock.runFor("00:05");
+  await setVis("hidden"); await page.clock.runFor("25:01");
+  ok("app: hidden page never finishes the session", (await page.evaluate(() => JSON.parse(localStorage.getItem("outstudy.web.v1")).active)) !== null);
+  await setVis("visible"); await page.waitForSelector("#resWrap.on");
+  ok("app: hidden for the whole session scores zero", (await page.textContent("#resBig")).trim() === "0" && /about 25 minutes/.test(await page.textContent("#resTxt")), await page.textContent("#resTxt"));
+  await page.click("#resDone");
+  // Phone mode on a computer: another window in front (tab still "visible") counts as leaving
+  const setFocus = f => page.evaluate(f => { document.hasFocus = () => f; window.dispatchEvent(new Event(f ? "focus" : "blur")); }, f);
+  await page.click("#go"); await page.clock.runFor("01:00");
+  await setFocus(false); await page.clock.runFor("00:05"); await setFocus(true);
+  ok("app: another window in front for 5 s keeps the session going", await page.isVisible("#runWrap"), await page.textContent("#resTxt"));
+  await setFocus(false); await page.clock.runFor("00:20"); await setFocus(true);
+  await page.waitForSelector("#resWrap.on");
+  ok("app: another window in front for 20 s scores zero", (await page.textContent("#resBig")).trim() === "0");
+  await page.click("#resDone");
+  await page.evaluate(() => { delete document.hasFocus; });
+  // Close the page 1 min in, reopen after the end: zero (the away rule runs before anything else)
+  await page.click("#go"); await page.clock.runFor("01:00");
+  const ptsClose = await page.textContent("#hPts");
+  await page.goto("about:blank"); // closes the app page (pagehide saves when it was last seen)
+  await page.clock.fastForward("30:00");
+  await page.goto(appUrl, { waitUntil: "networkidle" });
+  await page.waitForSelector("#resWrap.on");
+  ok("app: closed 1 min in and reopened after the end scores zero", (await page.textContent("#resBig")).trim() === "0" && /closed for about 3\d minutes/.test(await page.textContent("#resTxt")) && (await page.textContent("#hPts")) === ptsClose, await page.textContent("#resTxt"));
+  await page.click("#resDone");
+
   await page.click(".chip[data-m='90']"); await page.click("#go");
-  await page.clock.fastForward("01:11:00");
+  for (let m = 0; m < 71 && !(await page.isVisible("#check.on")); m++) await page.clock.runFor("01:00"); // it opens at a random point 50-70 min in
   ok("app: 'Still here?' shows within 70 min of a 90-min session", await page.isVisible("#check.on"));
-  await page.click("#chkYes"); await page.clock.fastForward("20:01");
+  await page.click("#chkYes"); await page.clock.runFor("41:00");
   await page.waitForSelector("#resWrap.on");
   ok("app: answered check, 90-min session scores +90", (await page.textContent("#resBig")).trim() === "+90");
   await page.click("#resDone");
@@ -178,13 +205,13 @@ for (const [w, h, tag] of [[1440, 1000, "desktop"], [390, 844, "phone"]]) {
   await page.click(".brk button[data-b='10']");
   ok("app: a 10-min break costs 20 points and opens the break timer", await page.isVisible("#lock.on.brk") && +(await page.textContent("#hPts")) === ptsBefore - 20);
   ok("app: page behind the lock screen is inert", await page.evaluate(() => document.querySelector("main").inert === true));
-  await page.clock.fastForward("10:01"); await page.waitForSelector("#resWrap.on");
+  await page.clock.runFor("10:01"); await page.waitForSelector("#resWrap.on");
   ok("app: break ends with 'Lock in again'", (await page.textContent("#resMain")).includes("Lock in again"));
   await page.click("#resDone");
   ok("app: page usable again after the lock screen", await page.evaluate(() => !document.querySelector("main").inert));
   // The plan adapts: a lock-in started from the plan counts towards that deadline
   await page.click("#t-plan");
-  await page.click(".blk .btn"); await page.clock.fastForward("50:01"); await page.waitForSelector("#resWrap.on");
+  await page.click(".blk .btn"); await page.clock.runFor("50:01"); await page.waitForSelector("#resWrap.on");
   ok("app: result shows progress on the deadline", (await page.textContent("#resTxt")).includes("Stats final: 50m of 6h done"));
   await page.click("#resDone");
   ok("app: plan shrinks to 7 lock-ins after one is done", (await page.$$(".blk")).length === 7, String((await page.$$(".blk")).length));
@@ -193,7 +220,7 @@ for (const [w, h, tag] of [[1440, 1000, "desktop"], [390, 844, "phone"]]) {
   ok("app: insights appear after 3 finished lock-ins", (await page.textContent("#ins")).includes("Finish rate") && await page.isVisible("#tip"));
   const [bk] = await Promise.all([page.waitForEvent("download"), page.click("#exp")]);
   const bkPath = await bk.path(), backup = JSON.parse(fs.readFileSync(bkPath, "utf8"));
-  ok("app: backup file holds the sessions", backup.app === "outstudy-web" && backup.data.hist.length === 4 && backup.data.spent.length === 1);
+  ok("app: backup file holds the sessions", backup.app === "outstudy-web" && backup.data.hist.length === 7 && backup.data.spent.length === 1);
   const ptsNow = await page.textContent("#sPts");
   await page.click("#reset"); await page.click("#reset");
   ok("app: clear data empties it", (await page.textContent("#sPts")).trim() === "0");
