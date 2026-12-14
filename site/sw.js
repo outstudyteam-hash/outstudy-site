@@ -1,6 +1,6 @@
 // Outstudy Web: works offline once opened. Pages are fetched fresh when online (network first),
 // fonts and icons come from the cache. Only this site's own files are cached; analytics and forms are never cached.
-const CACHE = "outstudy-web-v1";
+const CACHE = "outstudy-web-v2";
 const CORE = ["app.html", "manifest.webmanifest", "favicon.svg", "icon-192.png", "icon-512.png", "fonts/Inter-latin-var.woff2", "fonts/InterTight-latin-var.woff2"];
 
 self.addEventListener("install", e => {

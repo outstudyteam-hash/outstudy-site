@@ -71,8 +71,6 @@ h1 .r{color:var(--red)}
 .pts li.p b{color:var(--blue)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
 .note{font-size:14px;color:var(--mut);margin-top:18px}
-.weblink{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:2px 18px 0 0;font-weight:600;color:#fff;text-decoration:none;border-bottom:1px solid var(--blue);max-width:100%}
-.weblink:hover{color:#8DB9FF}
 .trydemo{display:none;align-items:center;gap:6px;min-height:44px;margin-top:4px;font-weight:600;color:var(--txt);text-decoration:none;border-bottom:1px solid #3A3A45;width:max-content}
 @media(max-width:860px){.trydemo{display:inline-flex}}
 .stage{position:relative}
@@ -264,7 +262,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 footer .fl{display:flex;gap:20px}
 footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D6D6DD}
 .web{background:radial-gradient(45% 70% at 85% 30%,rgba(59,139,255,.12),transparent),var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.web .wrap>div{max-width:760px}
+.webgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
+.shots{position:relative;height:clamp(470px,44vw,620px)}
+.shot{position:absolute;margin:0;width:clamp(196px,21vw,252px);aspect-ratio:390/844;border-radius:30px;overflow:hidden;border:1px solid #2E2E38;background:#08080B;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.shot.back{left:4%;top:4%;transform:rotate(-5deg);opacity:.85}
+.shot.front{right:4%;top:0;box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 90px rgba(255,59,48,.16)}
+.shots .cap{position:absolute;left:0;right:0;bottom:0;margin:0;text-align:center;font-size:13px;color:var(--mut)}
+@media(max-width:860px){.webgrid{grid-template-columns:minmax(0,1fr)}.shots{height:480px;max-width:440px;width:100%;margin:0 auto}}
 .wlist{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .wlist li{position:relative;padding-left:30px;color:#D6D6DD}
 .wlist li::before{content:"";position:absolute;left:0;top:5px;width:18px;height:18px;border-radius:6px;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
@@ -275,12 +280,6 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
 .evs{margin:0 0 14px;font-size:13px;color:var(--mut)}
 .evr{margin:auto 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:15px;color:#D6D6DD}
 .evr b{color:var(--red)}
-.modal{position:fixed;inset:0;background:rgba(5,5,7,.7);display:none;align-items:center;justify-content:center;z-index:50;padding:18px}
-.modal.on{display:flex}
-.mbox{background:var(--s1);border:1px solid var(--line);border-radius:22px;max-width:420px;width:100%;padding:30px;text-align:center}
-.mbox h3{font:800 30px "Inter Tight";letter-spacing:-.03em;margin:0 0 8px}
-.mbox p{color:var(--mut);margin:0 0 22px}
-.mbox .ctas{justify-content:center}
 .stick{display:none;position:fixed;left:12px;right:12px;bottom:14px;z-index:30}
 @media(max-width:860px){.hero .wrap,.wl .wrap{grid-template-columns:minmax(0,1fr)}nav a.hide{display:none}.tryit{display:none}}
 .stick{transition:opacity .2s,transform .2s}.stick.off{opacity:0;transform:translateY(16px);pointer-events:none;visibility:hidden}
@@ -319,10 +318,9 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
       </ul>
       <div class="ctas">
         <a class="btn" href="#waitlist" data-goatcounter-click="hero-waitlist">Get early access</a>
-        <button class="btn ghost" type="button" id="dl" data-goatcounter-click="download-click">Download</button>
+        <a class="btn ghost" href="app.html" data-goatcounter-click="hero-try-web">Try it free</a>
       </div>
-      <p class="note">Coming to iPhone and Android. The phone on this page is a prototype with sample data.</p>
-      <a class="weblink" href="app.html" data-goatcounter-click="hero-web">Lock in for real, free, in your browser <span aria-hidden="true">→</span></a>
+      <p class="note">The app is coming to iPhone and Android. "Try it free" opens the working web version now. The phone on this page is a prototype with sample data.</p>
       <a class="trydemo" href="#demo" data-goatcounter-click="hero-try-demo">Try the demo <span aria-hidden="true">↓</span></a>
     </div>
 
@@ -508,14 +506,15 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
 </section>
 
 <section class="band web" id="web">
-  <div class="wrap">
+  <div class="wrap webgrid">
     <div>
       <p class="eyebrow">Outstudy Web · beta</p>
       <h2>Don't wait for the app. Lock in tonight.</h2>
       <p class="sub" style="margin-bottom:22px">The core of Outstudy already works in your browser. It's free, there's no sign-up, and everything stays on your device.</p>
       <ul class="wlist">
         <li><b>A real lock-in.</b> Leave the page for more than 15 seconds and the session scores zero, the same rule as the app.</li>
-        <li><b>Deadlines become a plan.</b> Add your exams and hours needed; it spreads 50-minute lock-ins across the days you have and adds them to your calendar.</li>
+        <li><b>Deadlines become a plan.</b> Add your exams and hours needed; it spreads 50-minute lock-ins across the days you have, shrinks as you study, and adds them to your calendar.</li>
+        <li><b>Points buy breaks.</b> Every finished minute is a point. Spend them on a timed break, then it's back to work.</li>
         <li><b>Challenge a friend.</b> Send a link with your minutes from the last 7 days. Most minutes in the next 7 days wins.</li>
       </ul>
       <div class="ctas" style="margin-top:26px">
@@ -523,6 +522,11 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
         <a class="btn ghost" href="app.html#plan" data-goatcounter-click="web-open-plan">Plan my exams</a>
       </div>
       <p class="note">Works on phones and laptops. On a phone, add it to your home screen and it opens like an app, even offline. A web page can't block other apps; the real app will.</p>
+    </div>
+    <div class="shots">
+      <figure class="shot back"><img src="media/web-plan.jpg" width="390" height="844" loading="lazy" decoding="async" alt="Outstudy Web planner: a Stats final split into 50-minute lock-ins across the week, with a button to add them to a calendar"></figure>
+      <figure class="shot front"><img src="media/web-lock.jpg" width="390" height="844" loading="lazy" decoding="async" alt="Outstudy Web mid-session: a red ring counting down, labelled Locked in, studying Stats final"></figure>
+      <p class="cap">Real screenshots of Outstudy Web, not mock-ups.</p>
     </div>
   </div>
 </section>
@@ -578,6 +582,7 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
           <li>Ranked, Wood to Diamond</li>
           <li>Daily goals and day planner</li>
           <li>AI coach: 3 study plans a month</li>
+          <li>Outstudy Web in your browser, free right now</li>
         </ul>
       </div>
       <div class="plan pro">
@@ -608,8 +613,8 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
       <div class="evc"><p class="evf">To-do lists lack accountability, and long study blocks lead to burnout.</p><p class="evs">Student interview, Nov 2026 · Jackson (2009)</p><p class="evr"><b>So:</b> the planner turns deadlines into short 50-minute lock-ins with breaks, put in your calendar.</p></div>
       <div class="evc"><p class="evf">Heavier social media use is linked to poorer time management and shorter attention spans.</p><p class="evs">Katsitadze et al. (2025) · Poles (2025)</p><p class="evr"><b>So:</b> scrolling isn't banned, it's earned. Points buy 15-minute unlocks, and your worst app costs the most.</p></div>
       <div class="evc"><p class="evf">AI felt like one more possible distraction.</p><p class="evs">Student interview, Nov 2026</p><p class="evr"><b>So:</b> the planner in Outstudy Web uses plain, visible rules, not AI. The AI coach stays an optional extra, tested before it's built.</p></div>
+      <div class="evc"><p class="evf">One interview can't speak for every student.</p><p class="evs">The limit of our own evidence</p><p class="evr"><b>So:</b> Outstudy Web counts, anonymously, how many lock-ins are started and finished and how many challenges get opened. Behaviour, not just opinions.</p></div>
     </div>
-    <p class="k" style="margin-top:14px">One interview can't speak for every student, so the early access list and Outstudy Web are how we test these ideas with more people.</p>
   </div>
 </section>
 
@@ -642,22 +647,12 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
 <footer>
   <div class="wrap">
     <span>© 2026 Outstudy. A student startup.</span>
-    <span class="fl"><a href="mailto:outstudy.team@gmail.com">outstudy.team@gmail.com</a><a href="privacy.html">Privacy</a><a href="#top">Back to top</a></span>
+    <span class="fl"><a href="app.html">Outstudy Web</a><a href="mailto:outstudy.team@gmail.com">outstudy.team@gmail.com</a><a href="privacy.html">Privacy</a><a href="#top">Back to top</a></span>
   </div>
 </footer>
 
 <a class="btn stick off" href="#waitlist" data-goatcounter-click="sticky-waitlist">Get early access</a>
 
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
-  <div class="mbox">
-    <h3 id="mt">Not out yet.</h3>
-    <p>Outstudy is still being built. Get on the early access list and you'll be first in at launch.</p>
-    <div class="ctas">
-      <a class="btn" href="#waitlist" id="mJoin" data-goatcounter-click="download-to-waitlist">Get early access</a>
-      <button class="btn ghost" id="mClose">Close</button>
-    </div>
-  </div>
-</div>
 
 <script>
 {
@@ -770,13 +765,6 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
     io.observe($(".hero .ctas")); io.observe($("#waitlist"));
   } else $(".stick").classList.remove("off");
 
-  const modal = $("#modal");
-  $("#dl").addEventListener("click", () => { modal.classList.add("on"); $("#mJoin").focus(); });
-  const closeModal = () => modal.classList.remove("on");
-  $("#mClose").addEventListener("click", closeModal);
-  $("#mJoin").addEventListener("click", closeModal);
-  modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
 
   const ranks = [["Wood", "#8A6A4F", "#5E4632", "Start here"], ["Bronze", "#C98B5A", "#8F5C35", "10h"], ["Silver", "#C3CAD3", "#8C96A3", "25h"], ["Gold", "#E8C15A", "#B08D2E", "50h"], ["Platinum", "#9ED9D3", "#5BA39C", "80h"], ["Emerald", "#4CC98A", "#2A8A5A", "120h"], ["Diamond", "#9CC2FF", "#3B8BFF", "170h"], ["Locked In", "#FF3B30", "#B8231B", "Top 1%"]];
   ranks.forEach(r => {

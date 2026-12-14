@@ -95,9 +95,8 @@ for (const [w, h, tag] of [[1440, 1000, "desktop"], [390, 844, "phone"]]) {
     ok("sign-up box embeds the Tally form, with a button to the form as backup", (await page.$$('#formBox iframe[data-tally-src*="tally.so/embed/"]')).length === 1 && (await page.textContent("#formBox")).includes("Open the sign-up form") && (await page.getAttribute("#formBox a.btn", "href")).startsWith("https://tally.so/r/o9yyAx"));
     await page.waitForSelector('#formBox iframe[src*="tally.so/embed/"]', { state: "attached", timeout: 6000 }).catch(() => {});
     ok("sign-up iframe gets its src even when Tally's script can't load", (await page.$$('#formBox iframe[src*="tally.so/embed/"]')).length === 1);
-    // Download never downloads
-    await page.click("#dl");
-    ok("download opens 'Not out yet.'", await page.isVisible("#modal.on") && (await page.textContent("#mt")) === "Not out yet.");
+    // The hero's second button opens the working web version
+    ok("hero 'Try it free' opens Outstudy Web", (await page.getAttribute(".hero .ctas a.ghost", "href")) === "app.html");
     // Prototype label always visible
     ok("'Prototype · sample data' label visible", await page.isVisible(".proto"));
   }
@@ -113,7 +112,7 @@ for (const [w, h, tag] of [[1440, 1000, "desktop"], [390, 844, "phone"]]) {
   const page = await ctx.newPage(); const errs = [];
   page.on("pageerror", e => errs.push(String(e)));
   page.on("console", m => { if (m.type() === "error" && !/net::ERR_|Failed to load resource/.test(m.text())) errs.push(m.text()); });
-  await page.clock.install();
+  await page.clock.install({ time: new Date("2026-12-14T10:00:00") }); // fixed morning, so today has planner slots
   const appUrl = url.replace(/index\.html$/, "app.html");
   await page.goto(appUrl, { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
@@ -173,6 +172,38 @@ for (const [w, h, tag] of [[1440, 1000, "desktop"], [390, 844, "phone"]]) {
   await p2.goto(appUrl + "?c=" + evil);
   ok("app: challenge name can't inject HTML", (await p2.$$("#chal img")).length === 0 && !(await p2.evaluate(() => window.pwned)));
   await p2.close();
+  // Points buy breaks; the lock screen makes the page behind it inert
+  await page.click("#t-lock");
+  const ptsBefore = +(await page.textContent("#hPts"));
+  await page.click(".brk button[data-b='10']");
+  ok("app: a 10-min break costs 20 points and opens the break timer", await page.isVisible("#lock.on.brk") && +(await page.textContent("#hPts")) === ptsBefore - 20);
+  ok("app: page behind the lock screen is inert", await page.evaluate(() => document.querySelector("main").inert === true));
+  await page.clock.fastForward("10:01"); await page.waitForSelector("#resWrap.on");
+  ok("app: break ends with 'Lock in again'", (await page.textContent("#resMain")).includes("Lock in again"));
+  await page.click("#resDone");
+  ok("app: page usable again after the lock screen", await page.evaluate(() => !document.querySelector("main").inert));
+  // The plan adapts: a lock-in started from the plan counts towards that deadline
+  await page.click("#t-plan");
+  await page.click(".blk .btn"); await page.clock.fastForward("50:01"); await page.waitForSelector("#resWrap.on");
+  ok("app: result shows progress on the deadline", (await page.textContent("#resTxt")).includes("Stats final: 50m of 6h done"));
+  await page.click("#resDone");
+  ok("app: plan shrinks to 7 lock-ins after one is done", (await page.$$(".blk")).length === 7, String((await page.$$(".blk")).length));
+  // Insights, backup, story image
+  await page.click("#t-me");
+  ok("app: insights appear after 3 finished lock-ins", (await page.textContent("#ins")).includes("Finish rate") && await page.isVisible("#tip"));
+  const [bk] = await Promise.all([page.waitForEvent("download"), page.click("#exp")]);
+  const bkPath = await bk.path(), backup = JSON.parse(fs.readFileSync(bkPath, "utf8"));
+  ok("app: backup file holds the sessions", backup.app === "outstudy-web" && backup.data.hist.length === 4 && backup.data.spent.length === 1);
+  const ptsNow = await page.textContent("#sPts");
+  await page.click("#reset"); await page.click("#reset");
+  ok("app: clear data empties it", (await page.textContent("#sPts")).trim() === "0");
+  await page.setInputFiles("#impFile", bkPath); await page.waitForTimeout(300);
+  ok("app: restore brings it back", (await page.textContent("#sPts")).trim() === ptsNow.trim());
+  const [img] = await Promise.all([page.waitForEvent("download"), page.click("#story")]);
+  const png = fs.readFileSync(await img.path());
+  ok("app: story image is a real PNG", png.length > 20000 && png.subarray(1, 4).toString() === "PNG", png.length + " bytes");
+  fs.copyFileSync(await img.path(), path.join(out, "app-story.png"));
+  await page.screenshot({ path: path.join(out, "app-you-full.png"), fullPage: true });
   ok("app: no console errors", errs.length === 0, errs.join(" | "));
   await ctx.close();
 }

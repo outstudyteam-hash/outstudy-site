@@ -57,10 +57,13 @@ A working browser version of the core loop, no sign-up, everything stored in the
   Exports an RFC 5545 `.ics` file with a 5-minute reminder per block. Rules-based on purpose (see the "Why it works this way" section).
 - **Challenge links:** `app.html?c=<base64url {v,n,m}>&utm_source=challenge`, carrying a first name and last-7-days minutes. The receiver sees the challenge;
   its sign-up buttons go to `./?ref=challenge#waitlist`, so those sign-ups arrive in Tally with `source=challenge`. Names are stripped of `<>` and rendered as text.
+- **Breaks:** points buy timed breaks at 2 points a minute (5, 10 or 15 min), so points have a use, as they will in the app.
+- **Adaptive plan:** a lock-in named after a deadline (or started from the plan) counts towards it, so remaining blocks shrink as you study and grow if you fall behind.
+- **You tab:** daily goal (line on the 7-day chart), rules-based insights after 3 finished sessions (best time of day, finish rate, what ends sessions, one tip), a 1080×1920 story image drawn on a canvas, backup and restore as a JSON file.
 - **PWA:** `manifest.webmanifest` + `sw.js` (network-first pages, cached fonts and icons), so it installs to a home screen and works offline.
 - **Events:** `app-tab-*`, `app-lockin-start`, `app-length-{n}`, `app-lockin-complete`, `app-lockin-failed`, `app-still-here-shown`, `app-still-here-yes`,
-  `app-deadline-add`, `app-deadline-remove`, `app-plan-lockin`, `app-plan-ics`, `app-challenge-make`, `app-challenge-shared`, `app-challenge-open`, `app-challenge-accept`, `app-waitlist-top`, `app-reset`;
-  on the landing page `web-open`, `web-open-plan`, `hero-web`, `nav-web`, `nav-why`. **Completion rate** = `app-lockin-complete` ÷ `app-lockin-start`. **Invite rate** = `app-challenge-open` ÷ `app-challenge-make`.
+  `app-deadline-add`, `app-deadline-remove`, `app-plan-lockin`, `app-plan-ics`, `app-challenge-make`, `app-challenge-shared`, `app-challenge-open`, `app-challenge-accept`, `app-break-{5|10|15}`, `app-break-complete`, `app-break-ended-early`, `app-story-image`, `app-story-shared`, `app-goal-{min}`, `app-backup-save`, `app-backup-restore`, `app-install-{accepted|dismissed}`, `app-waitlist-top`, `app-reset`;
+  on the landing page `web-open`, `web-open-plan`, `hero-try-web`, `nav-web`, `nav-why`. The hero's "Download" fake door (`download-click`, `download-to-waitlist`) was retired on 14 Dec 2026, when "Try it free" started opening the working web version. **Completion rate** = `app-lockin-complete` ÷ `app-lockin-start`. **Invite rate** = `app-challenge-open` ÷ `app-challenge-make`.
 
 **Privacy page** covers GDPR basics: who's responsible (D. Roberts, operating Outstudy as a student project), legal basis (consent for emails, legitimate interest for anonymous counts),
 who processes data (Tally in the EU, GoatCounter, GitHub Pages), retention (deleted 12 months after launch), rights and the Data Protection Commission.
