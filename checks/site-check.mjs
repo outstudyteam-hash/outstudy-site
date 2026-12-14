@@ -7,7 +7,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 // Serve site/ over http (fonts are CORS requests, which file:// blocks)
 import http from "node:http";
 import fs from "node:fs";
-const types = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".xml": "application/xml", ".txt": "text/plain" };
+const types = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".xml": "application/xml", ".txt": "text/plain", ".webmanifest": "application/manifest+json", ".jpg": "image/jpeg", ".mp4": "video/mp4", ".vtt": "text/vtt" };
 const server = http.createServer((req, res) => {
   const rel = decodeURIComponent(new URL(req.url, "http://x").pathname).replace(/^\/+/, "") || "index.html";
   const file = path.join(root, "site", rel);
@@ -106,6 +106,77 @@ for (const [w, h, tag] of [[1440, 1000, "desktop"], [390, 844, "phone"]]) {
   ok(`${tag}: no Google Fonts requests`, !requests.some(u => /fonts\.(googleapis|gstatic)\.com/.test(u)), requests.filter(u => /fonts\./.test(u)).join(", "));
   await ctx.close();
 }
+// Outstudy Web (app.html): a real lock-in on a fake clock. Finish -> points; leave the page > 15 s -> 0;
+// "Still here?" on long sessions; planner -> blocks + calendar file; challenge links round-trip and stay safe.
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, acceptDownloads: true });
+  const page = await ctx.newPage(); const errs = [];
+  page.on("pageerror", e => errs.push(String(e)));
+  page.on("console", m => { if (m.type() === "error" && !/net::ERR_|Failed to load resource/.test(m.text())) errs.push(m.text()); });
+  await page.clock.install();
+  const appUrl = url.replace(/index\.html$/, "app.html");
+  await page.goto(appUrl, { waitUntil: "networkidle" });
+  await page.evaluate(() => document.fonts.ready);
+  await page.screenshot({ path: path.join(out, "app-phone.png") });
+  const sw = await page.evaluate(() => document.documentElement.scrollWidth);
+  ok("app: no horizontal scroll", sw <= 390, `scrollWidth ${sw}`);
+  const small = await page.evaluate(() => [...document.querySelectorAll("button, a, input, select")].filter(el => {
+    const r = el.getBoundingClientRect(); return r.width && getComputedStyle(el).visibility !== "hidden" && r.height < 40;
+  }).map(el => (el.textContent || el.id || el.tagName).trim().slice(0, 30) + " " + Math.round(el.getBoundingClientRect().height) + "px"));
+  ok("app: tap targets >= 40px", small.length === 0, small.join(", "));
+  const setVis = v => page.evaluate(v => { Object.defineProperty(document, "visibilityState", { configurable: true, get: () => v }); document.dispatchEvent(new Event("visibilitychange")); }, v);
+
+  await page.click("#go");
+  ok("app: lock screen opens", await page.isVisible("#lock.on"));
+  await page.clock.fastForward("25:01");
+  await page.waitForSelector("#resWrap.on");
+  ok("app: finished 25-min lock-in shows +25", (await page.textContent("#resBig")).trim() === "+25");
+  await page.screenshot({ path: path.join(out, "app-result.png") });
+  await page.click("#resDone");
+  ok("app: points 0 -> 25", (await page.textContent("#hPts")).trim() === "25");
+
+  await page.click("#go"); await page.clock.fastForward("02:00");
+  await setVis("hidden"); await page.clock.fastForward("00:05"); await setVis("visible");
+  ok("app: a 5-second leave keeps the session going", await page.isVisible("#runWrap"));
+  await setVis("hidden"); await page.clock.fastForward("00:20"); await setVis("visible");
+  await page.waitForSelector("#resWrap.on");
+  ok("app: leaving for 20 s scores zero", (await page.textContent("#resBig")).trim() === "0" && (await page.textContent("#resTxt")).includes("left the page"));
+  await page.screenshot({ path: path.join(out, "app-zero.png") });
+  await page.click("#resDone");
+
+  await page.click(".chip[data-m='90']"); await page.click("#go");
+  await page.clock.fastForward("01:11:00");
+  ok("app: 'Still here?' shows within 70 min of a 90-min session", await page.isVisible("#check.on"));
+  await page.click("#chkYes"); await page.clock.fastForward("20:01");
+  await page.waitForSelector("#resWrap.on");
+  ok("app: answered check, 90-min session scores +90", (await page.textContent("#resBig")).trim() === "+90");
+  await page.click("#resDone");
+
+  await page.click("#t-plan");
+  await page.fill("#dlName", "Stats final"); await page.fill("#dlHours", "6");
+  await page.click("#dlForm button[type=submit]");
+  ok("app: 6 h before a deadline a week away -> 8 lock-ins", (await page.$$(".blk")).length === 8, String((await page.$$(".blk")).length));
+  await page.screenshot({ path: path.join(out, "app-plan.png"), fullPage: true });
+  const [dl] = await Promise.all([page.waitForEvent("download"), page.click("#ics")]);
+  const ics = fs.readFileSync(await dl.path(), "utf8");
+  ok("app: calendar file has 8 events", ics.startsWith("BEGIN:VCALENDAR") && (ics.match(/BEGIN:VEVENT/g) || []).length === 8 && ics.includes("\r\n"));
+
+  await page.click("#t-me");
+  await page.fill("#myName", "Dan"); await page.click("#chalMake");
+  const link = await page.inputValue("#shareLink");
+  ok("app: challenge link made", /app\.html\?c=[\w-]+&utm_source=challenge$/.test(link), link);
+  await page.screenshot({ path: path.join(out, "app-you.png"), fullPage: true });
+  const p2 = await ctx.newPage(); await p2.goto(link);
+  ok("app: challenge link shows the sender and their minutes", (await p2.textContent("#chal")).includes("Dan challenged you") && (await p2.textContent("#chalTxt")).includes("1h 55m"));
+  ok("app: challenge sends sign-ups with source=challenge", (await p2.getAttribute("#eaTop", "href")).includes("ref=challenge"));
+  const evil = Buffer.from(JSON.stringify({ n: "<img src=x onerror=window.pwned=1>", m: 5 })).toString("base64url");
+  await p2.goto(appUrl + "?c=" + evil);
+  ok("app: challenge name can't inject HTML", (await p2.$$("#chal img")).length === 0 && !(await p2.evaluate(() => window.pwned)));
+  await p2.close();
+  ok("app: no console errors", errs.length === 0, errs.join(" | "));
+  await ctx.close();
+}
+
 // Other pages load cleanly
 for (const f of ["privacy.html", "404.html"]) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });

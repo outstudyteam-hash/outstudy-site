@@ -42,16 +42,32 @@ Deploying somewhere else? Run `npm run set-url -- https://your.address` and uplo
 
 **Results tracker:** the "Outstudy demand test results" Claude Sheet (funnel, sign-ups by source, survey answers). Type the counts in; the rates work themselves out.
 
-**Tally form fields:** Email (required) · First name · School (free text) · College or high school? · Major or class · Year ·
-"How many hours do you lose to your phone on a study day?" (0–1, 1–2, 2–4, 4+) · "Would you battle a friend on Outstudy?"
-(Yes / Maybe / No) · consent checkbox "I'm 16 or older and happy to get launch emails" (required) · hidden field `source`.
+**Tally form fields** (as of 14 Dec 2026): Email · First name · School or University · Year (all required) ·
+"Which would you use the most?" (Study battles / Points for screen time / Ranked / Planner / AI coach) ·
+consent "I'm 16 or older and happy to get launch emails from Outstudy" (required checkbox; still has a "No" option, which should be removed) ·
+"Would you pay for Pro at €2.99 a month?" (Yes / Maybe / No, optional) · hidden field `source` (added 14 Dec; sign-ups before that have no source).
+
+## Outstudy Web (`site/app.html`)
+
+A working browser version of the core loop, no sign-up, everything stored in the visitor's own `localStorage` (key `outstudy.web.v1`):
+
+- **Lock-in:** 25/50/90 min or custom. Leaving the page (tab hidden, app switched, page closed) for more than 15 s scores the session zero, as does quitting.
+  Timing uses end timestamps, so throttled background tabs can't cheat it. Screen Wake Lock keeps a phone screen on. Sessions of 60+ min ask "Still here?" 50–70 min in, then hourly, with a 2-minute window.
+- **Planner:** deadlines + hours needed become 50-minute lock-ins (10-minute breaks), earliest deadline first, spread evenly, ending the day before each deadline; status On track / Tight / Short by.
+  Exports an RFC 5545 `.ics` file with a 5-minute reminder per block. Rules-based on purpose (see the "Why it works this way" section).
+- **Challenge links:** `app.html?c=<base64url {v,n,m}>&utm_source=challenge`, carrying a first name and last-7-days minutes. The receiver sees the challenge;
+  its sign-up buttons go to `./?ref=challenge#waitlist`, so those sign-ups arrive in Tally with `source=challenge`. Names are stripped of `<>` and rendered as text.
+- **PWA:** `manifest.webmanifest` + `sw.js` (network-first pages, cached fonts and icons), so it installs to a home screen and works offline.
+- **Events:** `app-tab-*`, `app-lockin-start`, `app-length-{n}`, `app-lockin-complete`, `app-lockin-failed`, `app-still-here-shown`, `app-still-here-yes`,
+  `app-deadline-add`, `app-deadline-remove`, `app-plan-lockin`, `app-plan-ics`, `app-challenge-make`, `app-challenge-shared`, `app-challenge-open`, `app-challenge-accept`, `app-waitlist-top`, `app-reset`;
+  on the landing page `web-open`, `web-open-plan`, `hero-web`, `nav-web`, `nav-why`. **Completion rate** = `app-lockin-complete` ÷ `app-lockin-start`. **Invite rate** = `app-challenge-open` ÷ `app-challenge-make`.
 
 **Privacy page** covers GDPR basics: who's responsible (D. Roberts, operating Outstudy as a student project), legal basis (consent for emails, legitimate interest for anonymous counts),
 who processes data (Tally in the EU, GoatCounter, GitHub Pages), retention (deleted 12 months after launch), rights and the Data Protection Commission.
 It's a student project's honest best effort, not legal advice.
 
 **Checks:** `npm install && npx playwright install chromium && npm run check`: screenshots at 1440x1000 and 390x844, plays the demo
-(+25 and 340→365, quit early → 0, coach reply, battle length), checks the empty-form fallback, console errors, no Google Fonts requests,
+(+25 and 340→365, quit early → 0, coach reply, battle length), checks the empty-form fallback, runs Outstudy Web on a fake clock (finish = points, a 20 s leave = 0, "Still here?", 6 h → 8 planned blocks and an 8-event .ics, challenge link round trip and HTML injection), console errors, no Google Fonts requests,
 horizontal scroll, tap targets ≥ 40px, focus states, and the privacy and 404 pages. The GitHub workflow runs the same checks and won't
 deploy if they fail. Lighthouse: `npx lighthouse <url> --form-factor=mobile`.
 

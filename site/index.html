@@ -71,6 +71,8 @@ h1 .r{color:var(--red)}
 .pts li.p b{color:var(--blue)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
 .note{font-size:14px;color:var(--mut);margin-top:18px}
+.weblink{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:2px 18px 0 0;font-weight:600;color:#fff;text-decoration:none;border-bottom:1px solid var(--blue);max-width:100%}
+.weblink:hover{color:#8DB9FF}
 .trydemo{display:none;align-items:center;gap:6px;min-height:44px;margin-top:4px;font-weight:600;color:var(--txt);text-decoration:none;border-bottom:1px solid #3A3A45;width:max-content}
 @media(max-width:860px){.trydemo{display:inline-flex}}
 .stage{position:relative}
@@ -261,6 +263,18 @@ footer{padding:36px 0;font-size:14px;color:var(--mut);border-top:1px solid var(-
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
 footer .fl{display:flex;gap:20px}
 footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D6D6DD}
+.web{background:radial-gradient(45% 70% at 85% 30%,rgba(59,139,255,.12),transparent),var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.web .wrap>div{max-width:760px}
+.wlist{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.wlist li{position:relative;padding-left:30px;color:#D6D6DD}
+.wlist li::before{content:"";position:absolute;left:0;top:5px;width:18px;height:18px;border-radius:6px;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.wlist b{color:#fff}
+.ev{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.evc{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column}
+.evf{margin:0 0 6px;font:600 17px/1.4 Inter;color:#fff}
+.evs{margin:0 0 14px;font-size:13px;color:var(--mut)}
+.evr{margin:auto 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:15px;color:#D6D6DD}
+.evr b{color:var(--red)}
 .modal{position:fixed;inset:0;background:rgba(5,5,7,.7);display:none;align-items:center;justify-content:center;z-index:50;padding:18px}
 .modal.on{display:flex}
 .mbox{background:var(--s1);border:1px solid var(--line);border-radius:22px;max-width:420px;width:100%;padding:30px;text-align:center}
@@ -285,7 +299,8 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
     <nav>
       <a class="hide" href="#how" data-goatcounter-click="nav-how">How it works</a>
       <a class="hide" href="#features" data-goatcounter-click="nav-features">Features</a>
-      <a class="hide" href="#ranked" data-goatcounter-click="nav-ranked">Ranked</a>
+      <a class="hide" href="#web" data-goatcounter-click="nav-web">Try it free</a>
+      <a class="hide" href="#why" data-goatcounter-click="nav-why">Why</a>
       <a class="hide" href="#pricing" data-goatcounter-click="nav-pricing">Pro</a>
       <a class="btn sm" href="#waitlist" data-goatcounter-click="nav-waitlist">Get early access</a>
     </nav>
@@ -306,7 +321,8 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
         <a class="btn" href="#waitlist" data-goatcounter-click="hero-waitlist">Get early access</a>
         <button class="btn ghost" type="button" id="dl" data-goatcounter-click="download-click">Download</button>
       </div>
-      <p class="note">Coming to iPhone and Android. The phone on this page is a working prototype. Try it.</p>
+      <p class="note">Coming to iPhone and Android. The phone on this page is a prototype with sample data.</p>
+      <a class="weblink" href="app.html" data-goatcounter-click="hero-web">Lock in for real, free, in your browser <span aria-hidden="true">→</span></a>
       <a class="trydemo" href="#demo" data-goatcounter-click="hero-try-demo">Try the demo <span aria-hidden="true">↓</span></a>
     </div>
 
@@ -491,6 +507,26 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
   </div>
 </section>
 
+<section class="band web" id="web">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Outstudy Web · beta</p>
+      <h2>Don't wait for the app. Lock in tonight.</h2>
+      <p class="sub" style="margin-bottom:22px">The core of Outstudy already works in your browser. It's free, there's no sign-up, and everything stays on your device.</p>
+      <ul class="wlist">
+        <li><b>A real lock-in.</b> Leave the page for more than 15 seconds and the session scores zero, the same rule as the app.</li>
+        <li><b>Deadlines become a plan.</b> Add your exams and hours needed; it spreads 50-minute lock-ins across the days you have and adds them to your calendar.</li>
+        <li><b>Challenge a friend.</b> Send a link with your minutes from the last 7 days. Most minutes in the next 7 days wins.</li>
+      </ul>
+      <div class="ctas" style="margin-top:26px">
+        <a class="btn" href="app.html" data-goatcounter-click="web-open">Open Outstudy Web</a>
+        <a class="btn ghost" href="app.html#plan" data-goatcounter-click="web-open-plan">Plan my exams</a>
+      </div>
+      <p class="note">Works on phones and laptops. On a phone, add it to your home screen and it opens like an app, even offline. A web page can't block other apps; the real app will.</p>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="features">
   <div class="wrap">
     <p class="eyebrow">One app, two sides</p>
@@ -534,7 +570,7 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
     <div class="plans">
       <div class="plan">
         <h3>Free</h3>
-        <p class="price">$0</p>
+        <p class="price">€0</p>
         <ul>
           <li>Study sessions that block your apps</li>
           <li>Points, and screen-time unlocks</li>
@@ -546,7 +582,7 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
       </div>
       <div class="plan pro">
         <h3>Outstudy Pro <span class="tagp">Planned</span></h3>
-        <p class="price">$2.99 <small>a month</small></p>
+        <p class="price">€2.99 <small>a month</small></p>
         <ul>
           <li><b>Everything in Free</b></li>
           <li>Unlimited AI coach, and it re-plans your week when you fall behind</li>
@@ -558,6 +594,22 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
       </div>
     </div>
     <p class="k" style="margin-top:12px">Planned pricing. It may change before launch.</p>
+  </div>
+</section>
+
+<section class="band" id="why" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">Why it works this way</p>
+    <h2>Built from research, not guesses.</h2>
+    <p class="sub">Each rule in Outstudy comes from an interview with a student or from published research. Here's the trail.</p>
+    <div class="ev">
+      <div class="evc"><p class="evf">Screen-time limits failed because they are easy to switch off.</p><p class="evs">Student interview, Nov 2026</p><p class="evr"><b>So:</b> you can always stop, but quitting costs you the whole session. Giving up has a price instead of a toggle.</p></div>
+      <div class="evc"><p class="evf">Seeing weekly study time made it feel competitive, and that helped.</p><p class="evs">Student interview, Nov 2026</p><p class="evr"><b>So:</b> study battles and Ranked use the one number that matters, minutes locked in.</p></div>
+      <div class="evc"><p class="evf">To-do lists lack accountability, and long study blocks lead to burnout.</p><p class="evs">Student interview, Nov 2026 · Jackson (2009)</p><p class="evr"><b>So:</b> the planner turns deadlines into short 50-minute lock-ins with breaks, put in your calendar.</p></div>
+      <div class="evc"><p class="evf">Heavier social media use is linked to poorer time management and shorter attention spans.</p><p class="evs">Katsitadze et al. (2025) · Poles (2025)</p><p class="evr"><b>So:</b> scrolling isn't banned, it's earned. Points buy 15-minute unlocks, and your worst app costs the most.</p></div>
+      <div class="evc"><p class="evf">AI felt like one more possible distraction.</p><p class="evs">Student interview, Nov 2026</p><p class="evr"><b>So:</b> the planner in Outstudy Web uses plain, visible rules, not AI. The AI coach stays an optional extra, tested before it's built.</p></div>
+    </div>
+    <p class="k" style="margin-top:14px">One interview can't speak for every student, so the early access list and Outstudy Web are how we test these ideas with more people.</p>
   </div>
 </section>
 

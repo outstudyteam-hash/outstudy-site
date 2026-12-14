@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Outstudy Web (beta) – lock in for real</title>
+<meta name="description" content="A working Outstudy study timer in your browser. Lock in, and leaving the page for more than 15 seconds scores the session zero. Plan your deadlines into lock-ins and challenge a friend.">
+<meta property="og:title" content="Outstudy Web (beta) – lock in for real">
+<meta property="og:description" content="Lock in to study. Leave the page and the session scores zero. Then challenge a friend to beat your week.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="__SITE_URL__/app.html">
+<meta property="og:image" content="__SITE_URL__/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="__SITE_URL__/app.html">
+<meta name="theme-color" content="#0A0A0D">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preload" href="fonts/InterTight-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Inter Tight";src:url(fonts/InterTight-latin-var.woff2) format("woff2");font-weight:600 800;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/Inter-latin-var.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--bg:#0A0A0D;--s1:#121217;--s2:#1A1A21;--line:#26262F;--red:#FF3B30;--red-d:#E0281E;--blue:#3B8BFF;--gold:#F5C451;--green:#34D07F;--txt:#F4F4F6;--mut:#9A9AA6}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--txt);font:400 16px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+.num{font-variant-numeric:tabular-nums}
+.hd{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.03em}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+header{position:sticky;top:0;z-index:10;background:rgba(10,10,13,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{max-width:560px;margin:0 auto;padding:0 16px;height:60px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:9px;min-height:44px;font:700 20px "Inter Tight",sans-serif;letter-spacing:-.03em;text-decoration:none}
+.brand svg{width:28px;height:28px}
+.beta{font:600 11px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:2px 7px}
+.ea{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;background:var(--red);color:#fff;font-weight:600;font-size:14px;text-decoration:none}
+.ea:hover{background:var(--red-d)}
+main{max-width:560px;margin:0 auto;padding:16px 16px 40px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:4px;margin:0 0 16px}
+.tabs button{border:0;background:none;border-radius:10px;min-height:44px;font-weight:600;font-size:15px;color:var(--mut);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--s2);color:#fff;box-shadow:inset 0 -2px 0 var(--red)}
+.view[hidden]{display:none}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 12px}
+.k{color:var(--mut);font-size:13.5px}
+.lbl{display:block;font-size:13px;font-weight:600;color:#D6D6DD;margin:0 0 6px}
+.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
+.hud div{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center}
+.hud small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.hud b{font:800 22px "Inter Tight";letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.hud .pts b{color:var(--gold)}
+input[type=text],input[type=date],input[type=number],input[type=time],select{width:100%;min-height:46px;background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:0 12px;color:#fff;color-scheme:dark}
+input:focus-visible,select:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{border:1px solid var(--line);background:transparent;color:#D6D6DD;border-radius:10px;padding:0 14px;min-height:44px;font-weight:600;font-size:14px;cursor:pointer}
+.chip[aria-pressed=true]{background:#fff;color:#0A0A0D;border-color:#fff}
+.chip.cust{display:flex;align-items:center;gap:6px;padding:0 10px}
+.chip.cust input{width:68px;min-height:40px;padding:0 8px;border-radius:8px}.chip.cust{min-height:50px}.chip.cust.sel{border-color:#fff;box-shadow:inset 0 0 0 1px #fff}
+.big{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;border:0;border-radius:16px;background:var(--red);color:#fff;font:700 21px "Inter Tight",sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(255,59,48,.3)}
+.big:hover{background:var(--red-d)}
+.big svg{width:22px;height:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid #3A3A45;background:transparent;color:#fff;font-weight:600;font-size:14.5px;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--s2)}
+.btn.red{background:var(--red);border-color:var(--red)}.btn.red:hover{background:var(--red-d)}
+.btn.blue{background:var(--blue);border-color:var(--blue)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#16120A}
+.btn.wide{width:100%}
+.rules{list-style:none;margin:12px 0 0;padding:0;font-size:13.5px;color:#C9C9D2}
+.rules li{display:flex;gap:8px;padding:5px 0}
+.rules li::before{content:"";flex:none;width:6px;height:6px;border-radius:2px;background:var(--red);margin-top:8px}
+.vs .top{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.vs .n{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
+.vs .n i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
+.vs .s{font:800 24px "Inter Tight";letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.split{display:flex;height:8px;border-radius:5px;overflow:hidden;margin:10px 0 8px;gap:2px;background:var(--s2)}
+.split i{display:block;background:var(--red);transition:width .6s}.split u{display:block;flex:1;background:var(--blue)}
+.chal{border-color:rgba(59,139,255,.55);background:linear-gradient(180deg,rgba(59,139,255,.12),var(--s1) 70%)}
+.chal h2{font:800 24px/1.15 "Inter Tight";letter-spacing:-.02em;margin:0 0 6px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.tag.r{background:rgba(255,59,48,.15);color:#FF7A72}.tag.a{background:rgba(245,196,81,.14);color:var(--gold)}.tag.g{background:rgba(52,208,127,.14);color:var(--green)}
+.dl{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.dl:first-child{border-top:0}
+.dl .t{flex:1}.dl .t b{display:block;font-weight:600}.dl .t small{color:var(--mut);font-size:12.5px}
+.x{border:0;background:none;color:var(--mut);min-width:44px;min-height:44px;border-radius:10px;cursor:pointer;font-size:20px}
+.x:hover{color:#fff;background:var(--s2)}
+.day{margin:0 0 4px}
+.day h3{font:700 15px Inter;margin:14px 0 6px;color:#fff}
+.day h3 small{font-weight:500;color:var(--mut)}
+.blk{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--s2);border:1px solid var(--line);margin:0 0 6px;font-size:14px}
+.blk .tm{font-variant-numeric:tabular-nums;color:var(--mut);font-size:13px;width:92px;flex:none}
+.blk .nm{flex:1;font-weight:600}
+.blk .btn{min-height:40px;padding:0 12px;font-size:13px}
+.warn{border:1px solid rgba(255,59,48,.45);background:rgba(255,59,48,.08);border-radius:12px;padding:10px 12px;font-size:13.5px;margin:10px 0}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0 0 12px}
+.tiles div{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:12px}
+.tiles small{display:block;font-size:12px;color:var(--mut);font-weight:600}
+.tiles b{font:800 26px "Inter Tight";letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:130px;margin:8px 0 0}
+.week div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:11px;color:var(--mut)}
+.week i{display:block;width:100%;max-width:34px;border-radius:6px 6px 2px 2px;background:var(--red);min-height:2px}
+.week div.today{color:#fff;font-weight:600}
+.week em{font-style:normal;font-variant-numeric:tabular-nums;color:#D6D6DD}
+.hist{list-style:none;margin:0;padding:0}
+.hist li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.hist li:first-child{border-top:0}
+.hist .ok{color:var(--gold);font-weight:600;font-variant-numeric:tabular-nums}.hist .no{color:#FF7A72;font-weight:600}
+.note{font-size:12.5px;color:var(--mut);margin:8px 0 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:#fff;color:#0A0A0D;font-weight:600;font-size:14px;padding:10px 16px;border-radius:12px;z-index:60;transition:opacity .2s,transform .2s;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+/* lock screen */
+.lock{position:fixed;inset:0;z-index:40;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(60% 45% at 50% 42%,rgba(255,59,48,.2),transparent),#08080B}
+.lock.on{display:flex}
+.ringw{position:relative;width:min(280px,72vw);aspect-ratio:1}
+.ringw svg{width:100%;height:100%}
+.ringw .t{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.clock{font:800 clamp(48px,14vw,64px) "Inter Tight";letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.lock strong{font:700 13px Inter;color:var(--red);letter-spacing:.18em;text-transform:uppercase}
+.lock .subj{color:#D6D6DD;font-weight:600;margin:14px 0 2px}
+.lock .st{color:var(--mut);font-size:13px;max-width:34ch;margin:4px auto 0}
+.lock .quit{margin-top:22px}
+.check{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(8,8,11,.94);padding:24px}
+.check.on{display:flex}
+.check h2{font:800 34px "Inter Tight";letter-spacing:-.03em;margin:0 0 6px}
+.res{font:800 88px/1 "Inter Tight";letter-spacing:-.04em;margin:0 0 10px;font-variant-numeric:tabular-nums}
+.res.win{color:var(--gold)}.res.zero{color:var(--red)}
+.resWrap{display:none;flex-direction:column;align-items:center;max-width:360px}
+.resWrap.on{display:flex}
+.resWrap p{color:#D6D6DD;margin:0 0 18px}
+.resWrap .row{width:100%}.resWrap .btn{white-space:nowrap;padding:0 12px}
+.share{display:none;margin-top:10px;width:100%}
+.share.on{display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+footer{max-width:560px;margin:0 auto;padding:16px 16px 40px;color:var(--mut);font-size:13px;display:flex;flex-wrap:wrap;gap:4px 16px}
+footer a{display:inline-flex;align-items:center;min-height:40px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="./" aria-label="Outstudy home"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="114" fill="#FF3B30"/><path d="M184 250V178a72 72 0 0 1 144 0v72" fill="none" stroke="#fff" stroke-width="46" stroke-linecap="round"/><circle cx="256" cy="318" r="124" fill="#fff"/><path d="M198 348l58-58 58 58" fill="none" stroke="#FF3B30" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/></svg>outstudy <span class="beta">Web beta</span></a>
+    <a class="ea" id="eaTop" href="./?ref=webapp#waitlist" data-goatcounter-click="app-waitlist-top">Get the app first</a>
+  </div>
+</header>
+
+<main>
+  <section class="card chal" id="chal" hidden aria-labelledby="chalT">
+    <p class="k" style="margin:0 0 6px">Study battle challenge</p>
+    <h2 id="chalT">A friend challenged you.</h2>
+    <p id="chalTxt" style="margin:0 0 12px;color:#D6D6DD"></p>
+    <div class="row"><button class="btn red" id="chalGo">Accept and lock in</button><button class="btn" id="chalNo">Not now</button></div>
+    <p class="note">Their score is what they had when they sent the link. In the web beta, scores are kept on each person's own device, so it's an honour system.</p>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="Outstudy Web">
+    <button role="tab" id="t-lock" aria-controls="v-lock" aria-selected="true">Lock in</button>
+    <button role="tab" id="t-plan" aria-controls="v-plan" aria-selected="false" tabindex="-1">Plan</button>
+    <button role="tab" id="t-me" aria-controls="v-me" aria-selected="false" tabindex="-1">You</button>
+  </div>
+
+  <!-- LOCK IN -->
+  <section class="view" id="v-lock" role="tabpanel" aria-labelledby="t-lock">
+    <div class="card vs" id="battle" hidden>
+      <div class="top">
+        <div><div class="n"><i style="background:var(--red)"></i>You</div><div class="s" id="bMe">0h 00m</div></div>
+        <div style="text-align:right"><div class="n"><i style="background:var(--blue)"></i><span id="bThemN">Friend</span></div><div class="s" id="bThem">0h 00m</div></div>
+      </div>
+      <div class="split"><i id="bSplit" style="width:50%"></i><u></u></div>
+      <div class="k" id="bMeta"></div>
+    </div>
+
+    <div class="hud">
+      <div><small>Today</small><b id="hToday">0m</b></div>
+      <div class="pts"><small>Points</small><b id="hPts">0</b></div>
+      <div><small>Streak</small><b id="hStreak">0</b></div>
+    </div>
+
+    <div class="card">
+      <label class="lbl" for="subj">What are you studying? <span class="k">(optional)</span></label>
+      <input type="text" id="subj" maxlength="40" placeholder="e.g. Stats problem set" list="subjList" autocomplete="off">
+      <datalist id="subjList"></datalist>
+      <div class="chips" role="group" aria-label="Session length">
+        <button class="chip" data-m="25" aria-pressed="true">25 min</button>
+        <button class="chip" data-m="50" aria-pressed="false">50 min</button>
+        <button class="chip" data-m="90" aria-pressed="false">90 min</button>
+        <label class="chip cust" id="custWrap">Other <input type="number" id="cust" min="1" max="180" inputmode="numeric" aria-label="Custom length in minutes" placeholder="min"></label>
+      </div>
+      <button class="big" id="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8 11V8a4 4 0 0 1 8 0v3"/><rect x="5" y="11" width="14" height="10" rx="3" fill="currentColor" stroke="none"/></svg><span id="goTxt">Lock in for 25 min</span></button>
+      <ul class="rules">
+        <li>Leave this page for more than 15 seconds and the session scores zero. So does quitting early.</li>
+        <li>Finish and every minute is a point. Points never expire.</li>
+        <li>Best on your phone: open this page, put the phone face down, study. The screen stays on.</li>
+        <li>Sessions of an hour or more ask "Still here?" once an hour. Tap within 2 minutes.</li>
+      </ul>
+    </div>
+    <p class="note">This is a working web version of the core idea. The real app will block your other apps; a web page can't, so here leaving the page is what counts as giving up.</p>
+  </section>
+
+  <!-- PLAN -->
+  <section class="view" id="v-plan" role="tabpanel" aria-labelledby="t-plan" hidden>
+    <div class="card">
+      <p style="margin:0 0 12px;font-weight:600">Add a deadline or exam</p>
+      <form id="dlForm" novalidate>
+        <label class="lbl" for="dlName">What is it?</label>
+        <input type="text" id="dlName" maxlength="40" placeholder="e.g. Stats final" required>
+        <div class="row" style="margin-top:10px">
+          <div><label class="lbl" for="dlDate">Date</label><input type="date" id="dlDate" required></div>
+          <div><label class="lbl" for="dlHours">Study hours needed</label><input type="number" id="dlHours" min="1" max="200" value="6" inputmode="numeric" required></div>
+        </div>
+        <p class="k" id="dlErr" role="alert" style="color:#FF7A72;margin:8px 0 0"></p>
+        <button class="btn red wide" style="margin-top:12px" type="submit">Add to my plan</button>
+      </form>
+    </div>
+    <div class="card" id="dlCard" hidden>
+      <div id="dlList"></div>
+    </div>
+    <div class="card" id="planCard" hidden>
+      <div class="row" style="margin:0 0 6px">
+        <div><label class="lbl" for="maxH">Max study a day</label>
+          <select id="maxH"><option value="1">1 hour</option><option value="2">2 hours</option><option value="3" selected>3 hours</option><option value="4">4 hours</option><option value="5">5 hours</option><option value="6">6 hours</option></select></div>
+        <div><label class="lbl" for="startT">Start at</label><input type="time" id="startT" value="16:00" step="900"></div>
+      </div>
+      <div id="planOut"></div>
+      <button class="btn wide" id="ics" style="margin-top:8px">Add these lock-ins to my calendar (.ics)</button>
+      <p class="note">How the plan works: 50-minute lock-ins with 10-minute breaks, earliest deadline first, spread as evenly as possible across the days you have, finishing the day before each deadline. It's simple rules, not AI, so you can see exactly why every block is where it is.</p>
+    </div>
+  </section>
+
+  <!-- YOU -->
+  <section class="view" id="v-me" role="tabpanel" aria-labelledby="t-me" hidden>
+    <div class="tiles">
+      <div><small>Points</small><b id="sPts">0</b></div>
+      <div><small>Day streak</small><b id="sStreak">0</b></div>
+      <div><small>Last 7 days</small><b id="sWeek">0m</b></div>
+      <div><small>Sessions finished</small><b id="sRate">–</b></div>
+    </div>
+    <div class="card">
+      <p style="margin:0;font-weight:600">Minutes locked in, last 7 days</p>
+      <div class="week" id="week" role="img" aria-label="Minutes studied each of the last 7 days"></div>
+    </div>
+    <div class="card">
+      <p style="margin:0 0 10px;font-weight:600">Challenge a friend</p>
+      <label class="lbl" for="myName">Your first name, shown only in your challenge link</label>
+      <input type="text" id="myName" maxlength="20" autocomplete="given-name" placeholder="e.g. Dan">
+      <button class="btn blue wide" style="margin-top:10px" id="chalMake">Send a 7-day challenge</button>
+      <input type="text" class="share" id="shareLink" readonly aria-label="Your challenge link">
+      <p class="note">The link carries your name and your minutes from the last 7 days. Nothing else.</p>
+    </div>
+    <div class="card">
+      <p style="margin:0 0 4px;font-weight:600">History</p>
+      <ul class="hist" id="hist"></ul>
+    </div>
+    <p class="note">Everything here is saved only on this device, in your browser. Nothing is uploaded. <button class="btn" id="reset" style="min-height:40px;margin-left:4px">Clear my data</button></p>
+  </section>
+</main>
+
+<footer><span>Outstudy Web is a beta of a student startup.</span><a href="./">About Outstudy</a><a href="privacy.html">Privacy</a></footer>
+
+<div class="lock" id="lock" role="dialog" aria-modal="true" aria-labelledby="lockT">
+  <div id="runWrap" style="display:flex;flex-direction:column;align-items:center">
+    <div class="ringw">
+      <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88" stroke="#1E1E25" stroke-width="10" fill="none"/><circle id="arc" cx="100" cy="100" r="88" stroke="#FF3B30" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="553" stroke-dashoffset="0" transform="rotate(-90 100 100)"/></svg>
+      <div class="t"><div class="clock" id="clock">25:00</div><strong id="lockT">Locked in</strong></div>
+    </div>
+    <p class="subj" id="lSubj"></p>
+    <p class="st" id="lStat">Stay on this page. Leaving for more than 15 seconds scores zero.</p>
+    <p class="sr" aria-live="polite" id="lLive"></p>
+    <button class="btn quit" id="quit">Quit early (scores 0)</button>
+  </div>
+  <div class="resWrap" id="resWrap">
+    <div class="res" id="resBig" aria-live="polite">+25</div>
+    <p id="resTxt"></p>
+    <div class="row"><button class="btn blue" id="resChal">Challenge a friend</button><button class="btn" id="resDone">Done</button></div>
+    <input type="text" class="share" id="shareLink2" readonly aria-label="Your challenge link">
+    <a class="btn red wide" style="margin-top:10px" href="./?ref=webapp#waitlist" id="resEA">Get the real app first</a>
+  </div>
+  <div class="check" id="check" role="alertdialog" aria-labelledby="chkT" aria-describedby="chkD">
+    <h2 id="chkT">Still here?</h2>
+    <p class="k" id="chkD" style="margin:0 0 18px">Tap within <b id="chkLeft" class="num">2:00</b> or the session scores zero.</p>
+    <button class="btn red" id="chkYes" style="min-width:200px;min-height:56px;font-size:18px">I'm here</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+  const GOATCOUNTER_CODE = "outstudyteam";
+  const AWAY_LIMIT = 15000;          // ms away from the page before the session scores zero
+  const CHECK_WINDOW = 120000;       // ms to answer "Still here?"
+  const KEY = "outstudy.web.v1";
+
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const now = () => Date.now();
+  if (GOATCOUNTER_CODE) { const s = document.createElement("script"); s.async = true; s.src = "https://gc.zgo.at/count.js"; s.dataset.goatcounter = "https://" + GOATCOUNTER_CODE + ".goatcounter.com/count"; document.body.appendChild(s); }
+  const track = name => { try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({ path: name, title: name, event: true }); } catch (e) {} };
+
+  /* ---------- state, saved on this device only ---------- */
+  const blank = () => ({ pts: 0, hist: [], dl: [], set: { max: 3, start: "16:00" }, name: "", chal: null, active: null });
+  let S;
+  try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { S = blank(); }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+  /* ---------- helpers ---------- */
+  const fmt = m => (m >= 60 ? Math.floor(m / 60) + "h " + String(m % 60).padStart(2, "0") + "m" : m + "m");
+  const pad = n => String(n).padStart(2, "0");
+  const dayKey = t => { const d = new Date(t); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); };
+  const parseDay = k => { const [y, m, d] = k.split("-").map(Number); return new Date(y, m - 1, d); };
+  const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+  const startOfToday = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+  const clean = (s, n) => String(s || "").replace(/[\u0000-\u001f\u007f<>]/g, "").trim().slice(0, n);
+  let toastT;
+  const toast = msg => { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 3200); };
+
+  const minutesOn = key => S.hist.filter(h => h.ok && dayKey(h.t) === key).reduce((a, h) => a + h.got, 0);
+  const minutesSince = t0 => S.hist.filter(h => h.ok && h.t >= t0).reduce((a, h) => a + h.got, 0);
+  const week = () => minutesSince(startOfToday().getTime() - 6 * 864e5);
+  const streak = () => {
+    const days = new Set(S.hist.filter(h => h.ok).map(h => dayKey(h.t)));
+    let d = startOfToday(); if (!days.has(dayKey(d))) d = addDays(d, -1);
+    let n = 0; while (days.has(dayKey(d))) { n++; d = addDays(d, -1); }
+    return n;
+  };
+
+  /* ---------- sound + buzz (no files) ---------- */
+  let ac;
+  const chime = (notes = [660, 880]) => {
+    try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const t = ac.currentTime;
+      notes.forEach((f, i) => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f; o.type = "sine";
+        g.gain.setValueAtTime(0.0001, t + i * .18); g.gain.exponentialRampToValueAtTime(.25, t + i * .18 + .02); g.gain.exponentialRampToValueAtTime(.0001, t + i * .18 + .5);
+        o.connect(g).connect(ac.destination); o.start(t + i * .18); o.stop(t + i * .18 + .55); });
+    } catch (e) {}
+    try { navigator.vibrate && navigator.vibrate([120, 80, 120]); } catch (e) {}
+  };
+
+  /* ---------- tabs (arrow keys move between them) ---------- */
+  const tabs = $$("[role=tab]");
+  const showTab = (b, focus) => {
+    tabs.forEach(x => { const on = x === b; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; $("#" + x.getAttribute("aria-controls")).hidden = !on; });
+    if (focus) b.focus();
+    render(); track("app-tab-" + b.id.slice(2));
+  };
+  tabs.forEach((b, i) => {
+    b.addEventListener("click", () => showTab(b));
+    b.addEventListener("keydown", e => {
+      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (d) { e.preventDefault(); showTab(tabs[(i + d + tabs.length) % tabs.length], true); }
+    });
+  });
+
+  /* ---------- session length ---------- */
+  let len = 25;
+  const setLen = (m, btn) => {
+    len = m;
+    $$(".chips button.chip").forEach(c => c.setAttribute("aria-pressed", c === btn));
+    $("#custWrap").classList.toggle("sel", btn === $("#custWrap"));
+    $("#goTxt").textContent = "Lock in for " + m + " min";
+  };
+  $$(".chips button.chip").forEach(c => c.addEventListener("click", () => { setLen(+c.dataset.m, c); $("#cust").value = ""; }));
+  $("#cust").addEventListener("input", e => { const v = Math.round(+e.target.value); if (v >= 1 && v <= 180) setLen(v, $("#custWrap")); });
+
+  /* ---------- the lock-in ---------- */
+  let tick = null, wake = null, awayAt = 0;
+  const L = 553;
+  const getWake = async () => {
+    try { if ("wakeLock" in navigator && document.visibilityState === "visible") { wake = await navigator.wakeLock.request("screen"); $("#lStat").textContent = "Screen stays on. Stay on this page: leaving for more than 15 seconds scores zero."; } }
+    catch (e) { $("#lStat").textContent = "Keep your screen on and stay on this page. Leaving for more than 15 seconds scores zero."; }
+  };
+  const dropWake = () => { try { wake && wake.release(); } catch (e) {} wake = null; };
+  const nextCheck = (from, end) => { // "Still here?" at a random point 50-70 min in, then hourly; only if it falls 5+ min before the end
+    const at = from + (50 + Math.random() * 20) * 60000;
+    return at < end - 5 * 60000 ? at : 0;
+  };
+  const start = (mins, subj) => {
+    if (S.active) return;
+    const t = now();
+    S.active = { start: t, end: t + mins * 60000, len: mins, subj: clean(subj, 40), seen: t, check: 0, checkOpen: 0 };
+    S.active.check = nextCheck(t, S.active.end);
+    save(); track("app-lockin-start"); track("app-length-" + mins);
+    openLock();
+  };
+  const openLock = () => {
+    $("#lock").classList.add("on"); $("#runWrap").style.display = "flex"; $("#resWrap").classList.remove("on"); $("#check").classList.remove("on");
+    $("#lSubj").textContent = S.active.subj ? "Studying: " + S.active.subj : "";
+    document.body.style.overflow = "hidden";
+    getWake(); draw(); clearInterval(tick); tick = setInterval(draw, 250);
+    $("#quit").focus();
+  };
+  let lastLive = -1;
+  const draw = () => {
+    const a = S.active; if (!a) return;
+    const t = now();
+    if (document.visibilityState === "visible") { if (t - a.seen > 2000) { a.seen = t; save(); } }
+    const left = Math.max(0, a.end - t), total = a.len * 60000;
+    const s = Math.ceil(left / 1000);
+    $("#clock").textContent = (s >= 3600 ? Math.floor(s / 3600) + ":" + pad(Math.floor(s % 3600 / 60)) : pad(Math.floor(s / 60))) + ":" + pad(s % 60);
+    $("#arc").setAttribute("stroke-dashoffset", String(L * (1 - left / total)));
+    const m = Math.ceil(left / 60000); if (m !== lastLive) { lastLive = m; $("#lLive").textContent = m + " minutes left"; }
+    if (a.check && t >= a.check) {
+      if (!a.checkOpen) { a.checkOpen = t; save(); $("#check").classList.add("on"); $("#chkYes").focus(); chime([880, 660, 880]); track("app-still-here-shown"); }
+      const w = Math.max(0, a.checkOpen + CHECK_WINDOW - t);
+      const ws = Math.ceil(w / 1000); $("#chkLeft").textContent = Math.floor(ws / 60) + ":" + pad(ws % 60);
+      if (!w) return finish(false, "No answer to \"Still here?\" within 2 minutes.");
+    }
+    if (!left) finish(true);
+  };
+  $("#chkYes").addEventListener("click", () => {
+    const a = S.active; if (!a) return;
+    const nx = a.checkOpen + 60 * 60000; a.check = nx < a.end - 5 * 60000 ? nx : 0; // then hourly
+    a.checkOpen = 0; save(); $("#check").classList.remove("on"); $("#quit").focus(); track("app-still-here-yes");
+  });
+  const finish = (ok, why) => {
+    const a = S.active; if (!a) return;
+    clearInterval(tick); tick = null; dropWake();
+    const got = ok ? a.len : 0;
+    S.hist.unshift({ t: a.start, m: a.len, got, s: a.subj, ok, why: ok ? "" : why });
+    S.hist = S.hist.slice(0, 500);
+    S.pts += got; S.active = null; save();
+    $("#runWrap").style.display = "none"; $("#check").classList.remove("on"); $("#resWrap").classList.add("on");
+    $(".share#shareLink2").classList.remove("on");
+    $("#resBig").textContent = ok ? "+" + got : "0"; $("#resBig").className = "res " + (ok ? "win" : "zero");
+    const c = S.chal;
+    $("#resTxt").textContent = ok
+      ? "Locked in for " + fmt(got) + ". +" + got + " points. Today: " + fmt(minutesOn(dayKey(now()))) + (c ? ". You vs " + c.n + ": " + fmt(minutesSince(c.at)) + " to " + fmt(c.m) + "." : ".")
+      : why + " This session scores zero.";
+    if (ok) chime();
+    track(ok ? "app-lockin-complete" : "app-lockin-failed");
+    $("#resDone").focus(); render();
+  };
+  $("#go").addEventListener("click", () => start(len, $("#subj").value));
+  $("#quit").addEventListener("click", () => finish(false, "You quit early."));
+  $("#resDone").addEventListener("click", () => { $("#lock").classList.remove("on"); document.body.style.overflow = ""; $("#go").focus(); });
+
+  document.addEventListener("visibilitychange", () => {
+    const a = S.active; if (!a) return;
+    if (document.visibilityState === "hidden") { awayAt = now(); a.seen = awayAt; save(); return; }
+    const away = now() - (awayAt || a.seen); awayAt = 0;
+    if (away > AWAY_LIMIT) return finish(false, "You left the page for " + Math.round(away / 1000) + " seconds.");
+    a.seen = now(); save(); getWake();
+    if (away > 1500) toast("Away " + Math.round(away / 1000) + "s. Over 15s and the session scores zero.");
+  });
+  addEventListener("pagehide", () => { if (S.active) { S.active.seen = now(); save(); } });
+
+  // Page reopened during a session: carry on if it was only a moment, otherwise it scores zero
+  if (S.active) {
+    const away = now() - (S.active.seen || 0);
+    if (away > AWAY_LIMIT) { openLock(); finish(false, "The page was closed for " + Math.round(away / 1000) + " seconds."); }
+    else openLock();
+  }
+
+  /* ---------- planner: deadlines -> 50-minute lock-ins ---------- */
+  const BLOCK = 50, SLOT = 60; // 50 min lock-in + 10 min break
+  const toMin = hhmm => { const [h, m] = (hhmm || "16:00").split(":").map(Number); return h * 60 + (m || 0); };
+  const plan = () => {
+    const today = startOfToday(), cap = +S.set.max || 3, startM = toMin(S.set.start), lastStart = 23 * 60;
+    const nowM = new Date().getHours() * 60 + new Date().getMinutes();
+    const firstToday = Math.max(startM, Math.ceil((nowM + 5) / 15) * 15);
+    const capFor = k => k === dayKey(today) ? Math.max(0, Math.min(cap, Math.floor((lastStart - firstToday) / SLOT) + 1)) : Math.max(0, Math.min(cap, Math.floor((lastStart - startM) / SLOT) + 1));
+    const load = {}, days = {}, status = {};
+    const dls = S.dl.filter(d => parseDay(d.d) >= today).sort((a, b) => a.d.localeCompare(b.d));
+    for (const d of dls) {
+      const due = parseDay(d.d);
+      const lastDay = due > today ? addDays(due, -1) : today;
+      const win = []; for (let x = new Date(today); x <= lastDay; x = addDays(x, 1)) win.push(dayKey(x));
+      const need = Math.ceil(d.h * 60 / BLOCK);
+      const room = win.reduce((a, k) => a + capFor(k), 0);
+      let placed = 0;
+      for (let i = 0; i < need; i++) {
+        let best = null;
+        for (const k of win) { const l = load[k] || 0; if (l < capFor(k) && (best === null || l < (load[best] || 0))) best = k; }
+        if (best === null) break;
+        load[best] = (load[best] || 0) + 1; (days[best] = days[best] || []).push(d); placed++;
+      }
+      const short = need - placed, ratio = room ? need / room : 9;
+      status[d.id] = short > 0 ? ["r", "Short by " + fmt(short * BLOCK)] : ratio > .75 ? ["a", "Tight"] : ["g", "On track"];
+      d._need = need;
+    }
+    // time slots per day
+    const out = Object.keys(days).sort().map(k => {
+      const base = k === dayKey(today) ? firstToday : startM;
+      return { k, blocks: days[k].map((d, i) => ({ d, from: base + i * SLOT })) };
+    });
+    return { out, status, dls };
+  };
+  const hm = m => pad(Math.floor(m / 60) % 24) + ":" + pad(m % 60);
+  const dayName = k => { const d = parseDay(k), t = startOfToday(); const diff = Math.round((d - t) / 864e5);
+    return diff === 0 ? "Today" : diff === 1 ? "Tomorrow" : d.toLocaleDateString("en-IE", { weekday: "long", day: "numeric", month: "short" }); };
+  const renderPlan = () => {
+    const { out, status, dls } = plan();
+    $("#dlCard").hidden = !S.dl.length; $("#planCard").hidden = !dls.length;
+    const list = $("#dlList"); list.textContent = "";
+    S.dl.slice().sort((a, b) => a.d.localeCompare(b.d)).forEach(d => {
+      const row = document.createElement("div"); row.className = "dl";
+      const t = document.createElement("div"); t.className = "t";
+      const b = document.createElement("b"); b.textContent = d.n;
+      const sm = document.createElement("small"); const past = parseDay(d.d) < startOfToday();
+      sm.textContent = (past ? "Passed · " : "") + parseDay(d.d).toLocaleDateString("en-IE", { weekday: "short", day: "numeric", month: "short" }) + " · " + d.h + "h of study";
+      t.append(b, sm);
+      const st = status[d.id]; const tag = document.createElement("span");
+      if (st) { tag.className = "tag " + st[0]; tag.textContent = st[1]; }
+      const x = document.createElement("button"); x.className = "x"; x.type = "button"; x.textContent = "×"; x.setAttribute("aria-label", "Remove " + d.n);
+      x.addEventListener("click", () => { S.dl = S.dl.filter(y => y.id !== d.id); save(); renderPlan(); track("app-deadline-remove"); });
+      row.append(t, tag, x); list.appendChild(row);
+    });
+    const po = $("#planOut"); po.textContent = "";
+    const shorts = dls.filter(d => status[d.id] && status[d.id][0] === "r");
+    if (shorts.length) { const w = document.createElement("div"); w.className = "warn"; w.textContent = "Not enough time for " + shorts.map(d => d.n).join(", ") + " at " + S.set.max + "h a day. Raise your daily max, lower the hours, or start today."; po.appendChild(w); }
+    out.slice(0, 14).forEach(({ k, blocks }) => {
+      const day = document.createElement("div"); day.className = "day";
+      const h = document.createElement("h3"); h.textContent = dayName(k) + " "; const sm = document.createElement("small"); sm.textContent = "· " + fmt(blocks.length * BLOCK); h.appendChild(sm); day.appendChild(h);
+      blocks.forEach(({ d, from }) => {
+        const r = document.createElement("div"); r.className = "blk";
+        const tm = document.createElement("span"); tm.className = "tm"; tm.textContent = hm(from) + "–" + hm(from + BLOCK);
+        const nm = document.createElement("span"); nm.className = "nm"; nm.textContent = d.n;
+        r.append(tm, nm);
+        if (k === dayKey(now())) { const g = document.createElement("button"); g.className = "btn red"; g.textContent = "Lock in"; g.addEventListener("click", () => { track("app-plan-lockin"); start(BLOCK, d.n); }); r.appendChild(g); }
+        day.appendChild(r);
+      });
+      po.appendChild(day);
+    });
+    if (out.length > 14) { const p = document.createElement("p"); p.className = "note"; p.textContent = "Plus " + (out.length - 14) + " more days in the calendar file."; po.appendChild(p); }
+    $("#subjList").textContent = ""; S.dl.forEach(d => { const o = document.createElement("option"); o.value = d.n; $("#subjList").appendChild(o); });
+  };
+  const today0 = dayKey(now());
+  $("#dlDate").min = today0; $("#dlDate").value = dayKey(addDays(startOfToday(), 7));
+  $("#dlForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const n = clean($("#dlName").value, 40), d = $("#dlDate").value, h = Math.round(+$("#dlHours").value);
+    const err = !n ? "Give it a name." : !/^\d{4}-\d{2}-\d{2}$/.test(d) || d < dayKey(now()) ? "Pick a date from today on." : !(h >= 1 && h <= 200) ? "Hours needed: 1 to 200." : "";
+    $("#dlErr").textContent = err; if (err) return;
+    S.dl.push({ id: now().toString(36) + Math.random().toString(36).slice(2, 6), n, d, h }); save();
+    $("#dlName").value = ""; renderPlan(); track("app-deadline-add"); toast("Added. Your lock-ins are planned below.");
+  });
+  $("#maxH").value = String(S.set.max); $("#startT").value = S.set.start;
+  $("#maxH").addEventListener("change", e => { S.set.max = +e.target.value; save(); renderPlan(); });
+  $("#startT").addEventListener("change", e => { if (/^\d{2}:\d{2}$/.test(e.target.value)) { S.set.start = e.target.value; save(); renderPlan(); } });
+
+  // Calendar file (RFC 5545), one event per lock-in with a 5-minute reminder
+  const icsEsc = s => String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+  const icsTime = (k, m) => k.replace(/-/g, "") + "T" + pad(Math.floor(m / 60)) + pad(m % 60) + "00";
+  $("#ics").addEventListener("click", () => {
+    const { out } = plan(); const st = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
+    const appUrl = location.origin + location.pathname;
+    const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Outstudy//Web beta//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:Outstudy lock-ins"];
+    let n = 0;
+    out.forEach(({ k, blocks }) => blocks.forEach(({ d, from }) => {
+      n++;
+      L.push("BEGIN:VEVENT", "UID:" + k + "-" + from + "-" + d.id + "@outstudy", "DTSTAMP:" + st, "DTSTART:" + icsTime(k, from), "DTEND:" + icsTime(k, from + BLOCK),
+        "SUMMARY:" + icsEsc("Lock in: " + d.n + " (50 min)"), "DESCRIPTION:" + icsEsc("Open Outstudy Web and lock in: " + appUrl),
+        "BEGIN:VALARM", "TRIGGER:-PT5M", "ACTION:DISPLAY", "DESCRIPTION:" + icsEsc("Lock in starts in 5 minutes"), "END:VALARM", "END:VEVENT");
+    }));
+    L.push("END:VCALENDAR");
+    const blob = new Blob([L.join("\r\n") + "\r\n"], { type: "text/calendar" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "outstudy-lock-ins.ics";
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    track("app-plan-ics"); toast(n + " lock-ins saved. Open the file to add them to your calendar.");
+  });
+
+  /* ---------- study battle challenge links ---------- */
+  const b64e = o => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const b64d = s => JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g, "+").replace(/_/g, "/")))));
+  const makeLink = () => {
+    const n = clean($("#myName").value || S.name, 20);
+    S.name = n; save();
+    return location.origin + location.pathname + "?c=" + b64e({ v: 1, n: n || "A friend", m: week() }) + "&utm_source=challenge";
+  };
+  const share = async (out) => {
+    const url = makeLink(), m = week();
+    const text = m ? "I locked in for " + fmt(m) + " this week on Outstudy. 7-day study battle: beat it." : "7-day study battle on Outstudy. Most minutes locked in wins.";
+    track("app-challenge-make");
+    if (navigator.share) { try { await navigator.share({ title: "Outstudy study battle", text, url }); track("app-challenge-shared"); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+    out.value = url; out.classList.add("on");
+    try { await navigator.clipboard.writeText(text + " " + url); toast("Link copied. Send it to a friend."); } catch (e) { out.select(); toast("Copy the link and send it to a friend."); }
+  };
+  $("#chalMake").addEventListener("click", () => share($("#shareLink")));
+  $("#resChal").addEventListener("click", () => share($("#shareLink2")));
+  $("#myName").value = S.name; $("#myName").addEventListener("change", e => { S.name = clean(e.target.value, 20); save(); });
+
+  const params = new URLSearchParams(location.search);
+  let incoming = null;
+  if (params.get("c")) {
+    try { const o = b64d(params.get("c")); const n = clean(o.n, 20) || "A friend", m = Math.max(0, Math.min(10080, Math.round(+o.m || 0))); incoming = { n, m }; } catch (e) { incoming = null; }
+  }
+  if (incoming) {
+    track("app-challenge-open");
+    $("#chalT").textContent = incoming.n + " challenged you.";
+    $("#chalTxt").textContent = incoming.m ? incoming.n + " locked in for " + fmt(incoming.m) + " in the last 7 days. Beat that in the next 7 days." : incoming.n + " wants a 7-day study battle. Most minutes locked in wins.";
+    $("#chal").hidden = false;
+    $("#eaTop").href = "./?ref=challenge#waitlist"; $("#resEA").href = "./?ref=challenge#waitlist";
+  }
+  $("#chalGo").addEventListener("click", () => {
+    S.chal = { n: incoming.n, m: incoming.m, at: now() }; save(); track("app-challenge-accept");
+    $("#chal").hidden = true; history.replaceState(null, "", location.pathname); render(); start(len, $("#subj").value);
+  });
+  $("#chalNo").addEventListener("click", () => { $("#chal").hidden = true; history.replaceState(null, "", location.pathname); });
+
+  /* ---------- render ---------- */
+  const render = () => {
+    const tk = dayKey(now());
+    $("#hToday").textContent = fmt(minutesOn(tk)); $("#hPts").textContent = S.pts; $("#hStreak").textContent = streak();
+    // battle card
+    const c = S.chal;
+    $("#battle").hidden = !c;
+    if (c) {
+      const me = S.hist.filter(h => h.ok && h.t >= c.at && h.t < c.at + 7 * 864e5).reduce((a, h) => a + h.got, 0);
+      const over = now() - c.at > 7 * 864e5, res = me > c.m ? "won" : me === c.m ? "drew" : "lost";
+      $("#bMe").textContent = fmt(me); $("#bThem").textContent = fmt(c.m); $("#bThemN").textContent = c.n;
+      $("#bSplit").style.width = (me + c.m ? Math.round(100 * me / (me + c.m)) : 50) + "%";
+      const daysLeft = Math.max(0, Math.ceil((c.at + 7 * 864e5 - now()) / 864e5));
+      $("#bMeta").textContent = over ? "Battle over: you " + res + ". Send a new challenge from the You tab." : "7-day study battle · " + daysLeft + " day" + (daysLeft === 1 ? "" : "s") + " left · " + (me > c.m ? "you're " + fmt(me - c.m) + " ahead" : me === c.m ? "level" : fmt(c.m - me) + " to pass " + c.n);
+    }
+    // you
+    $("#sPts").textContent = S.pts; $("#sStreak").textContent = streak(); $("#sWeek").textContent = fmt(week());
+    const tried = S.hist.length, ok = S.hist.filter(h => h.ok).length;
+    $("#sRate").textContent = tried ? ok + " of " + tried : "–";
+    const wk = $("#week"); wk.textContent = "";
+    const vals = []; for (let i = 6; i >= 0; i--) { const d = addDays(startOfToday(), -i); vals.push([d, minutesOn(dayKey(d))]); }
+    const max = Math.max(60, ...vals.map(v => v[1]));
+    wk.setAttribute("aria-label", "Minutes studied, last 7 days: " + vals.map(([d, m]) => d.toLocaleDateString("en-IE", { weekday: "short" }) + " " + m).join(", "));
+    vals.forEach(([d, m], i) => {
+      const col = document.createElement("div"); if (i === 6) col.className = "today";
+      const v = document.createElement("em"); v.textContent = m ? fmt(m) : "";
+      const bar = document.createElement("i"); bar.style.height = Math.round(90 * m / max) + "px"; if (!m) bar.style.background = "var(--line)";
+      const lab = document.createElement("span"); lab.textContent = i === 6 ? "Today" : d.toLocaleDateString("en-IE", { weekday: "short" });
+      col.append(v, bar, lab); wk.appendChild(col);
+    });
+    const hl = $("#hist"); hl.textContent = "";
+    if (!S.hist.length) { const li = document.createElement("li"); li.textContent = "No sessions yet. Your first lock-in shows up here."; li.style.color = "var(--mut)"; hl.appendChild(li); }
+    S.hist.slice(0, 12).forEach(h => {
+      const li = document.createElement("li");
+      const a = document.createElement("span"); a.textContent = new Date(h.t).toLocaleString("en-IE", { weekday: "short", hour: "2-digit", minute: "2-digit" }) + " · " + h.m + " min" + (h.s ? " · " + h.s : "");
+      const b = document.createElement("span"); b.className = h.ok ? "ok" : "no"; b.textContent = h.ok ? "+" + h.got : "0"; if (!h.ok) b.title = h.why;
+      li.append(a, b); hl.appendChild(li);
+    });
+    renderPlan();
+  };
+  $("#reset").addEventListener("click", () => {
+    if (!$("#reset").dataset.sure) { $("#reset").dataset.sure = "1"; $("#reset").textContent = "Tap again to clear everything"; return; }
+    S = blank(); save(); delete $("#reset").dataset.sure; $("#reset").textContent = "Clear my data"; $("#myName").value = ""; render(); toast("Cleared."); track("app-reset");
+  });
+  render();
+  if (location.hash === "#plan" || location.hash === "#you") showTab($(location.hash === "#plan" ? "#t-plan" : "#t-me"));
+  setInterval(() => { if (!S.active) render(); }, 60000);
+
+  if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+</script>
+</body>
+</html>
