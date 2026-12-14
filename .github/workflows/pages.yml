@@ -42,5 +42,7 @@ jobs:
       - run: node site/tools/set-url.mjs "${{ steps.pages.outputs.base_url }}" _site
       - uses: actions/upload-pages-artifact@v4
         with: { path: _site }
+      # GitHub sometimes can't see a just-uploaded artifact yet ("Fetching artifact metadata failed"): give it a moment
+      - run: sleep 20
       - id: deployment
         uses: actions/deploy-pages@v4
