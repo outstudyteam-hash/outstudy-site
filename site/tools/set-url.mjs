@@ -21,3 +21,24 @@ for (const f of fs.readdirSync(out)) {
   if (after !== before) { fs.writeFileSync(p, after); n++; }
 }
 console.log(`Wrote ${out} for ${url} (${n} files updated)`);
+
+// The laptop extension only talks to Outstudy Web at the address it was built for. On any other address
+// (a custom domain), rebuild the downloadable zip with that address, so Laptop mode keeps working.
+const EXT_DEFAULT = "https://outstudyteam-hash.github.io/outstudy-site";
+const extDir = path.join(siteDir, "..", "extension");
+if (url !== EXT_DEFAULT && fs.existsSync(extDir)) {
+  const { execFileSync } = await import("node:child_process");
+  const os = await import("node:os");
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "outstudy-ext-"));
+  fs.cpSync(extDir, tmp, { recursive: true });
+  const bare = u => u.replace(/^https:\/\//, "");
+  for (const f of ["manifest.json", "lib.js"]) {
+    const p = path.join(tmp, f);
+    fs.writeFileSync(p, fs.readFileSync(p, "utf8").replaceAll(EXT_DEFAULT, url).replaceAll(bare(EXT_DEFAULT), bare(url)));
+  }
+  const zip = path.join(out, "outstudy-extension.zip");
+  fs.rmSync(zip, { force: true });
+  execFileSync("zip", ["-qrX", zip, ".", "-x", ".*"], { cwd: tmp });
+  fs.rmSync(tmp, { recursive: true, force: true });
+  console.log(`Rebuilt outstudy-extension.zip for ${url}`);
+}

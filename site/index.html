@@ -21,6 +21,8 @@
 <link rel="canonical" href="__SITE_URL__/">
 <meta name="theme-color" content="#0A0A0D">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="fonts/InterTight-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -32,7 +34,7 @@
    PICTURE: the playable phone.
    COLOR and TYPE: near-black, red (you), blue (rival), gold only for points; Inter Tight headlines, Inter body, tabular numbers.
    LAYOUT: hero, video, how it works (the study loop + points), Compete + Plan, ranked, free vs pro, rules, early access, footer. */
-:root{--bg:#0A0A0D;--s1:#121217;--s2:#1A1A21;--line:#26262F;--red:#FF3B30;--red-d:#E0281E;--blue:#3B8BFF;--gold:#F5C451;--green:#34D07F;--txt:#F4F4F6;--mut:#9A9AA6}
+:root{--bg:#0A0A0D;--s1:#121217;--s2:#1A1A21;--line:#26262F;--red:#FF3B30;--red-b:#E0281E;--red-d:#C41E15;--blue:#3B8BFF;--blue-b:#1F6FE5;--blue-d:#1A5FCB;--gold:#F5C451;--green:#34D07F;--txt:#F4F4F6;--mut:#9A9AA6}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -47,12 +49,12 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 nav{display:flex;gap:24px;align-items:center;font-weight:500;font-size:15px}
 nav a{text-decoration:none;color:var(--mut);display:inline-flex;align-items:center;min-height:44px}
 nav a:hover{color:#fff}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:12px;border:1px solid transparent;font:700 19px/1 Inter,system-ui,sans-serif;letter-spacing:-.01em;cursor:pointer;text-decoration:none;color:#fff;background:var(--red);box-shadow:0 8px 24px rgba(255,59,48,.25);transition:background .15s,transform .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:12px;border:1px solid transparent;font:700 19px/1 Inter,system-ui,sans-serif;letter-spacing:-.01em;cursor:pointer;text-decoration:none;color:#fff;background:var(--red-b);box-shadow:0 8px 24px rgba(255,59,48,.25);transition:background .15s,transform .15s}
 .btn:hover{background:var(--red-d)}
 .btn:active{transform:scale(.98)}
 .btn.ghost{background:transparent;border-color:#3A3A45;box-shadow:none}
 .btn.ghost:hover{background:var(--s2)}
-.btn.blue{background:var(--blue);box-shadow:none}
+.btn.blue{background:var(--blue-b);box-shadow:none}.btn.blue:hover{background:var(--blue-d)}
 .btn.sm{min-height:40px;padding:0 16px;font-size:14px;font-weight:600;letter-spacing:0;border-radius:10px;box-shadow:none}
 .btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .scr button:focus-visible,.scr input:focus-visible{outline-offset:1px}
@@ -103,7 +105,7 @@ h1 .r{color:var(--red)}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
 .chip{border:1px solid var(--line);background:transparent;color:#D6D6DD;border-radius:9px;padding:7px 12px;font:600 12.5px Inter,sans-serif;cursor:pointer;min-height:40px}
 .chip.on{background:#fff;color:#0A0A0D;border-color:#fff}
-.big{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:16px;background:var(--red);color:#fff;font:700 20px "Inter Tight",sans-serif;letter-spacing:-.01em;padding:17px 0;cursor:pointer;margin:0 0 12px;box-shadow:0 10px 30px rgba(255,59,48,.35)}
+.big{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:16px;background:var(--red-b);color:#fff;font:700 20px "Inter Tight",sans-serif;letter-spacing:-.01em;padding:17px 0;cursor:pointer;margin:0 0 12px;box-shadow:0 10px 30px rgba(255,59,48,.35)}
 .big:hover{background:var(--red-d)}
 .big svg{width:20px;height:20px}
 .card{background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px}
@@ -181,7 +183,7 @@ h1 .r{color:var(--red)}
 #coachAdd{background:linear-gradient(135deg,#A774FF,#7B5CFF);border:0}
 #coachAdd:disabled{background:var(--s2);color:var(--green);border:1px solid rgba(52,208,127,.35);opacity:1}
 .bub{border-radius:14px;padding:9px 11px;margin-bottom:8px;font-size:12.5px;line-height:1.45;max-width:90%}
-.bub.u{background:var(--red);margin-left:auto;border-bottom-right-radius:4px}
+.bub.u{background:var(--red-b);margin-left:auto;border-bottom-right-radius:4px}
 .bub.a{background:var(--s2);border:1px solid var(--line);border-bottom-left-radius:4px}
 .bub.a ol{margin:6px 0 0;padding-left:18px}
 .ai{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8DB9FF;margin-bottom:4px}
@@ -216,8 +218,8 @@ h2{font:800 clamp(34px,4.6vw,54px)/1.05 "Inter Tight",sans-serif;letter-spacing:
 .step p{margin:0;color:var(--mut)}
 .loop{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
 .loop li{position:relative;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:18px 18px 20px}
-.loop li b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:99px;background:var(--red);color:#fff;font:700 15px "Inter Tight";margin-bottom:10px}
-.loop li:nth-child(3) b{background:var(--gold);color:var(--bg)}.loop li:nth-child(4) b{background:var(--blue)}
+.loop li b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:99px;background:var(--red-b);color:#fff;font:700 15px "Inter Tight";margin-bottom:10px}
+.loop li:nth-child(3) b{background:var(--gold);color:var(--bg)}.loop li:nth-child(4) b{background:var(--blue-b)}
 .loop h3{font:700 20px "Inter Tight";letter-spacing:-.02em;margin:0 0 6px}.loop p{margin:0;color:var(--mut);font-size:15px}
 .ptsbox{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
 .ptsbox h3{font:700 18px "Inter Tight";margin:0 0 10px}.ptsbox h3 small{font:500 13px Inter;color:var(--mut)}
@@ -259,7 +261,7 @@ h2{font:800 clamp(34px,4.6vw,54px)/1.05 "Inter Tight",sans-serif;letter-spacing:
 .priv{font-size:13px;color:var(--mut);margin-top:14px}
 footer{padding:36px 0;font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
-footer .fl{display:flex;gap:20px}
+footer .fl{display:flex;flex-wrap:wrap;gap:4px 20px}footer .fl a{flex:none}
 footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D6D6DD}
 .web{background:radial-gradient(45% 70% at 85% 30%,rgba(59,139,255,.12),transparent),var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .webgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
@@ -291,20 +293,22 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
 
 <header>
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Outstudy home">
+    <a class="brand" href="#top">
       <svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="114" fill="#FF3B30"/><path d="M184 250V178a72 72 0 0 1 144 0v72" fill="none" stroke="#fff" stroke-width="46" stroke-linecap="round"/><circle cx="256" cy="318" r="124" fill="#fff"/><path d="M198 348l58-58 58 58" fill="none" stroke="#FF3B30" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/></svg>
       outstudy
     </a>
     <nav>
       <a class="hide" href="#how" data-goatcounter-click="nav-how">How it works</a>
       <a class="hide" href="#features" data-goatcounter-click="nav-features">Features</a>
-      <a class="hide" href="#web" data-goatcounter-click="nav-web">Try it free</a>
+      <a class="hide" href="#web" data-goatcounter-click="nav-web">Outstudy Web</a>
       <a class="hide" href="#why" data-goatcounter-click="nav-why">Why</a>
       <a class="hide" href="#pricing" data-goatcounter-click="nav-pricing">Pro</a>
       <a class="btn sm" href="#waitlist" data-goatcounter-click="nav-waitlist">Get early access</a>
     </nav>
   </div>
 </header>
+
+<main>
 
 <section class="hero" id="top">
   <div class="wrap">
@@ -326,7 +330,7 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
 
     <div class="stage" id="demo">
       <div class="tryit" aria-hidden="true">Try it</div>
-      <div class="phone" aria-label="Playable prototype of the Outstudy app">
+      <div class="phone" role="group" aria-label="Playable prototype of the Outstudy app">
         <div class="scr">
           <div class="notch"></div>
           <div class="proto">Prototype · sample data</div>
@@ -351,7 +355,7 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
               <div><b>Daily goal: 4h</b><small id="goalTxt">2h 15m done · 1h 45m to go</small></div>
             </div>
             <div class="chips" role="group" aria-label="Lock-in length">
-              <button class="chip on" data-m="25">25 min</button><button class="chip" data-m="50">50 min</button><button class="chip" data-m="90">90 min</button>
+              <button class="chip on" data-m="25" aria-pressed="true">25 min</button><button class="chip" data-m="50" aria-pressed="false">50 min</button><button class="chip" data-m="90" aria-pressed="false">90 min</button>
             </div>
             <button class="big" id="lockBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 11V8a4 4 0 0 1 8 0v3"/><rect x="5" y="11" width="14" height="10" rx="3" fill="currentColor" stroke="none"/></svg>Lock in</button>
             <div class="card">
@@ -387,7 +391,7 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
               <svg class="badge" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4l24 10v18c0 14-10 24-24 28C18 56 8 46 8 32V14z" fill="#C3CAD3"/><path d="M32 11l18 8v13c0 11-8 19-18 22-10-3-18-11-18-22V19z" fill="#8C96A3"/><path d="M23 35l9-9 9 9" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
               <div style="flex:1"><div style="font:700 17px 'Inter Tight'">Silver II</div><div class="k">5h 20m more study to Gold</div><div class="bar"><i style="width:68%"></i></div></div>
             </div>
-            <div class="chips"><button class="chip on" data-lb="friends">Friends</button><button class="chip" data-lb="college">Majors</button><button class="chip" data-lb="world">World</button></div>
+            <div class="chips" role="group" aria-label="Leaderboard"><button class="chip on" data-lb="friends">Friends</button><button class="chip" data-lb="college">Majors</button><button class="chip" data-lb="world">World</button></div>
             <ol id="lbList"></ol>
           </div>
 
@@ -423,8 +427,8 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
             <button data-v="coach" role="tab" id="t-coach" aria-controls="v-coach" aria-selected="false"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.3L20 10l-5.8 1.8L12 18l-2.2-6.2L4 10l5.8-1.7zM19 15l1 2.6 2.5.9-2.5.9L19 22l-1-2.6-2.5-.9 2.5-.9z"/></svg>Coach</button>
           </nav>
 
-          <div class="sheetBg" id="sheetBg"></div>
-          <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" aria-hidden="true">
+          <div class="sheetBg" id="sheetBg" inert></div>
+          <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" aria-hidden="true" inert>
             <div class="grab"></div>
             <h4 id="shT">Unlock TikTok for 15 min?</h4>
             <p>You pay with points you earned studying.</p>
@@ -499,7 +503,7 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
           <li><span>YouTube</span><b class="y">40 points</b></li>
           <li><span>Snapchat</span><b class="y">30 points</b></li>
         </ul>
-        <p class="k" style="margin:10px 0 0">Your worst distraction costs the most. Example prices, as in the demo above.</p>
+        <p class="k" style="margin:10px 0 0">Your worst distraction costs the most. Example prices, as in the demo above. Outstudy Web, the free beta, keeps it simple: any break costs a flat 2 points a minute.</p>
       </div>
     </div>
   </div>
@@ -565,7 +569,7 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
     <p class="eyebrow">Ranked</p>
     <h2>Study more, rank up.</h2>
     <p class="sub">Every minute you lock in moves you up, from Wood to Diamond. Your rank shows on your profile and in every study battle, so your friends can see it. Everyone starts at Wood and ranks reset every semester.</p>
-    <div class="ladder" id="ladder" tabindex="0" aria-label="Ranks"></div>
+    <div class="ladder" id="ladder" tabindex="0" role="region" aria-label="Ranks"></div>
   </div>
 </section>
 
@@ -594,7 +598,6 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
         <ul>
           <li><b>Everything in Free</b></li>
           <li>Unlimited AI coach, and it re-plans your week when you fall behind</li>
-          <li>Insights: weekly report, your best study hours, time per subject</li>
           <li>Group battles and private leagues for your class, team or society</li>
           <li>Streak freeze: 2 missed days a month don't break your streak</li>
           <li>Themes, app icons and profile badges</li>
@@ -647,6 +650,9 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
   </div>
 </section>
 
+<a class="btn stick off" href="#waitlist" data-goatcounter-click="sticky-waitlist">Get early access</a>
+</main>
+
 <footer>
   <div class="wrap">
     <span>© 2026 Outstudy. A student startup.</span>
@@ -654,7 +660,6 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
   </div>
 </footer>
 
-<a class="btn stick off" href="#waitlist" data-goatcounter-click="sticky-waitlist">Get early access</a>
 
 
 <script>
@@ -689,10 +694,10 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
     const load = () => { if (!f.src) f.src = formUrl; };
     // Always a big, plain button to the same form, so nobody is ever stuck on an empty box
     const alt = document.createElement("div"); alt.className = "formAlt";
-    const al = document.createElement("a"); al.className = "btn"; al.href = "https://tally.so/r/" + TALLY_FORM_ID + "?source=" + encodeURIComponent(source);
+    const al = document.createElement("a"); al.className = "btn ghost sm"; al.href = "https://tally.so/r/" + TALLY_FORM_ID + "?source=" + encodeURIComponent(source);
     al.target = "_blank"; al.rel = "noopener"; al.textContent = "Open the sign-up form";
     al.addEventListener("click", () => track("waitlist-open-form"));
-    const note = document.createElement("p"); note.className = "k"; note.textContent = "Form not showing? Open it here. It takes 30 seconds.";
+    const note = document.createElement("p"); note.className = "k"; note.textContent = "Prefer a full page?";
     alt.append(note, al);
     $("#formBox").textContent = ""; $("#formBox").append(f, alt);
     const t = document.createElement("script"); t.async = true; t.src = "https://tally.so/widgets/embed.js";
@@ -749,7 +754,10 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
 
   /* scroll depth: once per visit */
   const seen = {};
+  let jumpUntil = 0; // a click on an in-page link ("Get early access") scrolls past both marks: ignore that scroll
+  document.addEventListener("click", e => { if (e.target.closest && e.target.closest('a[href^="#"]')) jumpUntil = Date.now() + 1000; }, true);
   const onScroll = () => {
+    if (Date.now() < jumpUntil) { jumpUntil = Math.max(jumpUntil, Date.now() + 200); return; } // until the smooth scroll settles
     const h = document.documentElement, max = h.scrollHeight - innerHeight;
     if (max <= 0) return;
     const p = scrollY / max;
@@ -769,7 +777,7 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
   } else $(".stick").classList.remove("off");
 
 
-  const ranks = [["Wood", "#8A6A4F", "#5E4632", "Start here"], ["Bronze", "#C98B5A", "#8F5C35", "10h"], ["Silver", "#C3CAD3", "#8C96A3", "25h"], ["Gold", "#E8C15A", "#B08D2E", "50h"], ["Platinum", "#9ED9D3", "#5BA39C", "80h"], ["Emerald", "#4CC98A", "#2A8A5A", "120h"], ["Diamond", "#9CC2FF", "#3B8BFF", "170h"], ["Locked In", "#FF3B30", "#B8231B", "Top 1%"]];
+  const ranks = [["Wood", "#8A6A4F", "#5E4632", "Start here"], ["Bronze", "#C98B5A", "#8F5C35", "10h"], ["Silver", "#C3CAD3", "#8C96A3", "25h"], ["Gold", "#E8C15A", "#B08D2E", "50h"], ["Platinum", "#9ED9D3", "#5BA39C", "80h"], ["Emerald", "#4CC98A", "#2A8A5A", "120h"], ["Diamond", "#9CC2FF", "#3B8BFF", "170h"]];
   ranks.forEach(r => {
     const d = document.createElement("div"); d.className = "rk";
     d.innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4l24 10v18c0 14-10 24-24 28C18 56 8 46 8 32V14z" fill="' + r[1] + '"/><path d="M32 11l18 8v13c0 11-8 19-18 22-10-3-18-11-18-22V19z" fill="' + r[2] + '"/><path d="M23 35l9-9 9 9" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -793,10 +801,10 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
     $("#shT").textContent = "Unlock " + a[0] + " for 15 min?";
     $("#shHave").textContent = pts; $("#shCost").textContent = "−" + a[1]; $("#shLeft").textContent = pts - a[1];
     $("#shGo").textContent = "Spend " + a[1] + " points";
-    $("#sheet").classList.add("on"); $("#sheetBg").classList.add("on"); $("#sheet").setAttribute("aria-hidden", "false");
+    $("#sheet").classList.add("on"); $("#sheetBg").classList.add("on"); $("#sheet").setAttribute("aria-hidden", "false"); $("#sheet").inert = false; $("#sheetBg").inert = false;
     $("#shGo").focus({ preventScroll: true });
   };
-  const closeSheet = () => { $("#sheet").classList.remove("on"); $("#sheetBg").classList.remove("on"); $("#sheet").setAttribute("aria-hidden", "true"); pick = null; };
+  const closeSheet = () => { $("#sheet").classList.remove("on"); $("#sheetBg").classList.remove("on"); $("#sheet").setAttribute("aria-hidden", "true"); $("#sheet").inert = true; $("#sheetBg").inert = true; pick = null; };
   const countTo = (from, to) => {
     const t0 = performance.now(), dur = reduce ? 0 : 700;
     const step = (now) => {
@@ -842,8 +850,18 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
   };
   renderGoal();
 
+  // Chips say which one is picked (aria-pressed), kept in step with their "on" class
+  const pressed = () => $$(".phone .chip").forEach(c => c.setAttribute("aria-pressed", c.classList.contains("on") ? "true" : "false"));
+  document.addEventListener("click", e => { if (e.target.closest && e.target.closest(".phone .chip")) setTimeout(pressed, 0); });
+  pressed();
+  // Tabs: arrow keys, Home and End, as in Outstudy Web
+  const dtabs = $$(".tabs button");
+  dtabs.forEach((b, i) => { b.tabIndex = b.classList.contains("on") ? 0 : -1; b.addEventListener("keydown", e => {
+    const j = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? dtabs.length - 1 : null;
+    if (j !== null) { e.preventDefault(); const t = dtabs[(j + dtabs.length) % dtabs.length]; t.click(); t.focus(); }
+  }); });
   $$(".tabs button").forEach(b => b.addEventListener("click", () => {
-    $$(".tabs button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", x === b ? "true" : "false"); });
+    $$(".tabs button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", x === b ? "true" : "false"); x.tabIndex = x === b ? 0 : -1; });
     $$(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + b.dataset.v));
     $(".tabs .ind").style.transform = "translateX(" + ($$(".tabs button").indexOf(b) * 100) + "%)";
     track("demo-tab-" + b.dataset.v);

@@ -42,17 +42,19 @@ Deploying somewhere else? Run `npm run set-url -- https://your.address` and uplo
 
 **Results tracker:** the "Outstudy demand test results" Claude Sheet (funnel, sign-ups by source, survey answers). Type the counts in; the rates work themselves out.
 
-**Tally form fields** (as of 14 Dec 2026): Email · First name · School or University · Year (all required) ·
-"Which would you use the most?" (Study battles / Points for screen time / Ranked / Planner / AI coach) ·
-consent "I'm 16 or older and happy to get launch emails from Outstudy" (required checkbox; still has a "No" option, which should be removed) ·
+**Tally form fields** (as of 14 Dec 2026, after the launch audit): Email (Tally's Email block, required) · First name · School or University · "Year of study" (dropdown) (all optional; the old free-text Year question is hidden, kept for earlier answers) ·
+"Which would you use the most?" (Study battles / Points for screen time / Ranked / Planner / AI coach, optional) ·
+consent "I'm 16 or older and happy to get launch emails from Outstudy" (required checkbox, "Yes" only) ·
 "Would you pay for Pro at €2.99 a month?" (Yes / Maybe / No, optional) · hidden field `source` (added 14 Dec; sign-ups before that have no source).
+The submit button says "Get early access". The privacy page lists these questions: update it whenever the form changes.
 
 ## Outstudy Web (`site/app.html`)
 
 A working browser version of the core loop, no sign-up, everything stored in the visitor's own `localStorage` (key `outstudy.web.v1`):
 
-- **Lock-in:** 25/50/90 min or custom. Leaving the page (tab hidden, app switched, page closed) for more than 15 s scores the session zero, as does quitting.
-  Timing uses end timestamps, so throttled background tabs can't cheat it. Screen Wake Lock keeps a phone screen on. Sessions of 60+ min ask "Still here?" 50–70 min in, then hourly, with a 2-minute window.
+- **Lock-in:** 25/50/90 min or custom (1 to 180). Leaving the page (tab hidden, app switched, page closed; in Phone mode on a computer, another window in front) for more than 15 s scores the session zero, as does quitting.
+  Timing uses end timestamps, and the away rule always runs first: a hidden page never finishes a session, and reopening a closed page applies the rule before anything else.
+  **Completion rates recorded before this fix shipped (launch audit, Dec 2026) are inflated:** closing or hiding the page used to score full points. Don't compare them with later ones. Screen Wake Lock keeps a phone screen on. Sessions of 60+ min ask "Still here?" 50–70 min in, then hourly, with a 2-minute window.
 - **Planner:** deadlines + hours needed become 50-minute lock-ins (10-minute breaks), earliest deadline first, spread evenly, ending the day before each deadline; status On track / Tight / Short by.
   Exports an RFC 5545 `.ics` file with a 5-minute reminder per block. Rules-based on purpose (see the "Why it works this way" section).
 - **Challenge links:** `app.html?c=<base64url {v,n,m}>&utm_source=challenge`, carrying a first name and last-7-days minutes. The receiver sees the challenge;
@@ -67,7 +69,7 @@ A working browser version of the core loop, no sign-up, everything stored in the
 
 ### Music, weekly recap, laptop mode (added 14 Dec 2026)
 
-- **Music tab → Playlists.** Paste a Spotify, Apple Music or YouTube link (playlist, album, track or video). Links are parsed into a canonical form and re-checked on every load and restore, so a tampered backup can't inject a player URL. Name, tag (Deep focus / Light focus / Revision / Breaks), filter, reorder, remove. Two starter picks (Spotify "Deep Focus", Lofi Girl radio).
+- **Music tab → Playlists.** Paste a Spotify, Apple Music or YouTube link (playlist, album, track or video). Links are parsed into a canonical form and re-checked on every load and restore, so a tampered backup can't inject a player URL. Name, tag (Deep focus / Light focus / Revision / Breaks), filter, reorder, remove. Two starter picks (Spotify "Deep Focus" and "lofi beats"; the Lofi Girl YouTube stream was dropped because YouTube refuses to embed it, error 150). Play both on a phone and a laptop before each release. Links added without a name take the real title (Spotify oEmbed, Apple's address, or YouTube's player on first play).
 - **One player for the whole app** (`#dock`, outside `main`, so it stays usable over the lock screen): Spotify through its official [iFrame API](https://developer.spotify.com/documentation/embeds/references/iframe-api) (play, pause, track URI events), YouTube through the IFrame Player API on `youtube-nocookie.com` at 200 px tall (YouTube's minimum player size), Apple Music as its plain embed (Apple's embed has no API, so its own controls are used and it isn't counted in the recap). Spotify plays full tracks only for people signed in to Spotify in that browser; otherwise 30-second previews, which the dock detects and explains.
 - **Lock-in soundtrack:** a chosen playlist starts when a lock-in starts; "Pause the music when a lock-in ends" (default on).
 - **Listening log** (`ml` in `localStorage`: start, ms, playlist, track key): time only counts while actually playing; contiguous chunks merge; kept 16 weeks. Track names: YouTube's `getVideoData()`, Spotify's public oEmbed (best effort), or a connected Spotify account.
@@ -86,6 +88,8 @@ Manifest V3 for Chrome, Edge and Brave (120+). Permissions: `storage`, `tabs` (t
 - Toolbar popup (start, live clock, pause/resume, end, "this site is study / distracts me"), badge with minutes left, `Alt+Shift+P` to pause from any tab, a 30-second distraction alert, optional blocking to a "Not now" page with "I need it for study" (allowed for the rest of that session), settings page.
 - `bridge.js` runs only on Outstudy Web (and on localhost for testing) and passes only totals to the page.
 - **Install for the beta:** `site/extension.html` offers `outstudy-extension.zip` (built by `npm run ext:zip`, and by the deploy workflow) with Load-unpacked steps. Chrome Web Store listing: needs a developer account ($5 one-off) and review.
+  Unpacked installs never update themselves, so Outstudy Web compares the version the bridge sends with `EXT_LATEST` in `site/app.html` and shows "Update the extension" to older ones. **Bump `version` in `extension/manifest.json` and `EXT_LATEST` together** (a check fails if they differ).
+- **Custom domain:** the bridge match in `manifest.json` and `APP_URL` in `lib.js` name the github.io address. `set-url.mjs` rebuilds the zip for any other address on deploy; for the Chrome Web Store, put the final domain in both files before submitting.
 - `npm run check:ext` loads the real extension into Chromium and drives it end to end with Outstudy Web (about 2 minutes, real time, so it's not in the deploy checks).
 
 **Privacy page** covers GDPR basics: who's responsible (D. Roberts, operating Outstudy as a student project), legal basis (consent for emails, legitimate interest for anonymous counts),

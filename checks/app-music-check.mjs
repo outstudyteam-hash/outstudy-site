@@ -88,7 +88,7 @@ await page.waitForFunction(() => window.__sp.calls.slice(-1)[0] === "play");
 ok("music: lock-in starts the soundtrack", true);
 ok("music: player usable over the lock screen", await page.evaluate(() => { const r = document.querySelector("#dPlay").getBoundingClientRect(); return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2).closest("#dPlay") !== null; }));
 await page.screenshot({ path: path.join(out, "app-music-lock.png") });
-await page.clock.fastForward("25:01");
+await page.clock.runFor("25:01");
 await page.waitForSelector("#resWrap.on");
 ok("music: lock-in ends, music pauses", (await page.textContent("#resBig")).trim() === "+25" && (await page.evaluate(() => window.__sp.calls.slice(-1)[0])) === "pause");
 await page.click("#resDone");
@@ -96,7 +96,7 @@ await page.click("#resDone");
 await page.click("#dClose");
 ok("music: closing the player hides the dock", !(await page.isVisible("#dock")));
 await page.click("#t-music"); await page.selectOption("#mAuto", ""); await page.click("#t-lock");
-await page.click("#go"); await page.clock.fastForward("02:00"); await page.click("#quit"); await page.click("#resDone");
+await page.click("#go"); await page.clock.runFor("02:00"); await page.click("#quit"); await page.click("#resDone");
 ok("music: with no soundtrack chosen, a lock-in stays silent", !(await page.isVisible("#dock")));
 await page.click("#t-music"); await page.click("#mList .mi:has-text('Lofi radio') .play");
 await page.waitForFunction(() => window.__yt && window.__yt.calls.includes("play"));
@@ -126,6 +126,16 @@ ok("recap: tap targets >= 40px", smallR.length === 0, smallR.join(", "));
 const sw = await page.evaluate(() => document.documentElement.scrollWidth);
 ok("recap: no horizontal scroll", sw <= 390, "scrollWidth " + sw);
 
+// ---- a 375x667 phone with the player open: the lock screen fits and "Quit early" can be tapped
+await page.setViewportSize({ width: 375, height: 667 });
+await page.click("#t-lock"); await page.click("#go"); await page.clock.runFor(500);
+const fit = await page.evaluate(() => { const q = document.querySelector("#quit").getBoundingClientRect(), r = document.querySelector(".ringw").getBoundingClientRect(), hit = document.elementFromPoint(q.x + q.width / 2, q.y + q.height / 2);
+  return { ringTop: Math.round(r.top), quit: !!(hit && hit.closest("#quit")), dock: document.querySelector("#dock").offsetHeight }; });
+ok("small phone: timer ring on screen, 'Quit early' tappable, player collapsed to its bar", fit.ringTop >= 0 && fit.quit && fit.dock <= 64, JSON.stringify(fit));
+await page.screenshot({ path: path.join(out, "app-music-lock-small.png") });
+await page.click("#quit"); await page.click("#resDone");
+await page.setViewportSize({ width: 390, height: 844 });
+
 // ---- backups carry the library and the recap data; a tampered backup can't inject a player URL
 await page.click("#t-me");
 const [bk] = await Promise.all([page.waitForEvent("download"), page.click("#exp")]);
@@ -137,13 +147,19 @@ await page.setInputFiles("#impFile", evilPath); await page.waitForTimeout(300); 
 ok("backup: restore drops links that aren't real music links", (await state()).music.lib.length === 3 && !(await page.evaluate(() => window.pwned)));
 
 // ---- laptop mode, with the extension simulated over the same messages its bridge sends
-const fromExt = d => page.evaluate(d => window.postMessage(Object.assign({ src: "outstudy-ext", v: "0.1.0" }, d), location.origin), d);
+const extV = JSON.parse(fs.readFileSync(path.join(root, "extension", "manifest.json"), "utf8")).version;
+ok("extension version known to the app matches the manifest", fs.readFileSync(path.join(root, "site", "app.html"), "utf8").includes('const EXT_LATEST = "' + extV + '"'), extV);
+const fromExt = d => page.evaluate(([d, v]) => window.postMessage(Object.assign({ src: "outstudy-ext", v }, d), location.origin), [d, extV]);
 const sent = () => page.evaluate(() => window.__sent || []);
 await page.evaluate(() => { window.__sent = []; addEventListener("message", e => { if (e.data && e.data.src === "outstudy-web") window.__sent.push(e.data); }); });
 await page.click("#t-lock");
 await page.click("#modeSeg [data-mode=laptop]");
 ok("laptop: without the extension, it offers the extension", await page.isVisible("#extGet") && (await page.textContent("#goTxt")).includes("Get the extension"));
+await page.evaluate(() => window.postMessage({ src: "outstudy-ext", type: "hello", v: "0.0.9" }, location.origin)); await page.waitForTimeout(50);
+ok("laptop: an old beta extension is asked to update", await page.isVisible("#extOld"));
+await page.reload({ waitUntil: "networkidle" }); await page.evaluate(() => { window.__sent = []; addEventListener("message", e => { if (e.data && e.data.src === "outstudy-web") window.__sent.push(e.data); }); });
 await fromExt({ type: "hello" }); await page.waitForTimeout(50);
+ok("laptop: the current extension isn't asked to update", !(await page.isVisible("#extOld")));
 ok("laptop: extension detected, rules explain tab switching", !(await page.isVisible("#extGet")) && (await page.textContent("#rules")).includes("Only your distracting sites stop the clock") && (await page.textContent("#goTxt")) === "Lock in for 25 focused min");
 await page.click("#go"); await page.waitForTimeout(50);
 const startMsg = (await sent()).find(m => m.type === "start");

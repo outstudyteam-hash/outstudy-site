@@ -9,7 +9,11 @@
 <meta property="og:description" content="Lock in to study. Leave the page and the session scores zero. Then challenge a friend to beat your week.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="__SITE_URL__/app.html">
+<meta property="og:site_name" content="Outstudy">
 <meta property="og:image" content="__SITE_URL__/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Outstudy: Your phone's been winning. Beat your friends instead.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="__SITE_URL__/app.html">
 <meta name="theme-color" content="#0A0A0D">
@@ -23,7 +27,7 @@
 <style>
 @font-face{font-family:"Inter Tight";src:url(fonts/InterTight-latin-var.woff2) format("woff2");font-weight:600 800;font-display:swap}
 @font-face{font-family:Inter;src:url(fonts/Inter-latin-var.woff2) format("woff2");font-weight:400 700;font-display:swap}
-:root{--bg:#0A0A0D;--s1:#121217;--s2:#1A1A21;--line:#26262F;--red:#FF3B30;--red-d:#E0281E;--blue:#3B8BFF;--gold:#F5C451;--green:#34D07F;--txt:#F4F4F6;--mut:#9A9AA6}
+:root{--bg:#0A0A0D;--s1:#121217;--s2:#1A1A21;--line:#26262F;--red:#FF3B30;--red-b:#E0281E;--red-d:#C41E15;--blue:#3B8BFF;--blue-b:#1F6FE5;--blue-d:#1A5FCB;--gold:#F5C451;--green:#34D07F;--txt:#F4F4F6;--mut:#9A9AA6}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--txt);font:400 16px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
@@ -37,7 +41,7 @@ header{position:sticky;top:0;z-index:10;background:rgba(10,10,13,.85);backdrop-f
 .brand svg{width:28px;height:28px;flex:none}
 .beta{font:600 11px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:2px 7px}
 @media(max-width:350px){.beta{display:none}}
-.ea{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;background:var(--red);color:#fff;font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
+.ea{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;background:var(--red-b);color:#fff;font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
 .ea:hover{background:var(--red-d)}
 main{max-width:560px;margin:0 auto;padding:16px 16px 32px}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:4px;margin:0 0 16px}
@@ -67,14 +71,14 @@ input:focus-visible,select:focus-visible{outline:2px solid #fff;outline-offset:1
 .chip.cust{display:flex;align-items:center;gap:6px;padding:0 6px 0 12px;min-height:44px}
 .chip.cust input{width:64px;min-height:40px;padding:0 8px;border-radius:8px}
 .chip.cust.sel{border-color:#fff;box-shadow:inset 0 0 0 1px #fff}
-.big{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;border:0;border-radius:16px;background:var(--red);color:#fff;font:700 21px "Inter Tight",sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(255,59,48,.3);transition:background .15s,transform .15s}
+.big{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;border:0;border-radius:16px;background:var(--red-b);color:#fff;font:700 21px "Inter Tight",sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(255,59,48,.3);transition:background .15s,transform .15s}
 .big:hover{background:var(--red-d)}
 .big:active{transform:scale(.98)}
 .big svg{width:22px;height:22px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid #3A3A45;background:transparent;color:#fff;font-weight:600;font-size:14.5px;cursor:pointer;text-decoration:none;transition:background .15s}
 .btn:hover{background:var(--s2)}
-.btn.red{background:var(--red);border-color:var(--red)}.btn.red:hover{background:var(--red-d)}
-.btn.blue{background:var(--blue);border-color:var(--blue)}.btn.blue:hover{background:#2F7AEB}
+.btn.red{background:var(--red-b);border-color:var(--red-b)}.btn.red:hover{background:var(--red-d)}
+.btn.blue{background:var(--blue-b);border-color:var(--blue-b)}.btn.blue:hover{background:var(--blue-d)}
 .btn.wide{width:100%}
 .btn.sm{min-height:40px;padding:0 12px;font-size:13.5px}
 .rules{list-style:none;margin:12px 0 0;padding:0;font-size:13.5px;color:#C9C9D2}
@@ -94,6 +98,7 @@ input:focus-visible,select:focus-visible{outline:2px solid #fff;outline-offset:1
 .chal{border-color:rgba(59,139,255,.55);background:linear-gradient(180deg,rgba(59,139,255,.12),var(--s1) 70%)}
 .chal h2{font:800 24px/1.15 "Inter Tight";letter-spacing:-.02em;margin:0 0 6px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chal .row .btn{flex:1 1 auto;white-space:nowrap}
 .row>*{flex:1}
 .tag{display:inline-block;font-size:11.5px;font-weight:600;border-radius:6px;padding:2px 8px;white-space:nowrap}
 .tag.r{background:rgba(255,59,48,.15);color:#FF7A72}.tag.a{background:rgba(245,196,81,.14);color:var(--gold)}.tag.g{background:rgba(52,208,127,.14);color:var(--green)}
@@ -140,12 +145,12 @@ input:focus-visible,select:focus-visible{outline:2px solid #fff;outline-offset:1
 .share.on{display:block}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* lock screen */
-.lock{position:fixed;inset:0;z-index:40;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(60% 45% at 50% 42%,rgba(255,59,48,.2),transparent),#08080B}
+.lock{position:fixed;inset:0;z-index:40;display:none;flex-direction:column;align-items:center;justify-content:center;justify-content:safe center;overflow-y:auto;overscroll-behavior:contain;text-align:center;padding:24px;background:radial-gradient(60% 45% at 50% 42%,rgba(255,59,48,.2),transparent),#08080B}
 .lock.on{display:flex;animation:viewIn .3s ease-out}
 .lock.brk{background:radial-gradient(60% 45% at 50% 42%,rgba(59,139,255,.2),transparent),#08080B}
 .lock.brk #arc{stroke:var(--blue)}
 .lock.brk strong{color:var(--blue)}
-.ringw{position:relative;width:min(280px,72vw);aspect-ratio:1}
+.ringw{position:relative;flex:none;width:min(280px,72vw,38vh);aspect-ratio:1}
 .ringw svg{width:100%;height:100%}
 .ringw .t{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .clock{font:800 clamp(48px,14vw,64px) "Inter Tight";letter-spacing:-.04em;font-variant-numeric:tabular-nums}
@@ -191,7 +196,7 @@ input:focus-visible,select:focus-visible{outline:2px solid #fff;outline-offset:1
 .mi .t{flex:1}.mi .t b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mi .t small{display:flex;flex-wrap:wrap;gap:2px 10px;color:var(--mut);font-size:12.5px}
 .mi.on b{color:#8DB8FF}
-.play{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--blue);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.play{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--blue-b);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .play svg{width:18px;height:18px}
 .play:hover{background:#2F7AEB}
 .mx{display:none;flex-wrap:wrap;gap:8px;padding:0 0 12px}
@@ -227,6 +232,8 @@ input:focus-visible,select:focus-visible{outline:2px solid #fff;outline-offset:1
 .dhint:empty{display:none}
 body.docked main,body.docked footer{padding-bottom:calc(var(--dockh,0px) + 16px)}
 body.docked .lock{padding-bottom:calc(var(--dockh,0px) + 24px)}
+/* during a lock-in the player shrinks to its 44px bar, so the timer and "Quit early" always fit */
+body.locking .demb,body.locking .dhint{height:0;margin:0;overflow:hidden}
 body.docked .toast{bottom:calc(var(--dockh,0px) + 16px)}
 /* weekly recap */
 .rnav{display:flex;align-items:center;gap:8px;margin:0 0 12px}
@@ -272,12 +279,13 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
 <body>
 <header>
   <div class="bar">
-    <a class="brand" href="./" aria-label="Outstudy home"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="114" fill="#FF3B30"/><path d="M184 250V178a72 72 0 0 1 144 0v72" fill="none" stroke="#fff" stroke-width="46" stroke-linecap="round"/><circle cx="256" cy="318" r="124" fill="#fff"/><path d="M198 348l58-58 58 58" fill="none" stroke="#FF3B30" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/></svg>outstudy <span class="beta">Web beta</span></a>
+    <a class="brand" href="./"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="114" fill="#FF3B30"/><path d="M184 250V178a72 72 0 0 1 144 0v72" fill="none" stroke="#fff" stroke-width="46" stroke-linecap="round"/><circle cx="256" cy="318" r="124" fill="#fff"/><path d="M198 348l58-58 58 58" fill="none" stroke="#FF3B30" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/></svg>outstudy <span class="beta">Web beta</span></a>
     <a class="ea" id="eaTop" href="./?ref=webapp#waitlist" data-goatcounter-click="app-waitlist-top">Early access</a>
   </div>
 </header>
 
 <main>
+  <h1 class="vh">Outstudy Web</h1>
   <section class="card chal" id="chal" hidden aria-labelledby="chalT">
     <p class="k" style="margin:0 0 6px">Study battle challenge</p>
     <h2 id="chalT">A friend challenged you.</h2>
@@ -326,8 +334,9 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
         <button class="chip" data-m="25" aria-pressed="true">25 min</button>
         <button class="chip" data-m="50" aria-pressed="false">50 min</button>
         <button class="chip" data-m="90" aria-pressed="false">90 min</button>
-        <label class="chip cust" id="custWrap">Other <input type="number" id="cust" min="1" max="180" inputmode="numeric" aria-label="Custom length in minutes" placeholder="min"></label>
+        <label class="chip cust" id="custWrap">Other <input type="number" id="cust" min="1" max="180" inputmode="numeric" aria-label="Custom length in minutes" aria-describedby="custErr" placeholder="min"></label>
       </div>
+      <p class="err" id="custErr" role="alert"></p>
       <div class="seg" id="modeSeg" role="radiogroup" aria-label="Where are you studying?">
         <button role="radio" data-mode="phone" aria-checked="true"><b>Phone</b><small>Stay on this page</small></button>
         <button role="radio" data-mode="laptop" aria-checked="false"><b>Laptop</b><small>Switch tabs freely</small></button>
@@ -335,6 +344,10 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
       <div class="extget" id="extGet" hidden>
         <p><b>Laptop mode needs the free Outstudy extension</b> for Chrome, Edge or Brave. It counts your study across every tab, so opening slides or a paper never costs you the session. Only your distracting sites stop the clock.</p>
         <a class="btn blue" href="extension.html?ref=app" id="extLink" data-goatcounter-click="app-ext-get">Get the extension</a>
+      </div>
+      <div class="extget" id="extOld" hidden>
+        <p><b>There's a newer Outstudy extension.</b> Beta installs don't update themselves: download the new version and load it again, as you did the first time.</p>
+        <a class="btn blue" href="extension.html?ref=update" data-goatcounter-click="app-ext-update">Update the extension</a>
       </div>
       <button class="big" id="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8 11V8a4 4 0 0 1 8 0v3"/><rect x="5" y="11" width="14" height="10" rx="3" fill="currentColor" stroke="none"/></svg><span id="goTxt">Lock in for 25 min</span></button>
       <ul class="rules" id="rules"></ul>
@@ -377,7 +390,7 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
       <div class="row" style="margin:0 0 6px">
         <div><label class="lbl" for="maxH">Max study a day</label>
           <select id="maxH"><option value="1">1 hour</option><option value="2">2 hours</option><option value="3">3 hours</option><option value="4">4 hours</option><option value="5">5 hours</option><option value="6">6 hours</option></select></div>
-        <div><label class="lbl" for="startT">Start at</label><input type="time" id="startT" value="16:00" step="900"></div>
+        <div><label class="lbl" for="startT">Start at</label><input type="time" id="startT" value="16:00" step="900" min="05:00" max="22:00"></div>
       </div>
       <div id="planOut"></div>
       <button class="btn wide" id="ics" style="margin-top:8px">Add these lock-ins to my calendar (.ics)</button>
@@ -590,6 +603,8 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
 
   /* ---------- helpers ---------- */
   const pad = n => String(n).padStart(2, "0");
+  // "20 seconds", "about 9 minutes", "about 2 hours", "about 3 days"
+  const ago = ms => { const sec = Math.round(ms / 1000); if (sec < 90) return sec + " seconds"; const m = Math.round(sec / 60); if (m < 90) return "about " + m + " minutes"; const h = Math.round(m / 60); return h < 36 ? "about " + h + " hours" : "about " + Math.round(h / 24) + " days"; };
   const fmt = m => (m >= 60 ? Math.floor(m / 60) + "h " + pad(m % 60) + "m" : m + "m");
   const fmtGoal = m => (m % 60 ? (m / 60).toFixed(1).replace(".0", "") + "h" : m / 60 + "h").replace(/^0\.5h$/, "30m");
   const dayKey = t => { const d = new Date(t); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); };
@@ -720,8 +735,13 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
     $("#custWrap").classList.toggle("sel", btn === $("#custWrap"));
     renderMode();
   };
-  $$(".chips button.chip").forEach(c => c.addEventListener("click", () => { setLen(+c.dataset.m, c); $("#cust").value = ""; }));
-  $("#cust").addEventListener("input", e => { const v = Math.round(+e.target.value); if (v >= 1 && v <= 180) setLen(v, $("#custWrap")); });
+  $$(".chips button.chip").forEach(c => c.addEventListener("click", () => { setLen(+c.dataset.m, c); $("#cust").value = ""; $("#custErr").textContent = ""; $("#cust").setAttribute("aria-invalid", false); }));
+  const custBad = () => { const raw = $("#cust").value.trim(), v = Math.round(+raw); return raw !== "" && !(v >= 1 && v <= 180); };
+  $("#cust").addEventListener("input", e => {
+    const v = Math.round(+e.target.value), bad = custBad();
+    $("#custErr").textContent = bad ? "Custom length: 1 to 180 minutes." : ""; e.target.setAttribute("aria-invalid", bad);
+    if (!bad && e.target.value.trim() !== "") setLen(v, $("#custWrap"));
+  });
   $("#subj").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); begin(len, e.target.value); } });
 
   /* ---------- the lock screen: lock-ins and breaks ---------- */
@@ -745,14 +765,14 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
     S.active = { type: "lock", start: t, end: t + mins * 60000, len: mins, subj: last.subj, seen: t, check: 0, checkOpen: 0 };
     S.active.check = nextCheck(t, S.active.end);
     save(); track("app-lockin-start"); track("app-length-" + mins);
-    openLock();
+    wasAway = false; runLock();
   };
   const startBreak = mins => {
     const cost = mins * BREAK_RATE; if (S.active || S.pts < cost) return;
     const t = now();
     S.pts -= cost; S.spent.unshift({ t, m: mins, cost }); S.spent = S.spent.slice(0, 500);
     S.active = { type: "break", start: t, end: t + mins * 60000, len: mins, seen: t, cost };
-    save(); track("app-break-" + mins); render(); openLock();
+    save(); track("app-break-" + mins); render(); runLock();
   };
   const openLock = () => {
     const a = S.active, brk = a.type === "break";
@@ -762,18 +782,41 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
     $("#lSubj").textContent = brk ? "Paid with " + a.cost + " points" : a.subj ? "Studying: " + a.subj : "";
     $("#lStat").textContent = brk ? "Go on, use your phone. We'll chime when it's time to lock in again." : "Stay on this page. Leaving for more than 15 seconds scores zero.";
     $("#quit").textContent = brk ? "End break now" : "Quit early (scores 0)";
-    document.body.style.overflow = "hidden"; setInert(true);
-    getWake(); draw(); clearInterval(tick); tick = setInterval(draw, 250);
+    document.body.style.overflow = "hidden"; document.body.classList.toggle("locking", !brk); setInert(true);
     $("#quit").focus();
   };
+  const runLock = () => { openLock(); getWake(); draw(); clearInterval(tick); tick = setInterval(draw, 250); };
+  // Away time only counts during the session: from the last moment the page was seen to now, or to the end if that came first.
+  // The away rule always runs before anything can refresh "seen" or finish a session.
+  const awayFor = (a, t) => Math.max(0, Math.min(t, a.end) - (a.seen || 0));
+  // Phone mode on a computer: another window in front counts as leaving, even when this tab is still "visible".
+  // Clicking into the music player (an iframe) moves focus inside this page, so it doesn't count.
+  const blurCounts = () => finePointer && mode() === "phone";
+  const onPage = () => document.visibilityState === "visible" && (!blurCounts() || document.hasFocus() || (document.activeElement && document.activeElement.tagName === "IFRAME"));
+  let wasAway = false;
+  const leave = () => { const a = S.active; if (!a || a.type !== "lock" || wasAway) return; wasAway = true; awayAt = now(); a.seen = awayAt; save(); };
+  // Back on the page: zero if away too long, otherwise carry on. Returns true if the session ended.
+  const comeBack = () => {
+    const a = S.active; if (!a || a.type !== "lock") { wasAway = false; return false; }
+    const t = now(), away = awayFor(a, t), gone = t - (a.seen || 0); wasAway = false; awayAt = 0;
+    if (away > AWAY_LIMIT) { finish(false, "You left the page for " + ago(gone) + "."); return true; }
+    a.seen = t; save(); getWake();
+    if (gone > 1500 && t < a.end) toast("Away " + Math.round(gone / 1000) + "s. Over 15s and the session scores zero.");
+    return false;
+  };
   const closeLock = () => {
-    $("#lock").classList.remove("on"); document.body.style.overflow = ""; setInert(false); document.title = BASE_TITLE;
+    $("#lock").classList.remove("on"); document.body.style.overflow = ""; document.body.classList.remove("locking"); setInert(false); document.title = BASE_TITLE;
   };
   let lastLive = -1;
   const draw = () => {
     const a = S.active; if (!a) return;
+    if (a.type === "lock") {
+      // Hidden or behind another window: draw nothing and never finish. The away rule runs when the student comes back.
+      if (!onPage()) { leave(); return; }
+      if (wasAway || awayFor(a, now()) > AWAY_LIMIT) { if (comeBack()) return; }
+    } else if (document.visibilityState !== "visible") return;
     const t = now();
-    if (document.visibilityState === "visible" && t - a.seen > 2000) { a.seen = t; save(); }
+    if (t - a.seen > 2000) { a.seen = t; save(); }
     const left = Math.max(0, a.end - t), total = a.len * 60000, s = Math.ceil(left / 1000);
     const txt = (s >= 3600 ? Math.floor(s / 3600) + ":" + pad(Math.floor(s % 3600 / 60)) : pad(Math.floor(s / 60))) + ":" + pad(s % 60);
     $("#clock").textContent = txt;
@@ -825,7 +868,7 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
     showResult("Back to it.", "msg", early ? "Break ended early. Good call." : "Your " + a.len + "-minute break is over. Lock in again while you've got momentum.", "Lock in again", "red", "again");
     track(early ? "app-break-ended-early" : "app-break-complete");
   };
-  $("#go").addEventListener("click", () => begin(len, $("#subj").value));
+  $("#go").addEventListener("click", () => { if (custBad()) { $("#cust").focus(); return; } begin(len, $("#subj").value); });
   $("#quit").addEventListener("click", () => S.active && (S.active.type === "break" ? endBreak(true) : finish(false, "You quit early.")));
   $("#resDone").addEventListener("click", () => { closeLock(); $("#go").focus(); });
   $("#resMain").addEventListener("click", () => {
@@ -836,14 +879,14 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
   });
   $$(".brk button").forEach(b => b.addEventListener("click", () => startBreak(+b.dataset.b)));
 
-  document.addEventListener("visibilitychange", () => {
+  const awayCheck = () => {
     const a = S.active; if (!a || a.type !== "lock") return;
-    if (document.visibilityState === "hidden") { awayAt = now(); a.seen = awayAt; save(); return; }
-    const away = now() - (awayAt || a.seen); awayAt = 0;
-    if (away > AWAY_LIMIT) return finish(false, "You left the page for " + Math.round(away / 1000) + " seconds.");
-    a.seen = now(); save(); getWake();
-    if (away > 1500) toast("Away " + Math.round(away / 1000) + "s. Over 15s and the session scores zero.");
-  });
+    if (!onPage()) return leave();
+    if (wasAway || awayFor(a, now()) > AWAY_LIMIT) comeBack();
+  };
+  document.addEventListener("visibilitychange", awayCheck);
+  addEventListener("blur", () => setTimeout(awayCheck, 0)); // after the blur, activeElement says whether focus went into the music player
+  addEventListener("focus", awayCheck);
   addEventListener("pagehide", () => { if (S.active) { S.active.seen = now(); save(); } });
 
   /* ---------- planner: deadlines -> 50-minute lock-ins that adapt to what you've studied ---------- */
@@ -852,7 +895,8 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
     const today = startOfToday(), tk = dayKey(today), cap = S.set.max, startM = toMin(S.set.start), lastStart = 23 * 60;
     const nd = new Date(), nowM = nd.getHours() * 60 + nd.getMinutes();
     const firstToday = Math.max(startM, Math.ceil((nowM + 5) / 15) * 15);
-    const capFor = k => Math.max(0, Math.min(cap, Math.floor((lastStart - (k === tk ? firstToday : startM)) / SLOT) + 1));
+    const doneToday = Math.floor(minutesOn(tk) / BLOCK); // today's plan counts the lock-in blocks you've already done today
+    const capFor = k => Math.max(0, Math.min(cap - (k === tk ? doneToday : 0), Math.floor((lastStart - (k === tk ? firstToday : startM)) / SLOT) + 1));
     const load = {}, days = {}, status = {};
     const dls = S.dl.filter(d => parseDay(d.d) >= today).sort((a, b) => a.d.localeCompare(b.d));
     for (const d of dls) {
@@ -876,14 +920,14 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
   };
   const hm = m => pad(Math.floor(m / 60) % 24) + ":" + pad(m % 60);
   const dayName = k => { const diff = Math.round((parseDay(k) - startOfToday()) / 864e5);
-    return diff === 0 ? "Today" : diff === 1 ? "Tomorrow" : parseDay(k).toLocaleDateString("en-IE", { weekday: "long", day: "numeric", month: "short" }); };
+    return diff === 0 ? "Today" : diff === 1 ? "Tomorrow" : parseDay(k).toLocaleDateString("en-US", { weekday: "long", day: "numeric", month: "short" }); };
   const renderPlan = () => {
     const { out, status, dls } = plan();
     $("#dlCard").hidden = !S.dl.length; $("#planCard").hidden = !dls.some(d => status[d.id] && status[d.id][1] !== "Done") ; $("#planEmpty").hidden = !!S.dl.length;
     const list = $("#dlList"); list.textContent = "";
     S.dl.slice().sort((a, b) => a.d.localeCompare(b.d)).forEach(d => {
       const row = el("div", "dl"), t = el("div", "t"), past = parseDay(d.d) < startOfToday(), done = Math.min(doneFor(d), d.h * 60);
-      t.append(el("b", null, d.n), el("small", null, (past ? "Passed · " : "") + parseDay(d.d).toLocaleDateString("en-IE", { weekday: "short", day: "numeric", month: "short" }) + " · " + fmt(done) + " of " + d.h + "h done"));
+      t.append(el("b", null, d.n), el("small", null, (past ? "Passed · " : "") + parseDay(d.d).toLocaleDateString("en-US", { weekday: "short", day: "numeric", month: "short" }) + " · " + fmt(done) + " of " + d.h + "h done"));
       const pb = el("div", "pbar"), pi = el("i"); pi.style.width = Math.round(100 * done / (d.h * 60)) + "%"; pb.appendChild(pi); t.appendChild(pb);
       const st = status[d.id], tag = el("span");
       if (st) { tag.className = "tag " + st[0]; tag.textContent = st[1]; }
@@ -893,7 +937,7 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
     });
     const po = $("#planOut"); po.textContent = "";
     const shorts = dls.filter(d => status[d.id] && status[d.id][0] === "r");
-    if (shorts.length) po.appendChild(el("div", "warn", "Not enough time for " + shorts.map(d => d.n).join(", ") + " at " + S.set.max + "h a day. Raise your daily max, lower the hours, or start today."));
+    if (shorts.length) po.appendChild(el("div", "warn", "Not enough time for " + shorts.map(d => d.n).join(", ") + " at " + S.set.max + "h a day from " + S.set.start + ". Start earlier, raise your daily max or lower the hours."));
     const tk = dayKey(now());
     out.slice(0, 14).forEach(({ k, blocks }) => {
       const day = el("div", "day"), h = el("h3", null, dayName(k) + " "); h.appendChild(el("small", null, "· " + fmt(blocks.length * BLOCK))); day.appendChild(h);
@@ -919,24 +963,33 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
   });
   $("#maxH").value = String(S.set.max); $("#startT").value = S.set.start;
   $("#maxH").addEventListener("change", e => { S.set.max = +e.target.value; save(); renderPlan(); });
-  $("#startT").addEventListener("change", e => { if (/^\d{2}:\d{2}$/.test(e.target.value)) { S.set.start = e.target.value; save(); renderPlan(); } });
+  $("#startT").addEventListener("change", e => { // latest start 22:00, so there's always room for a lock-in
+    if (!/^\d{2}:\d{2}$/.test(e.target.value)) return;
+    if (e.target.value > "22:00") { e.target.value = "22:00"; toast("Latest start is 22:00."); }
+    S.set.start = e.target.value; save(); renderPlan();
+  });
 
   // Calendar file (RFC 5545): one event per lock-in, with a 5-minute reminder
   const icsEsc = s => String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+  // Lines over 75 octets are folded (RFC 5545 3.1), never inside a UTF-8 character
+  const icsFold = line => { const enc = new TextEncoder(), out = []; let cur = "", n = 0;
+    for (const ch of line) { const b = enc.encode(ch).length; if (n + b > 75) { out.push(cur); cur = " "; n = 1; } cur += ch; n += b; }
+    out.push(cur); return out.join("\r\n"); };
   const icsTime = (k, m) => k.replace(/-/g, "") + "T" + pad(Math.floor(m / 60)) + pad(m % 60) + "00";
   $("#ics").addEventListener("click", () => {
     const { out } = plan(), st = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, ""), appUrl = location.origin + location.pathname;
     const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Outstudy//Web beta//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:Outstudy lock-ins"];
-    let n = 0;
+    let n = 0; const seq = Math.floor(now() / 60000) % 2147483647, num = {};
     out.forEach(({ k, blocks }) => blocks.forEach(({ d, from }) => {
-      n++;
-      L.push("BEGIN:VEVENT", "UID:" + k + "-" + from + "-" + d.id + "@outstudy", "DTSTAMP:" + st, "DTSTART:" + icsTime(k, from), "DTEND:" + icsTime(k, from + BLOCK),
+      n++; num[d.id] = (num[d.id] || 0) + 1;
+      // One ID per deadline and block number, so a re-import moves the same events instead of adding a second set
+      L.push("BEGIN:VEVENT", "UID:" + d.id + "-" + num[d.id] + "@outstudy", "SEQUENCE:" + seq, "DTSTAMP:" + st, "DTSTART:" + icsTime(k, from), "DTEND:" + icsTime(k, from + BLOCK),
         "SUMMARY:" + icsEsc("Lock in: " + d.n + " (50 min)"), "DESCRIPTION:" + icsEsc("Open Outstudy Web, name the session \"" + d.n + "\" and lock in: " + appUrl),
         "BEGIN:VALARM", "TRIGGER:-PT5M", "ACTION:DISPLAY", "DESCRIPTION:" + icsEsc("Lock in starts in 5 minutes"), "END:VALARM", "END:VEVENT");
     }));
     L.push("END:VCALENDAR");
-    download(new Blob([L.join("\r\n") + "\r\n"], { type: "text/calendar" }), "outstudy-lock-ins.ics");
-    track("app-plan-ics"); toast(n + " lock-ins saved. Open the file to add them to your calendar.");
+    download(new Blob([L.map(icsFold).join("\r\n") + "\r\n"], { type: "text/calendar" }), "outstudy-lock-ins.ics");
+    track("app-plan-ics"); toast(n + " lock-ins saved. Open the file to add them. Imported before? Delete your old Outstudy lock-ins first.");
   });
 
   /* ---------- study battle challenge links + story image ---------- */
@@ -983,7 +1036,7 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
       const h = Math.max(10, Math.round(330 * m / mx)), x = x0 + i * (bw + gap);
       g.fillStyle = m ? "#FF3B30" : "#26262F"; g.beginPath(); g.roundRect ? g.roundRect(x, base - h, bw, h, [16, 16, 4, 4]) : g.rect(x, base - h, bw, h); g.fill();
       g.fillStyle = i === 6 ? "#fff" : "#9A9AA6"; g.font = '600 32px Inter, sans-serif'; g.textAlign = "center";
-      g.fillText(i === 6 ? "Today" : d.toLocaleDateString("en-IE", { weekday: "short" }), x + bw / 2, base + 52); g.textAlign = "left";
+      g.fillText(i === 6 ? "Today" : d.toLocaleDateString("en-US", { weekday: "short" }), x + bw / 2, base + 52); g.textAlign = "left";
     });
     g.fillStyle = "#fff"; g.font = '800 110px "Inter Tight", Inter, sans-serif'; g.fillText(S.name ? S.name + " says: beat me." : "Beat me.", 96, 1600, W - 192);
     g.fillStyle = "#9A9AA6"; g.font = '500 42px Inter, sans-serif'; g.fillText("Outstudy Web, free in your browser:", 96, 1690);
@@ -1066,7 +1119,7 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
   $("#reset").addEventListener("click", () => {
     const b = $("#reset");
     if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "Sure? Tap again"; setTimeout(() => { delete b.dataset.sure; b.textContent = "Clear data"; }, 4000); return; }
-    S = blank(); save(); delete b.dataset.sure; b.textContent = "Clear data"; $("#myName").value = ""; $("#goal").value = "120"; render(); toast("Cleared."); track("app-reset");
+    S = blank(); save(); spDrop(); delete b.dataset.sure; b.textContent = "Clear data"; $("#myName").value = ""; $("#goal").value = "120"; render(); toast("Cleared."); track("app-reset");
   });
   let deferred = null;
   addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; $("#installRow").hidden = false; });
@@ -1075,6 +1128,8 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
 
   /* ---------- where you study: phone mode (stay on this page) or laptop mode (the extension tracks focus across tabs) ---------- */
   const EXT = { on: false, v: "", sess: null, at: 0, watch: "", busy: false };
+  const EXT_LATEST = "0.1.1"; // keep in step with extension/manifest.json (a check compares them)
+  const older = (a, b) => { const x = String(a).split(".").map(Number), y = b.split(".").map(Number); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) < (y[i] || 0); } return false; };
   const finePointer = matchMedia("(pointer: fine)").matches;
   const mode = () => S.mode || (EXT.on ? "laptop" : "phone");
   const extSend = (type, d) => window.postMessage(Object.assign({ src: "outstudy-web", type }, d || {}), location.origin);
@@ -1111,6 +1166,7 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
     $$("#modeSeg button").forEach(b => { const on = b.dataset.mode === m; b.setAttribute("aria-checked", on); b.tabIndex = on ? 0 : -1; });
     const needExt = m === "laptop" && !EXT.on;
     $("#extGet").hidden = !needExt;
+    $("#extOld").hidden = !(EXT.on && EXT.v && older(EXT.v, EXT_LATEST));
     $("#goTxt").textContent = needExt ? "Get the extension for laptop mode" : m === "laptop" ? "Lock in for " + len + " focused min" : "Lock in for " + len + " min";
     const ul = $("#rules"); if (ul.dataset.m !== m) { ul.dataset.m = m; ul.textContent = ""; RULES[m].forEach(t => ul.appendChild(el("li", null, t))); }
     $("#lockNote").textContent = m === "laptop" ? "Laptop mode measures focus, not whether you stay on one page: the extension counts study across your tabs and only distracting sites stop the clock. Like everything in the web beta, scores stay on your own devices."
@@ -1192,7 +1248,7 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
   const SP_IFRAME = "https://open.spotify.com/embed/iframe-api/v1", YT_IFRAME = "https://www.youtube.com/iframe_api";
   const STARTERS = [
     { url: "https://open.spotify.com/playlist/37i9dQZF1DWZeKCadgRdKQ", name: "Deep Focus", tag: "Deep focus", by: "Spotify playlist" },
-    { url: "https://www.youtube.com/watch?v=jfKfPfyJRdk", name: "Lofi Girl radio", tag: "Light focus", by: "YouTube live stream" }
+    { url: "https://open.spotify.com/playlist/37i9dQZF1DWWQRwui0ExPn", name: "lofi beats", tag: "Light focus", by: "Spotify playlist" }
   ];
   const P = { item: null, ctrl: null, playing: false, since: 0, key: "", title: "", sub: "", preview: false, err: "" };
   const loadScript = src => new Promise((res, rej) => { const s = el("script"); s.src = src; s.async = true; s.onload = res; s.onerror = () => rej(new Error("load")); document.head.appendChild(s); });
@@ -1253,6 +1309,7 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
         const key = "yt:" + clean(v.video_id, 20);
         if (key !== P.key) { flushListen(); P.key = key; }
         if (v.title) S.mt[key] = { n: clean(v.title, 120), a: clean(v.author, 120), f: 0 };
+        if (v.title && P.item && P.item.kind === "video" && P.item.name === genericName(P.item)) { P.item.name = clean(v.title, 40); save(); renderMusic(); }
         P.title = (S.mt[key] && S.mt[key].n) || P.item.name;
       } } catch (e) {}
     }
@@ -1328,19 +1385,31 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
   /* ---------- music tab: the library ---------- */
   let mFilter = "", mOpen = "", rWeek = 0;
   $("#mTag").append(...TAGS.map(t => { const o = el("option", null, t); o.value = t; return o; }));
+  // No name given: use the real title. Spotify's public oEmbed (already used for song names) or Apple's address;
+  // YouTube titles arrive from its player the first time it plays (no request to YouTube before you press play).
+  const genericName = it => PROV[it.prov].n + " " + (it.kind === "video" ? "video" : it.kind);
+  const nameItem = async it => {
+    let n = "";
+    if (it.prov === "apple") { const m = it.url.match(/^https:\/\/music\.apple\.com\/[a-z]{2}\/[a-z]+\/([^/?]+)\/[^/]+$/); if (m) { try { n = decodeURIComponent(m[1]).replace(/-/g, " "); } catch (e) {} n = n.charAt(0).toUpperCase() + n.slice(1); } }
+    else if (it.prov === "spotify") { try { const r = await fetch("https://open.spotify.com/oembed?url=" + encodeURIComponent(it.url)); const j = r.ok ? await r.json() : null; n = j && j.title || ""; } catch (e) {} }
+    n = clean(n, 40); if (!n || it.name !== genericName(it)) return;
+    it.name = n; save(); renderMusic();
+  };
   const addItem = (p, name, tag) => {
     if (S.music.lib.some(x => x.url === p.url)) return "You already have that one.";
     if (S.music.lib.length >= 60) return "That's 60 playlists. Remove one first.";
-    const it = Object.assign(p, { id: rid(), name: clean(name, 40) || PROV[p.prov].n + " " + (p.kind === "video" ? "video" : p.kind), tag: TAGS.includes(tag) ? tag : TAGS[0], added: now() });
+    const it = Object.assign(p, { id: rid(), name: clean(name, 40) || genericName(p), tag: TAGS.includes(tag) ? tag : TAGS[0], added: now() });
     S.music.lib.push(it); if (!S.music.auto && S.music.lib.length === 1) S.music.auto = it.id;
-    save(); track("app-music-add-" + p.prov); return "";
+    save(); track("app-music-add-" + p.prov); if (!clean(name, 40)) nameItem(it); return "";
   };
   $("#mAdd").addEventListener("submit", e => {
     e.preventDefault();
     const raw = $("#mUrl").value.trim(), p = parseLink(raw);
+    const first = !S.music.auto;
     const err = !raw ? "Paste a link first." : !p ? "That doesn't look like a Spotify, Apple Music or YouTube link. Use Share, then Copy link, in the app." : addItem(p, $("#mName").value, $("#mTag").value);
     $("#mErr").textContent = err; if (err) return;
-    $("#mUrl").value = ""; $("#mName").value = ""; renderMusic(); toast("Added. Press play, or pick it as your lock-in soundtrack.");
+    $("#mUrl").value = ""; $("#mName").value = ""; renderMusic();
+    toast(first && S.music.auto ? "Added and set as your lock-in soundtrack: it starts when you lock in. Change it below." : "Added. Press play, or pick it as your lock-in soundtrack.");
   });
   const playIcon = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
   const renderMusic = () => {
@@ -1480,7 +1549,7 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
   let lastRecap = null;
   const renderRecap = () => {
     const w0 = addDays(monday(now()), -7 * rWeek), R = recapData(w0); lastRecap = R;
-    const end = addDays(w0, 6), md = d => d.toLocaleDateString("en-IE", { day: "numeric", month: "short" });
+    const end = addDays(w0, 6), md = d => d.toLocaleDateString("en-US", { day: "numeric", month: "short" });
     $("#rWeek").textContent = rWeek === 0 ? "This week" : rWeek === 1 ? "Last week" : "Week of " + md(w0);
     $("#rRange").textContent = md(w0) + " – " + md(end) + (rWeek === 0 ? " · so far, refreshes Monday" : "");
     $("#rNext").disabled = rWeek === 0; $("#rPrev").disabled = rWeek >= 15;
@@ -1497,11 +1566,11 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
     if ($("#rBody").hidden) return;
     $("#rDuring").textContent = mins ? during + "%" : "–";
     const td = R.days.slice().sort((a, b) => b.music - a.music)[0];
-    $("#rTopDay").textContent = td && td.music ? td.d.toLocaleDateString("en-IE", { weekday: "short" }) : "–";
+    $("#rTopDay").textContent = td && td.music ? td.d.toLocaleDateString("en-US", { weekday: "short" }) : "–";
     $("#rPls").textContent = R.pl.length;
     const ph = R.hours.indexOf(Math.max(...R.hours)); $("#rPeak").textContent = mins ? hourTxt(ph) : "–";
     const tk = dayKey(now());
-    columns($("#rDays"), $("#rDaysX"), R.days.map(d => ({ label: d.d.toLocaleDateString("en-IE", { weekday: "narrow" }), full: d.d.toLocaleDateString("en-IE", { weekday: "long", day: "numeric", month: "short" }), now: dayKey(d.d) === tk,
+    columns($("#rDays"), $("#rDaysX"), R.days.map(d => ({ label: d.d.toLocaleDateString("en-US", { weekday: "narrow" }), full: d.d.toLocaleDateString("en-US", { weekday: "long", day: "numeric", month: "short" }), now: dayKey(d.d) === tk,
       vals: [[d.music, "var(--blue)", "Music"], [d.study, "var(--red)", "Locked in"]] })));
     columns($("#rWeeks"), $("#rWeeksX"), R.weeks.map((w, i) => ({ label: i === 5 ? (rWeek ? md(w.d) : "This wk") : md(w.d), full: "Week of " + md(w.d), now: i === 5,
       vals: [[w.music, "var(--blue)", "Music"], [w.study, "var(--red)", "Locked in"]] })));
@@ -1538,7 +1607,7 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
     glow(W * .8, H * .28, 900, "rgba(59,139,255,.32)"); glow(0, H, 900, "rgba(255,59,48,.18)");
     drawLogo(g, 96, 110, 110);
     g.fillStyle = "#fff"; g.font = '700 68px "Inter Tight", Inter, sans-serif'; g.fillText("outstudy", 232, 188);
-    const md = d => d.toLocaleDateString("en-IE", { day: "numeric", month: "short" }).toUpperCase();
+    const md = d => d.toLocaleDateString("en-US", { day: "numeric", month: "short" }).toUpperCase();
     g.fillStyle = "#3B8BFF"; g.font = '600 40px Inter, sans-serif'; g.fillText("MY WEEK IN MUSIC  ·  " + md(R.w0) + " – " + md(addDays(R.w0, 6)), 96, 470, W - 192);
     const total = fmt(Math.round(R.total / 60000)); let fs = 230; g.font = '800 ' + fs + 'px "Inter Tight", Inter, sans-serif';
     while (g.measureText(total).width > W - 192 && fs > 120) { fs -= 10; g.font = '800 ' + fs + 'px "Inter Tight", Inter, sans-serif'; }
@@ -1550,7 +1619,7 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
         const h = v ? Math.max(8, Math.round(280 * v / mx)) : 6, x = x0 + i * slot + j * (bw + gap);
         g.fillStyle = v ? col : "#26262F"; g.beginPath(); g.roundRect ? g.roundRect(x, base - h, bw, h, [12, 12, 0, 0]) : g.rect(x, base - h, bw, h); g.fill();
       });
-      g.fillStyle = "#9A9AA6"; g.font = '600 32px Inter, sans-serif'; g.textAlign = "center"; g.fillText(d.d.toLocaleDateString("en-IE", { weekday: "short" }), x0 + i * slot + bw + gap / 2, base + 52); g.textAlign = "left";
+      g.fillStyle = "#9A9AA6"; g.font = '600 32px Inter, sans-serif'; g.textAlign = "center"; g.fillText(d.d.toLocaleDateString("en-US", { weekday: "short" }), x0 + i * slot + bw + gap / 2, base + 52); g.textAlign = "left";
     });
     g.font = '600 32px Inter, sans-serif';
     [["Music", "#3B8BFF", 96], ["Locked in", "#FF3B30", 330]].forEach(([n, col, x]) => { g.fillStyle = col; g.fillRect(x, 1268, 26, 26); g.fillStyle = "#D6D6DD"; g.fillText(n, x + 40, 1292); });
@@ -1715,7 +1784,7 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
     if (lastPts !== null && lastPts !== S.pts) { const b = $("#hPtsBox"); b.classList.remove("flash"); void b.offsetWidth; b.classList.add("flash"); }
     lastPts = S.pts;
     const sk = streak(); $("#hStreak").textContent = sk; $("#hStreakTxt").textContent = sk === 1 ? "day" : "days";
-    $$(".brk button").forEach(b => { const cost = +b.dataset.b * BREAK_RATE; b.disabled = S.pts < cost || !!S.active || !!EXT.sess; b.setAttribute("aria-label", b.dataset.b + " minute break for " + cost + " points" + (S.pts < cost ? ", not enough points yet" : "")); });
+    $$(".brk button").forEach(b => { const cost = +b.dataset.b * BREAK_RATE; b.disabled = S.pts < cost || !!S.active || !!EXT.sess; b.setAttribute("aria-label", b.dataset.b + " min, " + cost + " points" + (S.pts < cost ? ", not enough points yet" : "")); });
     $("#brkTxt").textContent = S.pts < 10 ? "Breaks cost 2 points a minute. Finish a 25-minute lock-in to afford a 10-minute break." : "A break costs 2 points a minute. Your phone is yours until the timer ends, then it's back to work.";
     // battle
     const c = S.chal; $("#battle").hidden = !c;
@@ -1733,11 +1802,11 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
     $("#sRate").textContent = tried ? ok + " of " + tried : "–";
     const wk = $("#week"); wk.textContent = "";
     const vals = days7(), max = Math.max(goal * 1.15, 60, ...vals.map(v => v[1]));
-    wk.setAttribute("aria-label", "Minutes studied, last 7 days: " + vals.map(([d, m]) => d.toLocaleDateString("en-IE", { weekday: "short" }) + " " + m).join(", ") + ". Daily goal " + goal + " minutes.");
+    wk.setAttribute("aria-label", "Minutes studied, last 7 days: " + vals.map(([d, m]) => d.toLocaleDateString("en-US", { weekday: "short" }) + " " + m).join(", ") + ". Daily goal " + goal + " minutes.");
     vals.forEach(([d, m], i) => {
       const col = el("div", i === 6 ? "today" : ""), bar = el("i");
       bar.style.height = Math.round(100 * m / max) + "px"; if (!m) bar.style.background = "var(--line)"; else if (m >= goal) bar.style.background = "var(--green)";
-      col.append(el("em", null, m ? fmt(m) : ""), bar, el("span", null, i === 6 ? "Today" : d.toLocaleDateString("en-IE", { weekday: "short" })));
+      col.append(el("em", null, m ? fmt(m) : ""), bar, el("span", null, i === 6 ? "Today" : d.toLocaleDateString("en-US", { weekday: "short" })));
       wk.appendChild(col);
     });
     const gl = el("p", "goalLine"); gl.style.bottom = (20 + Math.round(100 * goal / max)) + "px"; gl.appendChild(el("span", null, "Goal " + fmtGoal(goal))); wk.appendChild(gl);
@@ -1748,7 +1817,7 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
     const items = S.hist.map(h => ({ t: h.t, h })).concat(S.spent.map(x => ({ t: x.t, x }))).sort((a, b) => b.t - a.t).slice(0, 15);
     if (!items.length) { const li = el("li"); li.appendChild(el("span", "empty", "No sessions yet. Your first lock-in shows up here.")); hl.appendChild(li); }
     items.forEach(({ t, h, x }) => {
-      const li = el("li"), when = new Date(t).toLocaleString("en-IE", { weekday: "short", hour: "2-digit", minute: "2-digit" }), a = el("span");
+      const li = el("li"), when = new Date(t).toLocaleString("en-US", { weekday: "short", hour: "2-digit", minute: "2-digit" }), a = el("span");
       if (h) { a.textContent = when + " · " + h.m + " min" + (h.src === "ext" ? " · laptop" : "") + (h.s ? " · " + h.s : ""); if (!h.ok && h.why) a.appendChild(el("small", null, h.why)); li.append(a, el("span", h.ok ? "ok" : "no", h.ok ? "+" + h.got : "0")); }
       else { a.textContent = when + " · " + x.m + " min break"; li.append(a, el("span", "sp", "−" + x.cost)); }
       hl.appendChild(li);
@@ -1760,8 +1829,13 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
   // Page reopened during a session: carry on if it was only a moment, otherwise a lock-in scores zero
   if (S.active) {
     const a = S.active;
-    if (a.type === "break") { openLock(); if (now() >= a.end) endBreak(false); }
-    else { const away = now() - (a.seen || 0); last = { len: a.len, subj: a.subj || "" }; openLock(); if (away > AWAY_LIMIT) finish(false, "The page was closed for " + Math.round(away / 1000) + " seconds."); }
+    if (a.type === "break") { runLock(); if (now() >= a.end) endBreak(false); }
+    else {
+      // The away rule runs first, before anything draws the lock screen or refreshes "seen"
+      const t = now(), away = awayFor(a, t), gone = t - (a.seen || 0); last = { len: a.len, subj: a.subj || "" };
+      if (away > AWAY_LIMIT) { openLock(); finish(false, "The page was closed for " + ago(gone) + "."); }
+      else runLock();
+    }
   }
   render();
   const hashTab = { "#plan": "#t-plan", "#you": "#t-me", "#music": "#t-music", "#recap": "#t-music" }[location.hash];
