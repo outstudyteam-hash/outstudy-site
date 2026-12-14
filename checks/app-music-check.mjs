@@ -8,11 +8,12 @@ import path from "node:path";
 import http from "node:http";
 import fs from "node:fs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const siteDir = path.resolve(root, process.env.SITE_DIR || "site"); // SITE_DIR=_check tests the built, minified copy
 const types = { ".html": "text/html", ".js": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".webmanifest": "application/manifest+json", ".jpg": "image/jpeg", ".zip": "application/zip" };
 const server = http.createServer((req, res) => {
   const rel = decodeURIComponent(new URL(req.url, "http://x").pathname).replace(/^\/+/, "") || "index.html";
-  const file = path.join(root, "site", rel);
-  if (!file.startsWith(path.join(root, "site")) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end(); }
+  const file = path.join(siteDir, rel);
+  if (!file.startsWith(siteDir) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end(); }
   res.writeHead(200, { "content-type": types[path.extname(file)] || "application/octet-stream" });
   fs.createReadStream(file).pipe(res);
 });
@@ -46,15 +47,22 @@ await page.fill("#mUrl", "https://open.spotify.com/intl-de/playlist/37i9dQZF1DX8
 await page.click("#mAdd button[type=submit]");
 let st = await state();
 ok("music: Spotify link (with intl path and ?si) saved clean", st.music.lib.length === 1 && st.music.lib[0].url === "https://open.spotify.com/playlist/37i9dQZF1DX8NTLI2TtZa6" && st.music.lib[0].name === "Instrumental study");
-ok("music: first playlist becomes the lock-in soundtrack", st.music.auto === st.music.lib[0].id);
+ok("music: adding a playlist doesn't pick the soundtrack for you", st.music.auto === "");
 await page.fill("#mUrl", "https://open.spotify.com/playlist/37i9dQZF1DX8NTLI2TtZa6"); await page.click("#mAdd button[type=submit]");
 ok("music: duplicates refused", (await page.textContent("#mErr")).includes("already"));
 await page.fill("#mUrl", "javascript:alert(1)//open.spotify.com/playlist/37i9dQZF1DX8NTLI2TtZa6"); await page.click("#mAdd button[type=submit]");
 ok("music: javascript: links refused", (await state()).music.lib.length === 1);
 await page.fill("#mUrl", "https://music.apple.com/ie/playlist/pure-focus/pl.f54198ad42404535be13eabf3835fb22"); await page.click("#mAdd button[type=submit]");
-await page.fill("#mUrl", "https://youtu.be/jfKfPfyJRdk"); await page.fill("#mName", "Lofi radio"); await page.click("#mAdd button[type=submit]");
+await page.waitForFunction(() => JSON.parse(localStorage.getItem("outstudy.web.v1")).music.lib.length === 2);
+await page.route("https://www.youtube.com/oembed**", r => r.abort());
+await page.fill("#mUrl", "https://youtu.be/jfKfPfyJRdk"); await page.click("#mAdd button[type=submit]");
+await page.waitForFunction(() => document.querySelector("#mErr").textContent.length > 0);
+ok("music: a link without a readable title asks for a name", (await page.textContent("#mErr")).includes("Give it a name") && (await state()).music.lib.length === 2);
+await page.fill("#mName", "Lofi radio"); await page.click("#mAdd button[type=submit]");
+await page.waitForFunction(() => JSON.parse(localStorage.getItem("outstudy.web.v1")).music.lib.length === 3);
 st = await state();
 ok("music: Apple Music and YouTube links saved", st.music.lib.length === 3 && st.music.lib[1].prov === "apple" && st.music.lib[2].prov === "youtube" && st.music.lib[2].ref === "jfKfPfyJRdk");
+ok("music: an Apple Music link without a name takes its title from the link", st.music.lib[1].name === "Pure Focus", st.music.lib[1].name);
 await page.click("#mList .mi:nth-of-type(1) .play");
 await page.waitForSelector("#dock:not([hidden])");
 await page.waitForFunction(() => window.__sp && window.__sp.calls.includes("play"));
@@ -79,6 +87,7 @@ await page.click(".mx.on button:has-text('Move down')");
 ok("music: reorder", (await state()).music.lib[1].name === "Deep work");
 const smallM = await page.evaluate(() => [...document.querySelectorAll("#v-music button, #v-music input, #v-music select, #v-music a, #dock button")].filter(el => { const r = el.getBoundingClientRect(); return r.width && r.height < 40 && el.type !== "checkbox"; }).map(el => (el.textContent || el.id).trim().slice(0, 20) + " " + Math.round(el.getBoundingClientRect().height)));
 ok("music: tap targets >= 40px", smallM.length === 0, smallM.join(", "));
+await page.selectOption("#mAuto", (await state()).music.lib.find(x => x.name === "Deep work").id);
 
 // ---- the soundtrack starts with a lock-in and pauses when it ends
 await page.click("#t-lock");
@@ -88,7 +97,7 @@ await page.waitForFunction(() => window.__sp.calls.slice(-1)[0] === "play");
 ok("music: lock-in starts the soundtrack", true);
 ok("music: player usable over the lock screen", await page.evaluate(() => { const r = document.querySelector("#dPlay").getBoundingClientRect(); return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2).closest("#dPlay") !== null; }));
 await page.screenshot({ path: path.join(out, "app-music-lock.png") });
-await page.clock.fastForward("25:01");
+await page.clock.runFor("25:01");
 await page.waitForSelector("#resWrap.on");
 ok("music: lock-in ends, music pauses", (await page.textContent("#resBig")).trim() === "+25" && (await page.evaluate(() => window.__sp.calls.slice(-1)[0])) === "pause");
 await page.click("#resDone");
@@ -96,7 +105,7 @@ await page.click("#resDone");
 await page.click("#dClose");
 ok("music: closing the player hides the dock", !(await page.isVisible("#dock")));
 await page.click("#t-music"); await page.selectOption("#mAuto", ""); await page.click("#t-lock");
-await page.click("#go"); await page.clock.fastForward("02:00"); await page.click("#quit"); await page.click("#resDone");
+await page.click("#go"); await page.clock.runFor("02:00"); await page.click("#quit"); await page.click("#resDone");
 ok("music: with no soundtrack chosen, a lock-in stays silent", !(await page.isVisible("#dock")));
 await page.click("#t-music"); await page.click("#mList .mi:has-text('Lofi radio') .play");
 await page.waitForFunction(() => window.__yt && window.__yt.calls.includes("play"));
@@ -126,6 +135,20 @@ ok("recap: tap targets >= 40px", smallR.length === 0, smallR.join(", "));
 const sw = await page.evaluate(() => document.documentElement.scrollWidth);
 ok("recap: no horizontal scroll", sw <= 390, "scrollWidth " + sw);
 
+// ---- a small phone, locked in, with the YouTube player open: the ring fits and Quit can be tapped
+await page.setViewportSize({ width: 375, height: 667 });
+await page.click("#t-lock"); await page.click("#go"); await page.waitForTimeout(500);
+const fit = await page.evaluate(() => {
+  const ring = document.querySelector(".ringw").getBoundingClientRect(), q = document.querySelector("#quit").getBoundingClientRect(), dock = document.querySelector("#dock").getBoundingClientRect();
+  const hit = document.elementFromPoint(q.x + q.width / 2, q.y + q.height / 2);
+  return { ringTop: Math.round(ring.top), quitBottom: Math.round(q.bottom), dockTop: Math.round(dock.top), tappable: !!(hit && hit.closest("#quit")), yt: !!document.querySelector("#dEmbed iframe, #dEmbed [id]") };
+});
+ok("small phone: lock screen ring fully on screen with the player open", fit.ringTop >= 0, JSON.stringify(fit));
+ok("small phone: Quit early sits above the player and can be tapped", fit.tappable && fit.quitBottom <= fit.dockTop, JSON.stringify(fit));
+await page.screenshot({ path: path.join(out, "app-music-lock-small.png") });
+await page.click("#quit"); await page.click("#resDone");
+await page.setViewportSize({ width: 390, height: 844 });
+
 // ---- backups carry the library and the recap data; a tampered backup can't inject a player URL
 await page.click("#t-me");
 const [bk] = await Promise.all([page.waitForEvent("download"), page.click("#exp")]);
@@ -145,6 +168,10 @@ await page.click("#modeSeg [data-mode=laptop]");
 ok("laptop: without the extension, it offers the extension", await page.isVisible("#extGet") && (await page.textContent("#goTxt")).includes("Get the extension"));
 await fromExt({ type: "hello" }); await page.waitForTimeout(50);
 ok("laptop: extension detected, rules explain tab switching", !(await page.isVisible("#extGet")) && (await page.textContent("#rules")).includes("Only your distracting sites stop the clock") && (await page.textContent("#goTxt")) === "Lock in for 25 focused min");
+ok("laptop: an older extension (0.1.0) is asked to update", await page.isVisible("#extUpd") && (await page.textContent("#extUpd")).includes("You have version 0.1.0"));
+await fromExt({ type: "hello", v: "0.2.0" }); await page.waitForTimeout(50);
+ok("laptop: the latest extension isn't nagged", !(await page.isVisible("#extUpd")));
+await fromExt({ type: "hello", v: "0.1.0" }); await page.waitForTimeout(50);
 await page.click("#go"); await page.waitForTimeout(50);
 const startMsg = (await sent()).find(m => m.type === "start");
 ok("laptop: Lock in asks the extension to start", startMsg && startMsg.len === 25);
@@ -174,8 +201,9 @@ await page.screenshot({ path: path.join(out, "app-laptop.png") });
 ok("music/laptop: no console errors", errs.length === 0, errs.join(" | "));
 await ctx.close();
 
-// ---- Spotify account connection (Spotify's servers simulated), with a client ID filled in
-{
+// ---- Spotify account connection (Spotify's servers simulated), with a client ID filled in.
+// Needs the readable source to swap the client ID in, so it runs on site/ only, not on the minified build.
+if (!process.env.SITE_DIR) {
   const c2 = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const p2 = await c2.newPage(); const e2 = []; p2.on("pageerror", e => e2.push(String(e)));
   await c2.route(/gc\.zgo\.at/, r => r.abort());

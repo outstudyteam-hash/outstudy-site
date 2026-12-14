@@ -14,7 +14,7 @@ fs.rmSync(out, { recursive: true, force: true });
 fs.cpSync(siteDir, out, { recursive: true, filter: src => !src.includes(path.sep + "tools") });
 let n = 0;
 for (const f of fs.readdirSync(out)) {
-  if (!/\.(html|xml|txt)$/.test(f)) continue;
+  if (!/\.(html|xml|txt|webmanifest)$/.test(f)) continue;
   const p = path.join(out, f);
   const before = fs.readFileSync(p, "utf8");
   const after = before.replaceAll("__SITE_URL__", url).replaceAll("__SITE_PATH__", sitePath);

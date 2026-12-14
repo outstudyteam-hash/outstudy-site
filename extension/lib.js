@@ -11,7 +11,7 @@ export const DEFAULTS = {
     "pinterest.com", "tumblr.com", "9gag.com", "netflix.com", "disneyplus.com", "primevideo.com", "twitch.tv",
     "youtube.com/shorts", "youtube.com/feed/trending"],
   // Sites you study on. They always count, and in "Only my study sites" mode they are the only thing that counts.
-  study: ["outstudyteam-hash.github.io/outstudy-site", "tcd.ie", "scholar.google.com", "docs.google.com", "drive.google.com",
+  study: ["outstudyteam-hash.github.io/outstudy-site", "scholar.google.com", "docs.google.com", "drive.google.com",
     "classroom.google.com", "overleaf.com", "notion.so", "wikipedia.org", "jstor.org", "sciencedirect.com", "link.springer.com",
     "pubmed.ncbi.nlm.nih.gov", "khanacademy.org", "quizlet.com", "coursera.org", "office.com", "sharepoint.com"],
   counts: "all",   // "all": everything except distracting sites counts | "study": only study sites count

@@ -7,15 +7,24 @@
 <meta name="description" content="Lock in on your laptop without being punished for switching tabs. The Outstudy extension counts study across every tab; only your distracting sites stop the clock. Free, private, stays on your computer.">
 <meta property="og:title" content="Outstudy for your laptop">
 <meta property="og:description" content="Switch tabs, open slides and papers: it all counts. Only your distracting sites stop the clock.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Outstudy">
+<meta property="og:url" content="__SITE_URL__/extension.html">
 <meta property="og:image" content="__SITE_URL__/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Outstudy: Your phone's been winning. Beat your friends instead.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="__SITE_URL__/extension.html">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/InterTight-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Inter Tight";src:url(fonts/InterTight-latin-var.woff2) format("woff2");font-weight:600 800;font-display:swap}
 @font-face{font-family:Inter;src:url(fonts/Inter-latin-var.woff2) format("woff2");font-weight:400 700;font-display:swap}
-:root{--bg:#0A0A0D;--s1:#121217;--s2:#1A1A21;--line:#26262F;--red:#FF3B30;--red-d:#E0281E;--blue:#3B8BFF;--txt:#F4F4F6;--mut:#9A9AA6}
+:root{--bg:#0A0A0D;--s1:#121217;--s2:#1A1A21;--line:#26262F;--red:#FF3B30;--red-d:#E0281E;--red-btn:#E0281E;--red-btn-h:#C8231A;--blue-btn:#1F6FE5;--blue-btn-h:#1A5FC7;--blue:#3B8BFF;--txt:#F4F4F6;--mut:#9A9AA6}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .wrap{max-width:760px;margin:0 auto;padding:0 max(5vw,18px)}
@@ -30,8 +39,8 @@ p,li{color:#D6D6DD}
 .lead{font-size:19px;max-width:40ch}
 a{color:#fff}
 a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:14px;background:var(--red);color:#fff;font-weight:700;font-size:17px;text-decoration:none;border:0}
-.btn:hover{background:var(--red-d)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:14px;background:var(--red-btn);color:#fff;font-weight:700;font-size:17px;text-decoration:none;border:0}
+.btn:hover{background:var(--red-btn-h)}
 .btn.ghost{background:transparent;border:1px solid #3A3A45}
 .btn.ghost:hover{background:var(--s2)}
 .ctas{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 8px}
@@ -47,7 +56,9 @@ code{background:var(--s2);border:1px solid var(--line);border-radius:6px;padding
 ul{padding-left:20px}
 .cmp{width:100%;border-collapse:collapse;margin:14px 0 0;font-size:15px}
 .cmp th,.cmp td{text-align:left;padding:10px 8px;border-top:1px solid var(--line);vertical-align:top}
-.cmp th{color:var(--mut);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;border-top:0}
+.cmp th[scope=col]{color:var(--mut);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;border-top:0}
+.cmp tr:first-child td{border-top:0}
+.cmp th[scope=row]{color:#D6D6DD;font-weight:400}
 footer{margin-top:64px;padding:32px 0;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 footer a{display:inline-flex;min-height:40px;align-items:center;margin-right:14px}
 </style>
@@ -62,7 +73,7 @@ footer a{display:inline-flex;min-height:40px;align-items:center;margin-right:14p
     <a class="btn" id="dl" href="outstudy-extension.zip" download data-goatcounter-click="ext-download">Download the extension (free)</a>
     <a class="btn ghost" href="#install">How to install</a>
   </div>
-  <p class="k">For Chrome, Edge, Brave and other Chromium browsers on a computer. Version 0.1, about 120 KB.</p>
+  <p class="k">For Chrome, Edge, Brave and other Chromium browsers on a computer. Version 0.2, about 120 KB.</p>
 
   <h2>How it works</h2>
   <div class="grid">
@@ -75,10 +86,10 @@ footer a{display:inline-flex;min-height:40px;align-items:center;margin-right:14p
 
   <h2>Phone or laptop?</h2>
   <table class="cmp">
-    <tr><th></th><th>Phone mode</th><th>Laptop mode</th></tr>
-    <tr><td>What counts</td><td>Staying on Outstudy</td><td>Everything but your distracting sites</td></tr>
-    <tr><td>Leaving the page</td><td>Over 15 seconds scores zero</td><td>Fine. Open what you need</td></tr>
-    <tr><td>Needs</td><td>Nothing</td><td>This extension</td></tr>
+    <tr><td></td><th scope="col">Phone mode</th><th scope="col">Laptop mode</th></tr>
+    <tr><th scope="row">What counts</th><td>Staying on Outstudy</td><td>Everything but your distracting sites</td></tr>
+    <tr><th scope="row">Leaving the page</th><td>Over 15 seconds scores zero. On a computer, so does another window in front</td><td>Fine. Open what you need</td></tr>
+    <tr><th scope="row">Needs</th><td>Nothing</td><td>This extension</td></tr>
   </table>
 
   <h2 id="install">Install it (2 minutes)</h2>
@@ -88,6 +99,14 @@ footer a{display:inline-flex;min-height:40px;align-items:center;margin-right:14p
     <li>Open <code>chrome://extensions</code> (Edge: <code>edge://extensions</code>) and turn on <b>Developer mode</b>, top right.</li>
     <li>Click <b>Load unpacked</b> and choose the unzipped folder.</li>
     <li>Click the puzzle piece in the toolbar and pin Outstudy. Then open <a href="app.html">Outstudy Web</a>: it switches to Laptop mode by itself.</li>
+  </ol>
+
+  <h2 id="update">Update to a new version</h2>
+  <p class="k">Extensions loaded from a folder don't update themselves. Outstudy Web tells you when a newer version is out. To update and keep your lists and settings:</p>
+  <ol class="steps">
+    <li>Download the zip above and unzip it.</li>
+    <li>Copy the new files into your existing <code>outstudy-extension</code> folder, replacing the old ones. Keep the same folder: Chrome treats a different folder as a different extension.</li>
+    <li>Open <code>chrome://extensions</code> and press the reload arrow on the Outstudy card.</li>
   </ol>
 
   <h2>Privacy</h2>

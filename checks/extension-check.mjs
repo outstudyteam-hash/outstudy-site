@@ -7,12 +7,13 @@ import http from "node:http";
 import fs from "node:fs";
 import os from "node:os";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const siteDir = path.resolve(root, process.env.SITE_DIR || "site"); // SITE_DIR=_check tests the built, minified copy
 const extDir = path.join(root, "extension");
 const types = { ".html": "text/html", ".js": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".webmanifest": "application/manifest+json" };
 const server = http.createServer((req, res) => {
   const rel = decodeURIComponent(new URL(req.url, "http://x").pathname).replace(/^\/+/, "") || "index.html";
-  const file = path.join(root, "site", rel);
-  if (!file.startsWith(path.join(root, "site")) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end(); }
+  const file = path.join(siteDir, rel);
+  if (!file.startsWith(siteDir) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end(); }
   res.writeHead(200, { "content-type": types[path.extname(file)] || "application/octet-stream" });
   fs.createReadStream(file).pipe(res);
 });
@@ -34,7 +35,7 @@ ok("extension: loads, background worker runs", /^[a-p]{32}$/.test(extId));
 await sleep(800);
 ok("extension: welcome settings page opens on install", ctx.pages().some(p => p.url().includes("options.html?welcome=1")));
 const cfg = await store("cfg");
-ok("extension: default lists saved", cfg && cfg.distract.includes("instagram.com") && cfg.study.includes("tcd.ie") && cfg.counts === "all");
+ok("extension: default lists saved", cfg && cfg.distract.includes("instagram.com") && cfg.study.includes("scholar.google.com") && !cfg.study.includes("tcd.ie") && cfg.counts === "all");
 
 // Outstudy Web finds the extension and switches to laptop mode
 const page = await ctx.newPage(); const errs = [];

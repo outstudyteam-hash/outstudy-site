@@ -6,3 +6,4 @@ dist/
 _site/
 site/outstudy-extension.zip
 checks/tmp-*
+_check/

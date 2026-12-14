@@ -4,14 +4,15 @@ import { chromium } from "playwright";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const siteDir = path.resolve(root, process.env.SITE_DIR || "site"); // SITE_DIR=_check tests the built, minified copy
 // Serve site/ over http (fonts are CORS requests, which file:// blocks)
 import http from "node:http";
 import fs from "node:fs";
 const types = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".xml": "application/xml", ".txt": "text/plain", ".webmanifest": "application/manifest+json", ".jpg": "image/jpeg", ".mp4": "video/mp4", ".vtt": "text/vtt" };
 const server = http.createServer((req, res) => {
   const rel = decodeURIComponent(new URL(req.url, "http://x").pathname).replace(/^\/+/, "") || "index.html";
-  const file = path.join(root, "site", rel);
-  if (!file.startsWith(path.join(root, "site")) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end(); }
+  const file = path.join(siteDir, rel);
+  if (!file.startsWith(siteDir) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end(); }
   res.writeHead(200, { "content-type": types[path.extname(file)] || "application/octet-stream" });
   fs.createReadStream(file).pipe(res);
 });
@@ -92,7 +93,7 @@ for (const [w, h, tag] of [[1440, 1000, "desktop"], [390, 844, "phone"]]) {
     await page.click("#lenChips .chip:nth-child(5)");
     ok("demo: battle length shows a message", (await page.textContent("#battleMsg")).includes("30-day study battle"));
     // Empty form ID shows a fallback, never a blank box
-    ok("sign-up box embeds the Tally form, with a button to the form as backup", (await page.$$('#formBox iframe[data-tally-src*="tally.so/embed/"]')).length === 1 && (await page.textContent("#formBox")).includes("Open the sign-up form") && (await page.getAttribute("#formBox a.btn", "href")).startsWith("https://tally.so/r/o9yyAx"));
+    ok("sign-up box embeds the Tally form, with a link to the full-page form as backup", (await page.$$('#formBox iframe[data-tally-src*="tally.so/embed/"]')).length === 1 && (await page.textContent("#formBox")).includes("Prefer a full page?") && (await page.getAttribute("#formBox a.btn", "href")).startsWith("https://tally.so/r/o9yyAx"));
     await page.waitForSelector('#formBox iframe[src*="tally.so/embed/"]', { state: "attached", timeout: 6000 }).catch(() => {});
     ok("sign-up iframe gets its src even when Tally's script can't load", (await page.$$('#formBox iframe[src*="tally.so/embed/"]')).length === 1);
     // The hero's second button opens the working web version
@@ -127,14 +128,14 @@ for (const [w, h, tag] of [[1440, 1000, "desktop"], [390, 844, "phone"]]) {
 
   await page.click("#go");
   ok("app: lock screen opens", await page.isVisible("#lock.on"));
-  await page.clock.fastForward("25:01");
+  await page.clock.runFor("25:01");
   await page.waitForSelector("#resWrap.on");
   ok("app: finished 25-min lock-in shows +25", (await page.textContent("#resBig")).trim() === "+25");
   await page.screenshot({ path: path.join(out, "app-result.png") });
   await page.click("#resDone");
   ok("app: points 0 -> 25", (await page.textContent("#hPts")).trim() === "25");
 
-  await page.click("#go"); await page.clock.fastForward("02:00");
+  await page.click("#go"); await page.clock.runFor("02:00");
   await setVis("hidden"); await page.clock.fastForward("00:05"); await setVis("visible");
   ok("app: a 5-second leave keeps the session going", await page.isVisible("#runWrap"));
   await setVis("hidden"); await page.clock.fastForward("00:20"); await setVis("visible");
@@ -143,10 +144,44 @@ for (const [w, h, tag] of [[1440, 1000, "desktop"], [390, 844, "phone"]]) {
   await page.screenshot({ path: path.join(out, "app-zero.png") });
   await page.click("#resDone");
 
+  // B2: hidden for the whole session, the timer can't bank it in the background
+  await page.click("#go"); await setVis("hidden"); await page.clock.fastForward("26:00");
+  ok("app: a hidden page never finishes a lock-in in the background", await page.isVisible("#runWrap"));
+  await setVis("visible"); await page.waitForSelector("#resWrap.on");
+  ok("app: hidden for the whole session scores zero", (await page.textContent("#resBig")).trim() === "0" && (await page.textContent("#resTxt")).includes("about 26 minutes"), await page.textContent("#resTxt"));
+  await page.click("#resDone");
+
+  // B3: on a computer, another window in front counts as leaving; focus in the page's own player doesn't
+  const setFocus = f => page.evaluate(f => { document.hasFocus = () => f; window.dispatchEvent(new Event(f ? "focus" : "blur")); }, f);
+  await page.click("#go"); await page.clock.runFor("01:00");
+  await page.evaluate(() => window.dispatchEvent(new Event("blur"))); await page.clock.runFor("00:30");
+  ok("app: a click into the music player (page keeps focus) isn't leaving", await page.isVisible("#runWrap"));
+  await setFocus(false); await page.clock.fastForward("00:20"); await setFocus(true);
+  await page.waitForSelector("#resWrap.on");
+  ok("app: another window in front for 20 s scores zero", (await page.textContent("#resBig")).trim() === "0" && (await page.textContent("#resTxt")).includes("left the page"));
+  await page.evaluate(() => { delete document.hasFocus; });
+  await page.click("#resDone");
+
+  // B1: close the page 1 minute in, reopen after the end: zero, not full points
+  await page.click("#go"); await page.clock.runFor("01:00");
+  await setVis("hidden"); await page.goto("about:blank");
+  await page.clock.fastForward("30:00");
+  await page.goto(appUrl); await page.waitForSelector("#resWrap.on");
+  ok("app: closed 1 min in and reopened after the end scores zero", (await page.textContent("#resBig")).trim() === "0" && /closed for about 3[01] minutes/.test(await page.textContent("#resTxt")), await page.textContent("#resTxt"));
+  await page.click("#resDone");
+  ok("app: points unchanged by the three zero sessions", (await page.textContent("#hPts")).trim() === "25");
+
+  // A1: an out-of-range custom length says so and can't start
+  await page.fill("#cust", "500");
+  ok("app: a custom length over 180 shows why and disables Lock in", (await page.textContent("#custErr")).includes("1 to 180") && await page.isDisabled("#go"));
+  await page.fill("#cust", ""); await page.click(".chip[data-m='25']");
+  ok("app: picking a length clears the error", (await page.textContent("#custErr")) === "" && !(await page.isDisabled("#go")));
+
   await page.click(".chip[data-m='90']"); await page.click("#go");
-  await page.clock.fastForward("01:11:00");
-  ok("app: 'Still here?' shows within 70 min of a 90-min session", await page.isVisible("#check.on"));
-  await page.click("#chkYes"); await page.clock.fastForward("20:01");
+  let chkMin = 0;
+  while (chkMin < 71 && !(await page.isVisible("#check.on"))) { await page.clock.runFor(60000); chkMin++; }
+  ok("app: 'Still here?' shows within 70 min of a 90-min session", await page.isVisible("#check.on") && chkMin >= 50, chkMin + " min");
+  await page.click("#chkYes"); await page.clock.runFor((90 - chkMin) * 60000 + 1000);
   await page.waitForSelector("#resWrap.on");
   ok("app: answered check, 90-min session scores +90", (await page.textContent("#resBig")).trim() === "+90");
   await page.click("#resDone");
@@ -159,6 +194,10 @@ for (const [w, h, tag] of [[1440, 1000, "desktop"], [390, 844, "phone"]]) {
   const [dl] = await Promise.all([page.waitForEvent("download"), page.click("#ics")]);
   const ics = fs.readFileSync(await dl.path(), "utf8");
   ok("app: calendar file has 8 events", ics.startsWith("BEGIN:VCALENDAR") && (ics.match(/BEGIN:VEVENT/g) || []).length === 8 && ics.includes("\r\n"));
+  const long = ics.split("\r\n").filter(l => Buffer.byteLength(l) > 75);
+  ok("app: calendar lines are folded at 75 bytes (RFC 5545)", long.length === 0, long[0]);
+  const uids = (ics.match(/^UID:.*$/gm) || []).map(u => u.trim());
+  ok("app: calendar events have one stable ID per deadline and block number", uids.length === 8 && uids.every((u, i) => u.endsWith("-" + (i + 1) + "@outstudy")), uids.slice(0, 2).join(" "));
 
   await page.click("#t-me");
   await page.fill("#myName", "Dan"); await page.click("#chalMake");
@@ -184,7 +223,7 @@ for (const [w, h, tag] of [[1440, 1000, "desktop"], [390, 844, "phone"]]) {
   ok("app: page usable again after the lock screen", await page.evaluate(() => !document.querySelector("main").inert));
   // The plan adapts: a lock-in started from the plan counts towards that deadline
   await page.click("#t-plan");
-  await page.click(".blk .btn"); await page.clock.fastForward("50:01"); await page.waitForSelector("#resWrap.on");
+  await page.click(".blk .btn"); await page.clock.runFor("50:01"); await page.waitForSelector("#resWrap.on");
   ok("app: result shows progress on the deadline", (await page.textContent("#resTxt")).includes("Stats final: 50m of 6h done"));
   await page.click("#resDone");
   ok("app: plan shrinks to 7 lock-ins after one is done", (await page.$$(".blk")).length === 7, String((await page.$$(".blk")).length));
@@ -193,7 +232,7 @@ for (const [w, h, tag] of [[1440, 1000, "desktop"], [390, 844, "phone"]]) {
   ok("app: insights appear after 3 finished lock-ins", (await page.textContent("#ins")).includes("Finish rate") && await page.isVisible("#tip"));
   const [bk] = await Promise.all([page.waitForEvent("download"), page.click("#exp")]);
   const bkPath = await bk.path(), backup = JSON.parse(fs.readFileSync(bkPath, "utf8"));
-  ok("app: backup file holds the sessions", backup.app === "outstudy-web" && backup.data.hist.length === 4 && backup.data.spent.length === 1);
+  ok("app: backup file holds the sessions", backup.app === "outstudy-web" && backup.data.hist.length === 7 && backup.data.spent.length === 1);
   const ptsNow = await page.textContent("#sPts");
   await page.click("#reset"); await page.click("#reset");
   ok("app: clear data empties it", (await page.textContent("#sPts")).trim() === "0");
