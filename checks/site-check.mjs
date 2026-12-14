@@ -185,7 +185,7 @@ for (const [w, h, tag] of [[1440, 1000, "desktop"], [390, 844, "phone"]]) {
   await page.screenshot({ path: path.join(out, "app-plan.png"), fullPage: true });
   const [dl] = await Promise.all([page.waitForEvent("download"), page.click("#ics")]);
   const ics = fs.readFileSync(await dl.path(), "utf8");
-  ok("app: calendar file has 8 events", ics.startsWith("BEGIN:VCALENDAR") && (ics.match(/BEGIN:VEVENT/g) || []).length === 8 && ics.includes("\r\n"));
+  ok("app: calendar file has 8 events, stable IDs, lines folded at 75 octets", ics.startsWith("BEGIN:VCALENDAR") && (ics.match(/BEGIN:VEVENT/g) || []).length === 8 && ics.includes("\r\n") && /UID:\w+-1@outstudy/.test(ics) && ics.split("\r\n").every(l => Buffer.byteLength(l) <= 75));
 
   await page.click("#t-me");
   await page.fill("#myName", "Dan"); await page.click("#chalMake");

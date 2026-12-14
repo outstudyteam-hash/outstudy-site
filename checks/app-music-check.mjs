@@ -147,13 +147,19 @@ await page.setInputFiles("#impFile", evilPath); await page.waitForTimeout(300); 
 ok("backup: restore drops links that aren't real music links", (await state()).music.lib.length === 3 && !(await page.evaluate(() => window.pwned)));
 
 // ---- laptop mode, with the extension simulated over the same messages its bridge sends
-const fromExt = d => page.evaluate(d => window.postMessage(Object.assign({ src: "outstudy-ext", v: "0.1.0" }, d), location.origin), d);
+const extV = JSON.parse(fs.readFileSync(path.join(root, "extension", "manifest.json"), "utf8")).version;
+ok("extension version known to the app matches the manifest", fs.readFileSync(path.join(root, "site", "app.html"), "utf8").includes('const EXT_LATEST = "' + extV + '"'), extV);
+const fromExt = d => page.evaluate(([d, v]) => window.postMessage(Object.assign({ src: "outstudy-ext", v }, d), location.origin), [d, extV]);
 const sent = () => page.evaluate(() => window.__sent || []);
 await page.evaluate(() => { window.__sent = []; addEventListener("message", e => { if (e.data && e.data.src === "outstudy-web") window.__sent.push(e.data); }); });
 await page.click("#t-lock");
 await page.click("#modeSeg [data-mode=laptop]");
 ok("laptop: without the extension, it offers the extension", await page.isVisible("#extGet") && (await page.textContent("#goTxt")).includes("Get the extension"));
+await page.evaluate(() => window.postMessage({ src: "outstudy-ext", type: "hello", v: "0.0.9" }, location.origin)); await page.waitForTimeout(50);
+ok("laptop: an old beta extension is asked to update", await page.isVisible("#extOld"));
+await page.reload({ waitUntil: "networkidle" }); await page.evaluate(() => { window.__sent = []; addEventListener("message", e => { if (e.data && e.data.src === "outstudy-web") window.__sent.push(e.data); }); });
 await fromExt({ type: "hello" }); await page.waitForTimeout(50);
+ok("laptop: the current extension isn't asked to update", !(await page.isVisible("#extOld")));
 ok("laptop: extension detected, rules explain tab switching", !(await page.isVisible("#extGet")) && (await page.textContent("#rules")).includes("Only your distracting sites stop the clock") && (await page.textContent("#goTxt")) === "Lock in for 25 focused min");
 await page.click("#go"); await page.waitForTimeout(50);
 const startMsg = (await sent()).find(m => m.type === "start");
