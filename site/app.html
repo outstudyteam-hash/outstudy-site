@@ -9,7 +9,11 @@
 <meta property="og:description" content="Lock in to study. Leave the page and the session scores zero. Then challenge a friend to beat your week.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="__SITE_URL__/app.html">
+<meta property="og:site_name" content="Outstudy">
 <meta property="og:image" content="__SITE_URL__/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Outstudy: Your phone's been winning. Beat your friends instead.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="__SITE_URL__/app.html">
 <meta name="theme-color" content="#0A0A0D">
@@ -275,12 +279,13 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
 <body>
 <header>
   <div class="bar">
-    <a class="brand" href="./" aria-label="Outstudy home"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="114" fill="#FF3B30"/><path d="M184 250V178a72 72 0 0 1 144 0v72" fill="none" stroke="#fff" stroke-width="46" stroke-linecap="round"/><circle cx="256" cy="318" r="124" fill="#fff"/><path d="M198 348l58-58 58 58" fill="none" stroke="#FF3B30" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/></svg>outstudy <span class="beta">Web beta</span></a>
+    <a class="brand" href="./"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="114" fill="#FF3B30"/><path d="M184 250V178a72 72 0 0 1 144 0v72" fill="none" stroke="#fff" stroke-width="46" stroke-linecap="round"/><circle cx="256" cy="318" r="124" fill="#fff"/><path d="M198 348l58-58 58 58" fill="none" stroke="#FF3B30" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/></svg>outstudy <span class="beta">Web beta</span></a>
     <a class="ea" id="eaTop" href="./?ref=webapp#waitlist" data-goatcounter-click="app-waitlist-top">Early access</a>
   </div>
 </header>
 
 <main>
+  <h1 class="vh">Outstudy Web</h1>
   <section class="card chal" id="chal" hidden aria-labelledby="chalT">
     <p class="k" style="margin:0 0 6px">Study battle challenge</p>
     <h2 id="chalT">A friend challenged you.</h2>
@@ -1779,7 +1784,7 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
     if (lastPts !== null && lastPts !== S.pts) { const b = $("#hPtsBox"); b.classList.remove("flash"); void b.offsetWidth; b.classList.add("flash"); }
     lastPts = S.pts;
     const sk = streak(); $("#hStreak").textContent = sk; $("#hStreakTxt").textContent = sk === 1 ? "day" : "days";
-    $$(".brk button").forEach(b => { const cost = +b.dataset.b * BREAK_RATE; b.disabled = S.pts < cost || !!S.active || !!EXT.sess; b.setAttribute("aria-label", b.dataset.b + " minute break for " + cost + " points" + (S.pts < cost ? ", not enough points yet" : "")); });
+    $$(".brk button").forEach(b => { const cost = +b.dataset.b * BREAK_RATE; b.disabled = S.pts < cost || !!S.active || !!EXT.sess; b.setAttribute("aria-label", b.dataset.b + " min, " + cost + " points" + (S.pts < cost ? ", not enough points yet" : "")); });
     $("#brkTxt").textContent = S.pts < 10 ? "Breaks cost 2 points a minute. Finish a 25-minute lock-in to afford a 10-minute break." : "A break costs 2 points a minute. Your phone is yours until the timer ends, then it's back to work.";
     // battle
     const c = S.chal; $("#battle").hidden = !c;

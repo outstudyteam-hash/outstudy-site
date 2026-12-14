@@ -34,7 +34,7 @@ ok("extension: loads, background worker runs", /^[a-p]{32}$/.test(extId));
 await sleep(800);
 ok("extension: welcome settings page opens on install", ctx.pages().some(p => p.url().includes("options.html?welcome=1")));
 const cfg = await store("cfg");
-ok("extension: default lists saved", cfg && cfg.distract.includes("instagram.com") && cfg.study.includes("tcd.ie") && cfg.counts === "all");
+ok("extension: default lists saved", cfg && cfg.distract.includes("instagram.com") && cfg.study.includes("scholar.google.com") && !cfg.study.includes("tcd.ie") && cfg.counts === "all");
 
 // Outstudy Web finds the extension and switches to laptop mode
 const page = await ctx.newPage(); const errs = [];
