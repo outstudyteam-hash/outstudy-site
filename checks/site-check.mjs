@@ -217,7 +217,9 @@ for (const f of ["privacy.html", "404.html"]) {
   await page.goto(url.replace(/index\.html$/, f));
   const sw = await page.evaluate(() => document.documentElement.scrollWidth);
   ok(`${f}: loads, no horizontal scroll`, errs.length === 0 && sw <= 390, errs.join(" | ") || `scrollWidth ${sw}`);
-  await page.screenshot({ path: path.join(out, f.replace(".html", "") + "-phone.png"), fullPage: true });
+  // The screenshot is a visual record only. CI runners occasionally fail to capture one, so retry once and never fail the build on it.
+  const shotPath = path.join(out, f.replace(".html", "") + "-phone.png");
+  await page.screenshot({ path: shotPath, fullPage: true }).catch(async () => { await page.waitForTimeout(500); await page.screenshot({ path: shotPath, fullPage: true }).catch(e => console.log("note: no screenshot of " + f + " (" + e.message.split("\n")[0] + ")")); });
   await ctx.close();
 }
 await browser.close();
