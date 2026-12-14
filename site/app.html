@@ -23,7 +23,7 @@
 <style>
 @font-face{font-family:"Inter Tight";src:url(fonts/InterTight-latin-var.woff2) format("woff2");font-weight:600 800;font-display:swap}
 @font-face{font-family:Inter;src:url(fonts/Inter-latin-var.woff2) format("woff2");font-weight:400 700;font-display:swap}
-:root{--bg:#0A0A0D;--s1:#121217;--s2:#1A1A21;--line:#26262F;--red:#FF3B30;--red-d:#E0281E;--blue:#3B8BFF;--gold:#F5C451;--green:#34D07F;--txt:#F4F4F6;--mut:#9A9AA6}
+:root{--bg:#0A0A0D;--s1:#121217;--s2:#1A1A21;--line:#26262F;--red:#FF3B30;--red-b:#E0281E;--red-d:#C41E15;--blue:#3B8BFF;--blue-b:#1F6FE5;--blue-d:#1A5FCB;--gold:#F5C451;--green:#34D07F;--txt:#F4F4F6;--mut:#9A9AA6}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--txt);font:400 16px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
@@ -37,7 +37,7 @@ header{position:sticky;top:0;z-index:10;background:rgba(10,10,13,.85);backdrop-f
 .brand svg{width:28px;height:28px;flex:none}
 .beta{font:600 11px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:2px 7px}
 @media(max-width:350px){.beta{display:none}}
-.ea{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;background:var(--red);color:#fff;font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
+.ea{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;background:var(--red-b);color:#fff;font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
 .ea:hover{background:var(--red-d)}
 main{max-width:560px;margin:0 auto;padding:16px 16px 32px}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:4px;margin:0 0 16px}
@@ -67,14 +67,14 @@ input:focus-visible,select:focus-visible{outline:2px solid #fff;outline-offset:1
 .chip.cust{display:flex;align-items:center;gap:6px;padding:0 6px 0 12px;min-height:44px}
 .chip.cust input{width:64px;min-height:40px;padding:0 8px;border-radius:8px}
 .chip.cust.sel{border-color:#fff;box-shadow:inset 0 0 0 1px #fff}
-.big{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;border:0;border-radius:16px;background:var(--red);color:#fff;font:700 21px "Inter Tight",sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(255,59,48,.3);transition:background .15s,transform .15s}
+.big{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;border:0;border-radius:16px;background:var(--red-b);color:#fff;font:700 21px "Inter Tight",sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(255,59,48,.3);transition:background .15s,transform .15s}
 .big:hover{background:var(--red-d)}
 .big:active{transform:scale(.98)}
 .big svg{width:22px;height:22px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid #3A3A45;background:transparent;color:#fff;font-weight:600;font-size:14.5px;cursor:pointer;text-decoration:none;transition:background .15s}
 .btn:hover{background:var(--s2)}
-.btn.red{background:var(--red);border-color:var(--red)}.btn.red:hover{background:var(--red-d)}
-.btn.blue{background:var(--blue);border-color:var(--blue)}.btn.blue:hover{background:#2F7AEB}
+.btn.red{background:var(--red-b);border-color:var(--red-b)}.btn.red:hover{background:var(--red-d)}
+.btn.blue{background:var(--blue-b);border-color:var(--blue-b)}.btn.blue:hover{background:var(--blue-d)}
 .btn.wide{width:100%}
 .btn.sm{min-height:40px;padding:0 12px;font-size:13.5px}
 .rules{list-style:none;margin:12px 0 0;padding:0;font-size:13.5px;color:#C9C9D2}
@@ -140,12 +140,12 @@ input:focus-visible,select:focus-visible{outline:2px solid #fff;outline-offset:1
 .share.on{display:block}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* lock screen */
-.lock{position:fixed;inset:0;z-index:40;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(60% 45% at 50% 42%,rgba(255,59,48,.2),transparent),#08080B}
+.lock{position:fixed;inset:0;z-index:40;display:none;flex-direction:column;align-items:center;justify-content:center;justify-content:safe center;overflow-y:auto;overscroll-behavior:contain;text-align:center;padding:24px;background:radial-gradient(60% 45% at 50% 42%,rgba(255,59,48,.2),transparent),#08080B}
 .lock.on{display:flex;animation:viewIn .3s ease-out}
 .lock.brk{background:radial-gradient(60% 45% at 50% 42%,rgba(59,139,255,.2),transparent),#08080B}
 .lock.brk #arc{stroke:var(--blue)}
 .lock.brk strong{color:var(--blue)}
-.ringw{position:relative;width:min(280px,72vw);aspect-ratio:1}
+.ringw{position:relative;flex:none;width:min(280px,72vw,38vh);aspect-ratio:1}
 .ringw svg{width:100%;height:100%}
 .ringw .t{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .clock{font:800 clamp(48px,14vw,64px) "Inter Tight";letter-spacing:-.04em;font-variant-numeric:tabular-nums}
@@ -191,7 +191,7 @@ input:focus-visible,select:focus-visible{outline:2px solid #fff;outline-offset:1
 .mi .t{flex:1}.mi .t b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mi .t small{display:flex;flex-wrap:wrap;gap:2px 10px;color:var(--mut);font-size:12.5px}
 .mi.on b{color:#8DB8FF}
-.play{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--blue);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.play{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--blue-b);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .play svg{width:18px;height:18px}
 .play:hover{background:#2F7AEB}
 .mx{display:none;flex-wrap:wrap;gap:8px;padding:0 0 12px}
@@ -227,6 +227,8 @@ input:focus-visible,select:focus-visible{outline:2px solid #fff;outline-offset:1
 .dhint:empty{display:none}
 body.docked main,body.docked footer{padding-bottom:calc(var(--dockh,0px) + 16px)}
 body.docked .lock{padding-bottom:calc(var(--dockh,0px) + 24px)}
+/* during a lock-in the player shrinks to its 44px bar, so the timer and "Quit early" always fit */
+body.locking .demb,body.locking .dhint{height:0;margin:0;overflow:hidden}
 body.docked .toast{bottom:calc(var(--dockh,0px) + 16px)}
 /* weekly recap */
 .rnav{display:flex;align-items:center;gap:8px;margin:0 0 12px}
@@ -764,7 +766,7 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
     $("#lSubj").textContent = brk ? "Paid with " + a.cost + " points" : a.subj ? "Studying: " + a.subj : "";
     $("#lStat").textContent = brk ? "Go on, use your phone. We'll chime when it's time to lock in again." : "Stay on this page. Leaving for more than 15 seconds scores zero.";
     $("#quit").textContent = brk ? "End break now" : "Quit early (scores 0)";
-    document.body.style.overflow = "hidden"; setInert(true);
+    document.body.style.overflow = "hidden"; document.body.classList.toggle("locking", !brk); setInert(true);
     $("#quit").focus();
   };
   const runLock = () => { openLock(); getWake(); draw(); clearInterval(tick); tick = setInterval(draw, 250); };
@@ -787,7 +789,7 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
     return false;
   };
   const closeLock = () => {
-    $("#lock").classList.remove("on"); document.body.style.overflow = ""; setInert(false); document.title = BASE_TITLE;
+    $("#lock").classList.remove("on"); document.body.style.overflow = ""; document.body.classList.remove("locking"); setInert(false); document.title = BASE_TITLE;
   };
   let lastLive = -1;
   const draw = () => {
@@ -1217,7 +1219,7 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
   const SP_IFRAME = "https://open.spotify.com/embed/iframe-api/v1", YT_IFRAME = "https://www.youtube.com/iframe_api";
   const STARTERS = [
     { url: "https://open.spotify.com/playlist/37i9dQZF1DWZeKCadgRdKQ", name: "Deep Focus", tag: "Deep focus", by: "Spotify playlist" },
-    { url: "https://www.youtube.com/watch?v=jfKfPfyJRdk", name: "Lofi Girl radio", tag: "Light focus", by: "YouTube live stream" }
+    { url: "https://open.spotify.com/playlist/37i9dQZF1DWWQRwui0ExPn", name: "lofi beats", tag: "Light focus", by: "Spotify playlist" }
   ];
   const P = { item: null, ctrl: null, playing: false, since: 0, key: "", title: "", sub: "", preview: false, err: "" };
   const loadScript = src => new Promise((res, rej) => { const s = el("script"); s.src = src; s.async = true; s.onload = res; s.onerror = () => rej(new Error("load")); document.head.appendChild(s); });

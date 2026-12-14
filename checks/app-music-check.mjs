@@ -126,6 +126,16 @@ ok("recap: tap targets >= 40px", smallR.length === 0, smallR.join(", "));
 const sw = await page.evaluate(() => document.documentElement.scrollWidth);
 ok("recap: no horizontal scroll", sw <= 390, "scrollWidth " + sw);
 
+// ---- a 375x667 phone with the player open: the lock screen fits and "Quit early" can be tapped
+await page.setViewportSize({ width: 375, height: 667 });
+await page.click("#t-lock"); await page.click("#go"); await page.clock.runFor(500);
+const fit = await page.evaluate(() => { const q = document.querySelector("#quit").getBoundingClientRect(), r = document.querySelector(".ringw").getBoundingClientRect(), hit = document.elementFromPoint(q.x + q.width / 2, q.y + q.height / 2);
+  return { ringTop: Math.round(r.top), quit: !!(hit && hit.closest("#quit")), dock: document.querySelector("#dock").offsetHeight }; });
+ok("small phone: timer ring on screen, 'Quit early' tappable, player collapsed to its bar", fit.ringTop >= 0 && fit.quit && fit.dock <= 64, JSON.stringify(fit));
+await page.screenshot({ path: path.join(out, "app-music-lock-small.png") });
+await page.click("#quit"); await page.click("#resDone");
+await page.setViewportSize({ width: 390, height: 844 });
+
 // ---- backups carry the library and the recap data; a tampered backup can't inject a player URL
 await page.click("#t-me");
 const [bk] = await Promise.all([page.waitForEvent("download"), page.click("#exp")]);
