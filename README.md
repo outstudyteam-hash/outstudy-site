@@ -35,7 +35,9 @@ Deploying somewhere else? Run `npm run set-url -- https://your.address` and uplo
 `sticky-waitlist`, `demo-tab-{home|battles|ranks|plan|coach}`, `demo-length-{25|50|90}`, `demo-lockin-start`, `demo-lockin-complete`,
 `demo-lockin-ended-early`, `demo-unlock-{app}`, `demo-leaderboard-{friends|college|world}`, `demo-task-tick`, `demo-challenge-friend`,
 `demo-random-rival`, `demo-battle-length`, `demo-coach-add-plan`, `scroll-50`, `scroll-90`, and the funnel events (once per visit):
-`demo-engaged` (first tap in the demo), `waitlist-view` (the sign-up form came into view), `waitlist-email-click` (fallback email button).
+`demo-engaged` (first tap in the demo), `waitlist-view` (the sign-up form came into view), `waitlist-signup` (the embedded form was submitted), `waitlist-open-form` (opened the form in a new tab; those sign-ups show only in Tally), `waitlist-email-click` (fallback email button).
+
+**Sign-up rate** = Tally submissions ÷ GoatCounter unique visitors for the same dates (Tally is the true count; `waitlist-signup` lets you see it next to visits in GoatCounter).
 `?utm_source=` (or `?ref=`) goes to the Tally form as hidden field `source`.
 
 **Results tracker:** the "Outstudy demand test results" Claude Sheet (funnel, sign-ups by source, survey answers). Type the counts in; the rates work themselves out.

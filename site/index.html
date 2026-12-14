@@ -690,6 +690,12 @@ footer a,.priv a{display:inline-flex;align-items:center;min-height:40px;color:#D
     const fo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { trackOnce("waitlist-view"); fo.disconnect(); } }), { threshold: 0.5 });
     fo.observe($("#formBox"));
   }
+  /* completed sign-up in the embedded Tally form (Tally posts "Tally.FormSubmitted" to the page), so visitors -> sign-ups can be read in GoatCounter */
+  addEventListener("message", e => {
+    if (e.origin !== "https://tally.so") return;
+    let d = e.data; if (typeof d === "string") { try { d = JSON.parse(d); } catch (err) { return; } }
+    if (d && d.event === "Tally.FormSubmitted") trackOnce("waitlist-signup");
+  });
 
   /* scroll depth: once per visit */
   const seen = {};
