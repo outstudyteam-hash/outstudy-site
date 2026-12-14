@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Outstudy Web (beta) – lock in for real</title>
-<meta name="description" content="A working Outstudy study timer in your browser. Lock in, and leaving the page for more than 15 seconds scores the session zero. Plan your deadlines into lock-ins, spend points on breaks and challenge a friend.">
+<meta name="description" content="A working Outstudy study timer in your browser. Lock in on your phone, or across your laptop's tabs with the free extension. Plan your deadlines into lock-ins, play your study playlists, see your weekly music recap and challenge a friend.">
 <meta property="og:title" content="Outstudy Web (beta) – lock in for real">
 <meta property="og:description" content="Lock in to study. Leave the page and the session scores zero. Then challenge a friend to beat your week.">
 <meta property="og:type" content="website">
@@ -40,7 +40,7 @@ header{position:sticky;top:0;z-index:10;background:rgba(10,10,13,.85);backdrop-f
 .ea{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;background:var(--red);color:#fff;font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
 .ea:hover{background:var(--red-d)}
 main{max-width:560px;margin:0 auto;padding:16px 16px 32px}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:4px;margin:0 0 16px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:4px;margin:0 0 16px}
 .tabs button{border:0;background:none;border-radius:10px;min-height:44px;font-weight:600;font-size:15px;color:var(--mut);cursor:pointer;transition:background .2s,color .2s}
 .tabs button:hover{color:#fff}
 .tabs button[aria-selected=true]{background:var(--s2);color:#fff;box-shadow:inset 0 -2px 0 var(--red)}
@@ -164,6 +164,106 @@ input:focus-visible,select:focus-visible{outline:2px solid #fff;outline-offset:1
 .resWrap p{color:#D6D6DD;margin:0 0 18px}
 .resWrap .row{width:100%}
 .resWrap .btn{white-space:nowrap;padding:0 12px}
+/* study mode: phone or laptop */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 12px}
+.seg button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;border:1px solid var(--line);background:var(--s2);border-radius:12px;padding:8px 12px;min-height:56px;cursor:pointer;color:#D6D6DD}
+.seg button b{font-weight:700;font-size:14.5px;color:#fff}
+.seg button small{font-size:12px;color:var(--mut)}
+.seg button[aria-checked=true]{border-color:#fff;box-shadow:inset 0 0 0 1px #fff;background:#202029}
+.extget{border:1px solid rgba(59,139,255,.45);background:rgba(59,139,255,.08);border-radius:12px;padding:12px;margin:0 0 12px;font-size:13.5px}
+.extget p{margin:0 0 10px}
+.lap{border-color:rgba(255,59,48,.5);background:linear-gradient(180deg,rgba(255,59,48,.1),var(--s1) 70%)}
+.lap .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lap .clk{display:flex;align-items:baseline;gap:8px;margin:4px 0 8px}
+.lap .clk b{font:800 40px/1 "Inter Tight";letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.lap .pbar{height:8px}.lap .pbar i{background:var(--red);transition:width .5s}
+.lap p{margin:8px 0 10px;font-size:13.5px;color:#D6D6DD}
+.tag.n{background:var(--s2);color:#D6D6DD}
+.tag.b{background:rgba(59,139,255,.15);color:#8DB8FF}
+/* music */
+.sub{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:4px;margin:0 0 12px}
+.sub button{border:0;background:none;border-radius:9px;min-height:40px;font-weight:600;font-size:14px;color:var(--mut);cursor:pointer}
+.sub button[aria-pressed=true]{background:var(--s2);color:#fff;box-shadow:inset 0 -2px 0 var(--blue)}
+.pv{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:#D6D6DD}
+.pv::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pc,#888);flex:none}
+.mi{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.mi:first-child{border-top:0}
+.mi .t{flex:1}.mi .t b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mi .t small{display:flex;flex-wrap:wrap;gap:2px 10px;color:var(--mut);font-size:12.5px}
+.mi.on b{color:#8DB8FF}
+.play{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--blue);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.play svg{width:18px;height:18px}
+.play:hover{background:#2F7AEB}
+.mx{display:none;flex-wrap:wrap;gap:8px;padding:0 0 12px}
+.mx.on{display:flex}
+.mx>div{flex:1 1 140px}
+.mx .row{flex-basis:100%}
+.filt{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.filt .chip{min-height:40px;padding:0 12px;font-size:13px}
+.starter{display:grid;gap:8px;margin-top:10px}
+.starter button{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;border:1px solid var(--line);background:var(--s2);border-radius:12px;padding:6px 12px;cursor:pointer;text-align:left}
+.starter button:hover{border-color:var(--blue)}
+.starter b{display:block;font-weight:600;font-size:14px}
+.tog{display:flex;align-items:flex-start;gap:10px;padding:8px 0;font-size:14px;cursor:pointer}
+.tog input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--blue);flex:none}
+.err{color:#FF7A72;font-size:13.5px;margin:8px 0 0;min-height:0}
+.err:empty{display:none}
+/* player dock: one player for the whole app, visible over the lock screen */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:45;background:rgba(18,18,23,.97);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.dock .in{max-width:560px;margin:0 auto}
+.dbar{display:flex;align-items:center;gap:6px;min-height:44px}
+.dbar .t{flex:1;line-height:1.25}
+.dbar .t b{display:block;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dbar .t small{display:block;font-size:12px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.db{flex:none;width:44px;height:44px;border-radius:12px;border:0;background:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.db:hover{background:var(--s2)}
+.db svg{width:20px;height:20px}
+.db:disabled{opacity:.35;cursor:not-allowed}
+.demb{margin-top:6px;border-radius:12px;overflow:hidden;background:#000}
+.demb iframe{display:block;width:100%;border:0}
+.demb[data-prov=youtube]{display:flex;justify-content:center;background:#000}
+.demb[data-prov=youtube] iframe{width:min(100%,356px);height:200px}
+.dhint{margin:6px 0 0;font-size:12px;color:var(--gold)}
+.dhint:empty{display:none}
+body.docked main,body.docked footer{padding-bottom:calc(var(--dockh,0px) + 16px)}
+body.docked .lock{padding-bottom:calc(var(--dockh,0px) + 24px)}
+body.docked .toast{bottom:calc(var(--dockh,0px) + 16px)}
+/* weekly recap */
+.rnav{display:flex;align-items:center;gap:8px;margin:0 0 12px}
+.rnav>div{flex:1;text-align:center}
+.rnav b{display:block;font:700 17px "Inter Tight";letter-spacing:-.01em}
+.rnav small{color:var(--mut);font-size:12.5px}
+.rhero{text-align:center;padding:22px 16px;border-color:rgba(59,139,255,.45);background:radial-gradient(80% 90% at 50% 0%,rgba(59,139,255,.18),var(--s1) 70%)}
+.rhero .big2{display:block;font:800 56px/1 "Inter Tight";letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin:6px 0 8px}
+.rhero p{margin:10px auto 0;max-width:36ch;color:#D6D6DD;font-size:14.5px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:#D6D6DD;margin:2px 0 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px}
+.gb2{position:relative;display:grid;grid-auto-columns:1fr;grid-auto-flow:column;gap:4px;align-items:end;height:150px;margin:12px 0 0;border-bottom:1px solid var(--line)}
+.gb2 .g{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:2px;height:100%;border-radius:8px;outline-offset:2px;cursor:default}
+.gb2 .g:hover,.gb2 .g:focus-visible{background:rgba(255,255,255,.04)}
+.gb2 .g i{display:block;width:min(40%,20px);border-radius:4px 4px 0 0;min-height:0;transition:height .5s}
+.gb2 .g i.z{height:2px!important;background:var(--line)!important;border-radius:1px}
+.gx{display:grid;grid-auto-columns:1fr;grid-auto-flow:column;gap:4px;font-size:11px;color:var(--mut);text-align:center;margin-top:5px}
+.gx .now{color:#fff;font-weight:600}
+.tt{position:absolute;z-index:5;pointer-events:none;background:#fff;color:#0A0A0D;border-radius:10px;padding:7px 10px;font-size:12.5px;line-height:1.4;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.4);transform:translate(-50%,-100%);margin-top:-8px}
+.tt b{font-weight:700}
+.tt i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+.rank{list-style:none;margin:6px 0 0;padding:0;counter-reset:r}
+.rank li{counter-increment:r;display:grid;grid-template-columns:22px 1fr auto;gap:4px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.rank li:first-child{border-top:0}
+.rank li.empty{display:block;color:var(--mut);font-size:13.5px}.rank li.empty::before{content:none}
+.rank li::before{content:counter(r);font:800 15px "Inter Tight";color:var(--mut);grid-row:span 2}
+.rank .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.rank .nm small{display:block;font-weight:400;color:var(--mut);font-size:12px;overflow:hidden;text-overflow:ellipsis}
+.rank .v{font-variant-numeric:tabular-nums;color:#D6D6DD;font-weight:600}
+.rank .hb{grid-column:2/4;height:6px;border-radius:0 4px 4px 0;background:var(--s2);overflow:hidden}
+.rank .hb i{display:block;height:100%;background:var(--blue);border-radius:0 4px 4px 0}
+.cmp{display:grid;gap:12px;margin:10px 0 0}
+.cmp .l{display:flex;justify-content:space-between;font-size:14px;margin:0 0 5px}
+.cmp .l b{font-variant-numeric:tabular-nums}
+.cmp .hb{height:10px;border-radius:0 5px 5px 0;background:var(--s2);overflow:hidden}
+.cmp .hb i{display:block;height:100%;border-radius:0 5px 5px 0}
 footer{max-width:560px;margin:0 auto;padding:8px 16px 40px;color:var(--mut);font-size:13px;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
 footer a{display:inline-flex;align-items:center;min-height:40px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -186,9 +286,18 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
     <p class="note">Their score is what they had when they sent the link. In the web beta, scores are kept on each person's own device, so it's an honour system.</p>
   </section>
 
+  <section class="card lap" id="lap" hidden aria-labelledby="lapT">
+    <div class="top"><span class="k" id="lapT">Laptop lock-in<span id="lapSubj"></span></span><span class="tag" id="lapSt">Counting</span></div>
+    <div class="clk"><b id="lapClk">00:00</b><span class="k" id="lapOf">of 25:00 focused</span></div>
+    <div class="pbar"><i id="lapBar" style="width:0"></i></div>
+    <p id="lapTxt">Switch tabs freely. Only your distracting sites stop the clock.</p>
+    <div class="row"><button class="btn blue" id="lapPause">Pause</button><button class="btn" id="lapEnd">End early (scores 0)</button></div>
+  </section>
+
   <div class="tabs" role="tablist" aria-label="Outstudy Web">
     <button role="tab" id="t-lock" aria-controls="v-lock" aria-selected="true">Lock in</button>
     <button role="tab" id="t-plan" aria-controls="v-plan" aria-selected="false" tabindex="-1">Plan</button>
+    <button role="tab" id="t-music" aria-controls="v-music" aria-selected="false" tabindex="-1">Music</button>
     <button role="tab" id="t-me" aria-controls="v-me" aria-selected="false" tabindex="-1">You</button>
   </div>
 
@@ -219,13 +328,16 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
         <button class="chip" data-m="90" aria-pressed="false">90 min</button>
         <label class="chip cust" id="custWrap">Other <input type="number" id="cust" min="1" max="180" inputmode="numeric" aria-label="Custom length in minutes" placeholder="min"></label>
       </div>
+      <div class="seg" id="modeSeg" role="radiogroup" aria-label="Where are you studying?">
+        <button role="radio" data-mode="phone" aria-checked="true"><b>Phone</b><small>Stay on this page</small></button>
+        <button role="radio" data-mode="laptop" aria-checked="false"><b>Laptop</b><small>Switch tabs freely</small></button>
+      </div>
+      <div class="extget" id="extGet" hidden>
+        <p><b>Laptop mode needs the free Outstudy extension</b> for Chrome, Edge or Brave. It counts your study across every tab, so opening slides or a paper never costs you the session. Only your distracting sites stop the clock.</p>
+        <a class="btn blue" href="extension.html?ref=app" id="extLink" data-goatcounter-click="app-ext-get">Get the extension</a>
+      </div>
       <button class="big" id="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8 11V8a4 4 0 0 1 8 0v3"/><rect x="5" y="11" width="14" height="10" rx="3" fill="currentColor" stroke="none"/></svg><span id="goTxt">Lock in for 25 min</span></button>
-      <ul class="rules">
-        <li>Leave this page for more than 15 seconds and the session scores zero. So does quitting early.</li>
-        <li>Finish and every minute is a point. Name it after a deadline and it counts towards your plan.</li>
-        <li>Best on your phone: open this page, put it face down, study. The screen stays on.</li>
-        <li>Sessions of an hour or more ask "Still here?" once an hour. Tap within 2 minutes.</li>
-      </ul>
+      <ul class="rules" id="rules"></ul>
     </div>
 
     <div class="card">
@@ -237,7 +349,7 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
         <button data-b="15">15 min<small>30 pts</small></button>
       </div>
     </div>
-    <p class="note">This is a working web version of Outstudy. The real app will block your other apps; a web page can't, so here leaving the page is what counts as giving up.</p>
+    <p class="note" id="lockNote">This is a working web version of Outstudy. The real app will block your other apps; a web page can't, so here leaving the page is what counts as giving up.</p>
   </section>
 
   <!-- PLAN -->
@@ -270,6 +382,103 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
       <div id="planOut"></div>
       <button class="btn wide" id="ics" style="margin-top:8px">Add these lock-ins to my calendar (.ics)</button>
       <p class="note">How the plan works: 50-minute lock-ins with 10-minute breaks, earliest deadline first, spread as evenly as possible, finishing the day before each deadline. Lock-ins named after a deadline count towards it, so the plan shrinks as you study and grows if you fall behind. Simple rules, not AI, so you can see why every block is where it is.</p>
+    </div>
+  </section>
+
+  <!-- MUSIC -->
+  <section class="view" id="v-music" role="tabpanel" aria-labelledby="t-music" hidden>
+    <div class="sub" role="group" aria-label="Music">
+      <button id="mvLib" aria-pressed="true">Playlists</button>
+      <button id="mvRecap" aria-pressed="false">Weekly recap</button>
+    </div>
+
+    <div id="mLib">
+      <div class="card" id="mLibCard" hidden>
+        <p class="ct">Your study playlists</p>
+        <div class="filt" id="mFilt" role="group" aria-label="Show playlists for"></div>
+        <div id="mList"></div>
+      </div>
+
+      <div class="card">
+        <p class="ct" style="margin-bottom:10px">Add a study playlist</p>
+        <form id="mAdd" novalidate>
+          <label class="lbl" for="mUrl">Paste a Spotify, Apple Music or YouTube link</label>
+          <input type="text" id="mUrl" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://open.spotify.com/playlist/…">
+          <div class="row" style="margin-top:10px">
+            <div><label class="lbl" for="mName">Name</label><input type="text" id="mName" maxlength="40" placeholder="e.g. Deep focus"></div>
+            <div><label class="lbl" for="mTag">Use it for</label><select id="mTag"></select></div>
+          </div>
+          <p class="err" id="mErr" role="alert"></p>
+          <button class="btn red wide" style="margin-top:12px" type="submit">Add playlist</button>
+        </form>
+        <div id="mStarter">
+          <p class="k" style="margin:14px 0 0">Or start with one of these:</p>
+          <div class="starter" id="mStarters"></div>
+        </div>
+        <p class="note">Spotify plays full tracks if you're signed in to Spotify in this browser, otherwise 30-second previews. Apple Music needs you signed in to Apple Music. Music plays in the player at the bottom and keeps going while you switch tabs here and while you're locked in.</p>
+      </div>
+
+      <div class="card" id="spBox" hidden></div>
+
+      <div class="card">
+        <p class="ct" style="margin-bottom:6px">Your lock-in soundtrack</p>
+        <label class="lbl" for="mAuto">Play when I lock in</label>
+        <select id="mAuto"></select>
+        <label class="tog"><input type="checkbox" id="mStop"><span>Pause the music when a lock-in ends, so your break is a real break</span></label>
+        <label class="tog"><input type="checkbox" id="mRec"><span>Count what I play for my weekly recap (saved only on this device)</span></label>
+      </div>
+    </div>
+
+    <div id="mRecap" hidden>
+      <div class="rnav">
+        <button class="btn sm" id="rPrev" aria-label="Previous week">‹</button>
+        <div><b id="rWeek">This week</b><small id="rRange"></small></div>
+        <button class="btn sm" id="rNext" aria-label="Next week">›</button>
+      </div>
+      <div class="card rhero">
+        <small class="k">Music while you studied with Outstudy</small>
+        <span class="big2" id="rTotal">0m</span>
+        <span class="tag n" id="rDelta"></span>
+        <p id="rLine"></p>
+      </div>
+      <div id="rBody">
+        <div class="tiles">
+          <div><small>During lock-ins</small><b id="rDuring">–</b></div>
+          <div><small>Top day</small><b id="rTopDay">–</b></div>
+          <div><small>Playlists played</small><b id="rPls">0</b></div>
+          <div><small>Peak hour</small><b id="rPeak">–</b></div>
+        </div>
+        <div class="card">
+          <p class="ct">Music and study, day by day</p>
+          <div class="legend"><span><i style="background:var(--blue)"></i>Music</span><span><i style="background:var(--red)"></i>Locked in</span></div>
+          <div class="gb2" id="rDays" role="group" aria-label="Minutes of music and of locked-in study each day this week"></div>
+          <div class="gx" id="rDaysX" aria-hidden="true"></div>
+        </div>
+        <div class="card">
+          <p class="ct">Does music help you focus?</p>
+          <p class="k" style="margin:0" id="rFocusK">Lock-ins you finished, last 4 weeks</p>
+          <div class="cmp" id="rFocus"></div>
+          <p class="tip" id="rFocusTip" hidden></p>
+        </div>
+        <div class="card">
+          <p class="ct">Top playlists</p>
+          <ol class="rank" id="rPl"></ol>
+        </div>
+        <div class="card" id="rSongsCard">
+          <p class="ct">Top songs</p>
+          <ol class="rank" id="rSongs"></ol>
+          <p class="ct" style="margin-top:14px">Top artists</p>
+          <ol class="rank" id="rArtists"></ol>
+        </div>
+        <div class="card">
+          <p class="ct">The last 6 weeks</p>
+          <div class="legend"><span><i style="background:var(--blue)"></i>Music</span><span><i style="background:var(--red)"></i>Locked in</span></div>
+          <div class="gb2" id="rWeeks" role="group" aria-label="Minutes of music and of locked-in study each of the last 6 weeks"></div>
+          <div class="gx" id="rWeeksX" aria-hidden="true"></div>
+        </div>
+        <button class="btn blue wide" id="rShare">Share my week in music</button>
+      </div>
+      <p class="note" id="rNote">The recap refreshes every Monday. It counts music played in Outstudy's player, saved only on this device. Apple Music isn't counted: its player doesn't tell other sites what's playing.</p>
     </div>
   </section>
 
@@ -347,11 +556,26 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
   </div>
 </div>
 
+<aside class="dock" id="dock" hidden aria-label="Music player">
+  <div class="in">
+    <div class="dbar">
+      <span class="pv" id="dProv" aria-hidden="true"></span>
+      <div class="t"><b id="dTitle">Music</b><small id="dSub"></small></div>
+      <button class="db" id="dPlay" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="dPlayIcon" d="M8 5v14l11-7z"/></svg></button>
+      <button class="db" id="dNext" aria-label="Next playlist"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 18l8.5-6L6 6v12zm10-12v12h2V6h-2z"/></svg></button>
+      <button class="db" id="dClose" aria-label="Close the player"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="demb" id="dEmbed"></div>
+    <p class="dhint" id="dHint"></p>
+  </div>
+</aside>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 {
   const GOATCOUNTER_CODE = "outstudyteam";
+  const SPOTIFY_CLIENT_ID = "";  // From your app at developer.spotify.com (see README). Empty: the "Connect Spotify" option stays hidden.
   const AWAY_LIMIT = 15000;     // ms away from the page before a lock-in scores zero
   const CHECK_WINDOW = 120000;  // ms to answer "Still here?"
   const BREAK_RATE = 2;         // points per break minute
@@ -380,20 +604,70 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
   let toastT;
   const toast = msg => { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 3400); };
 
+  /* ---------- music links: only these three services, and every stored link is re-checked on load ---------- */
+  const PROV = { spotify: { n: "Spotify", c: "#1ED760" }, apple: { n: "Apple Music", c: "#FA2D48" }, youtube: { n: "YouTube", c: "#FF4E45" } };
+  const TAGS = ["Deep focus", "Light focus", "Revision", "Breaks"];
+  const parseLink = raw => {
+    const s = String(raw || "").trim(); let m;
+    if ((m = s.match(/^spotify:(playlist|album|track|artist|show|episode):([A-Za-z0-9]{22})$/))) return { prov: "spotify", kind: m[1], ref: m[2], list: "", url: "https://open.spotify.com/" + m[1] + "/" + m[2] };
+    let u; try { u = new URL(/^[a-z]+:\/\//i.test(s) ? s : "https://" + s); } catch (e) { return null; }
+    if (!/^https?:$/.test(u.protocol)) return null;
+    const h = u.hostname.toLowerCase().replace(/^www\./, "");
+    if (h === "open.spotify.com" || h === "play.spotify.com") {
+      m = u.pathname.match(/^\/(?:intl-[a-z]{2}(?:-[a-z]{2})?\/)?(?:embed\/)?(playlist|album|track|artist|show|episode)\/([A-Za-z0-9]{22})\/?$/);
+      return m ? { prov: "spotify", kind: m[1], ref: m[2], list: "", url: "https://open.spotify.com/" + m[1] + "/" + m[2] } : null;
+    }
+    if (h === "music.apple.com" || h === "embed.music.apple.com") {
+      m = u.pathname.match(/^\/([a-z]{2})\/(playlist|album|song|station)\/(?:([\w%.-]{1,120})\/)?((?:pl|ra)\.[\w-]{1,80}|\d{1,15})\/?$/i);
+      if (!m) return null;
+      const i = u.searchParams.get("i"), q = i && /^\d{1,15}$/.test(i) ? "?i=" + i : "";
+      return { prov: "apple", kind: m[2].toLowerCase(), ref: m[4] + q, list: "", url: "https://music.apple.com/" + m[1].toLowerCase() + "/" + m[2].toLowerCase() + "/" + (m[3] ? m[3] + "/" : "") + m[4] + q };
+    }
+    if (["youtube.com", "m.youtube.com", "music.youtube.com", "youtu.be", "youtube-nocookie.com"].includes(h)) {
+      let v = h === "youtu.be" ? u.pathname.slice(1) : u.searchParams.get("v");
+      const lm = u.pathname.match(/^\/(?:live|shorts|embed)\/([\w-]{11})/); if (lm) v = lm[1];
+      const list = u.searchParams.get("list"), okV = !!v && /^[\w-]{11}$/.test(v), okL = !!list && /^[\w-]{10,64}$/.test(list);
+      if (!okV && !okL) return null;
+      return { prov: "youtube", kind: okL ? "playlist" : "video", ref: okV ? v : "", list: okL ? list : "", url: "https://www.youtube.com/" + (okV ? "watch?v=" + v + (okL ? "&list=" + list : "") : "playlist?list=" + list) };
+    }
+    return null;
+  };
+  const fixMusic = o => {
+    o = o && typeof o === "object" ? o : {};
+    const lib = (Array.isArray(o.lib) ? o.lib : []).slice(0, 60).map(x => {
+      const p = x && parseLink(x.url); if (!p) return null;
+      return Object.assign(p, { id: clean(x.id, 24) || rid(), name: clean(x.name, 40) || PROV[p.prov].n + " playlist", tag: TAGS.includes(x.tag) ? x.tag : TAGS[0], added: +x.added || 0 });
+    }).filter(Boolean);
+    return { lib, auto: lib.some(x => x.id === o.auto) ? o.auto : "", stop: o.stop === undefined ? true : !!o.stop, rec: o.rec === undefined ? true : !!o.rec,
+      out: o.out === "connect" ? "connect" : "embed", last: clean(o.last, 24), spAfter: Math.max(0, +o.spAfter || 0) };
+  };
+  const fixMeta = o => {
+    const out = {}; if (!o || typeof o !== "object") return out;
+    Object.keys(o).slice(-3000).forEach(k => { const v = o[k]; if (v && typeof v === "object") out[clean(k, 90)] = { n: clean(v.n, 120), a: clean(v.a, 120), f: v.f ? 1 : 0 }; });
+    return out;
+  };
+
   /* ---------- state: saved on this device only, validated on load and on restore ---------- */
-  const blank = () => ({ pts: 0, hist: [], spent: [], dl: [], set: { max: 3, start: "16:00", goal: 120 }, name: "", chal: null, active: null });
+  const blank = () => ({ pts: 0, hist: [], spent: [], dl: [], set: { max: 3, start: "16:00", goal: 120 }, name: "", chal: null, active: null, mode: "", music: fixMusic({}), ml: [], mt: {} });
   const sanitize = o => {
     o = o && typeof o === "object" ? o : {};
     const st = o.set || {}, int = (v, lo, hi, d) => { v = Math.round(+v); return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; };
     return {
       pts: int(o.pts, 0, 1e7, 0),
-      hist: (Array.isArray(o.hist) ? o.hist : []).filter(h => h && +h.t > 0).slice(0, 500).map(h => ({ t: +h.t, m: int(h.m, 0, 600, 0), got: int(h.got, 0, 600, 0), s: clean(h.s, 40), ok: !!h.ok, why: clean(h.why, 120) })),
+      hist: (Array.isArray(o.hist) ? o.hist : []).filter(h => h && +h.t > 0).slice(0, 500).map(h => ({ id: clean(h.id, 24), t: +h.t, e: +h.e > +h.t ? +h.e : 0, m: int(h.m, 0, 600, 0), got: int(h.got, 0, 600, 0), s: clean(h.s, 40), ok: !!h.ok, why: clean(h.why, 120),
+        src: h.src === "ext" ? "ext" : "", st: int(h.st, 0, 600, 0), ot: int(h.ot, 0, 600, 0), dm: int(h.dm, 0, 1440, 0) })),
       spent: (Array.isArray(o.spent) ? o.spent : []).filter(x => x && +x.t > 0).slice(0, 500).map(x => ({ t: +x.t, m: int(x.m, 0, 600, 0), cost: int(x.cost, 0, 1e5, 0) })),
       dl: (Array.isArray(o.dl) ? o.dl : []).filter(d => d && /^\d{4}-\d{2}-\d{2}$/.test(d.d)).slice(0, 50).map(d => ({ id: clean(d.id, 24) || rid(), n: clean(d.n, 40) || "Deadline", d: d.d, h: int(d.h, 1, 200, 1), added: +d.added || 0 })),
       set: { max: int(st.max, 1, 6, 3), start: /^\d{2}:\d{2}$/.test(st.start) ? st.start : "16:00", goal: int(st.goal, 15, 720, 120) },
       name: clean(o.name, 20),
       chal: o.chal && +o.chal.at ? { n: clean(o.chal.n, 20) || "A friend", m: int(o.chal.m, 0, 10080, 0), at: +o.chal.at } : null,
-      active: o.active && +o.active.end && +o.active.start ? Object.assign({ type: "lock" }, o.active) : null
+      active: o.active && +o.active.end && +o.active.start ? Object.assign({ type: "lock" }, o.active) : null,
+      mode: o.mode === "laptop" || o.mode === "phone" ? o.mode : "",
+      music: fixMusic(o.music),
+      // listening log: when (t), how long (d, ms), which playlist (p), which track (k), which player (v); kept 16 weeks
+      ml: (Array.isArray(o.ml) ? o.ml : []).filter(x => x && +x.t > now() - 16 * 7 * 864e5 && +x.d > 0).slice(-8000)
+        .map(x => ({ t: +x.t, d: int(x.d, 0, 864e5, 0), p: clean(x.p, 90), k: clean(x.k, 90), v: ["spotify", "youtube", "spa"].includes(x.v) ? x.v : "" })),
+      mt: fixMeta(o.mt)
     };
   };
   let S;
@@ -444,11 +718,11 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
     len = m;
     $$(".chips button.chip").forEach(c => c.setAttribute("aria-pressed", c === btn));
     $("#custWrap").classList.toggle("sel", btn === $("#custWrap"));
-    $("#goTxt").textContent = "Lock in for " + m + " min";
+    renderMode();
   };
   $$(".chips button.chip").forEach(c => c.addEventListener("click", () => { setLen(+c.dataset.m, c); $("#cust").value = ""; }));
   $("#cust").addEventListener("input", e => { const v = Math.round(+e.target.value); if (v >= 1 && v <= 180) setLen(v, $("#custWrap")); });
-  $("#subj").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); start(len, e.target.value); } });
+  $("#subj").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); begin(len, e.target.value); } });
 
   /* ---------- the lock screen: lock-ins and breaks ---------- */
   let tick = null, wake = null, awayAt = 0, resMode = "", last = { len: 25, subj: "" };
@@ -530,7 +804,7 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
   const finish = (ok, why) => {
     const a = S.active; if (!a || a.type !== "lock") return;
     const got = ok ? a.len : 0;
-    S.hist.unshift({ t: a.start, m: a.len, got, s: a.subj, ok, why: ok ? "" : why });
+    S.hist.unshift({ id: rid(), t: a.start, e: now(), m: a.len, got, s: a.subj, ok, why: ok ? "" : why, src: "", st: 0, ot: 0, dm: 0 });
     S.hist = S.hist.slice(0, 500); S.pts += got; S.active = null; save();
     let txt;
     if (ok) {
@@ -542,6 +816,7 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
     } else txt = why + " This session scores zero.";
     showResult(ok ? "+" + got : "0", ok ? "win" : "zero", txt, ok ? "Challenge a friend" : "Try again", ok ? "blue" : "red", ok ? "share" : "retry");
     track(ok ? "app-lockin-complete" : "app-lockin-failed");
+    musicOnEnd();
   };
   const endBreak = early => {
     const a = S.active; if (!a || a.type !== "break") return;
@@ -550,14 +825,14 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
     showResult("Back to it.", "msg", early ? "Break ended early. Good call." : "Your " + a.len + "-minute break is over. Lock in again while you've got momentum.", "Lock in again", "red", "again");
     track(early ? "app-break-ended-early" : "app-break-complete");
   };
-  $("#go").addEventListener("click", () => start(len, $("#subj").value));
+  $("#go").addEventListener("click", () => begin(len, $("#subj").value));
   $("#quit").addEventListener("click", () => S.active && (S.active.type === "break" ? endBreak(true) : finish(false, "You quit early.")));
   $("#resDone").addEventListener("click", () => { closeLock(); $("#go").focus(); });
   $("#resMain").addEventListener("click", () => {
     if (resMode === "share") return share($("#shareLink2"));
     closeLock();
-    if (resMode === "retry") start(last.len, last.subj);
-    else start(len, $("#subj").value);
+    if (resMode === "retry") begin(last.len, last.subj);
+    else begin(len, $("#subj").value);
   });
   $$(".brk button").forEach(b => b.addEventListener("click", () => startBreak(+b.dataset.b)));
 
@@ -624,7 +899,7 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
       const day = el("div", "day"), h = el("h3", null, dayName(k) + " "); h.appendChild(el("small", null, "· " + fmt(blocks.length * BLOCK))); day.appendChild(h);
       blocks.forEach(({ d, from }) => {
         const r = el("div", "blk"); r.append(el("span", "tm", hm(from) + "–" + hm(from + BLOCK)), el("span", "nm", d.n));
-        if (k === tk) { const g = el("button", "btn red sm", "Lock in"); g.setAttribute("aria-label", "Lock in for " + d.n); g.addEventListener("click", () => { track("app-plan-lockin"); start(BLOCK, d.n); }); r.appendChild(g); }
+        if (k === tk) { const g = el("button", "btn red sm", "Lock in"); g.setAttribute("aria-label", "Lock in for " + d.n); g.addEventListener("click", () => { track("app-plan-lockin"); begin(BLOCK, d.n); }); r.appendChild(g); }
         day.appendChild(r);
       });
       po.appendChild(day);
@@ -682,6 +957,13 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
   $("#chalMake").addEventListener("click", () => share($("#shareLink")));
   $("#myName").value = S.name; $("#myName").addEventListener("change", e => { S.name = clean(e.target.value, 20); save(); });
 
+  const drawLogo = (g, x, y, size) => {
+    g.save(); g.translate(x, y); g.scale(size / 512, size / 512);
+    g.fillStyle = "#FF3B30"; g.beginPath(); g.roundRect ? g.roundRect(0, 0, 512, 512, 114) : g.rect(0, 0, 512, 512); g.fill();
+    g.lineCap = "round"; g.lineJoin = "round"; g.strokeStyle = "#fff"; g.lineWidth = 46; g.stroke(new Path2D("M184 250V178a72 72 0 0 1 144 0v72"));
+    g.fillStyle = "#fff"; g.beginPath(); g.arc(256, 318, 124, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = "#FF3B30"; g.lineWidth = 44; g.stroke(new Path2D("M198 348l58-58 58 58")); g.restore();
+  };
   const days7 = () => { const v = []; for (let i = 6; i >= 0; i--) { const d = addDays(startOfToday(), -i); v.push([d, minutesOn(dayKey(d))]); } return v; };
   const storyImage = async () => {
     try { await Promise.all([document.fonts.load('800 200px "Inter Tight"'), document.fonts.load('600 40px Inter')]); } catch (e) {}
@@ -689,11 +971,7 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
     g.fillStyle = "#0A0A0D"; g.fillRect(0, 0, W, H);
     const glow = (x, y, r, col) => { const rg = g.createRadialGradient(x, y, 0, x, y, r); rg.addColorStop(0, col); rg.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = rg; g.fillRect(0, 0, W, H); };
     glow(W * .78, H * .3, 900, "rgba(255,59,48,.32)"); glow(0, H, 900, "rgba(59,139,255,.18)");
-    g.save(); g.translate(96, 110); g.scale(110 / 512, 110 / 512);
-    g.fillStyle = "#FF3B30"; g.beginPath(); g.roundRect ? g.roundRect(0, 0, 512, 512, 114) : g.rect(0, 0, 512, 512); g.fill();
-    g.lineCap = "round"; g.lineJoin = "round"; g.strokeStyle = "#fff"; g.lineWidth = 46; g.stroke(new Path2D("M184 250V178a72 72 0 0 1 144 0v72"));
-    g.fillStyle = "#fff"; g.beginPath(); g.arc(256, 318, 124, 0, Math.PI * 2); g.fill();
-    g.strokeStyle = "#FF3B30"; g.lineWidth = 44; g.stroke(new Path2D("M198 348l58-58 58 58")); g.restore();
+    drawLogo(g, 96, 110, 110);
     g.fillStyle = "#fff"; g.font = '700 68px "Inter Tight", Inter, sans-serif'; g.fillText("outstudy", 232, 188);
     g.fillStyle = "#FF3B30"; g.font = '600 40px Inter, sans-serif'; g.fillText("STUDY BATTLE  ·  LAST 7 DAYS", 96, 560);
     const total = fmt(week()); let fs = 240; g.font = '800 ' + fs + 'px "Inter Tight", Inter, sans-serif';
@@ -736,7 +1014,7 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
   const dropParams = () => history.replaceState(null, "", location.pathname);
   $("#chalGo").addEventListener("click", () => {
     S.chal = { n: incoming.n, m: incoming.m, at: now() }; save(); track("app-challenge-accept");
-    $("#chal").hidden = true; dropParams(); render(); start(len, $("#subj").value);
+    $("#chal").hidden = true; dropParams(); render(); begin(len, $("#subj").value);
   });
   $("#chalNo").addEventListener("click", () => { $("#chal").hidden = true; dropParams(); });
 
@@ -749,12 +1027,16 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
       .map(p => [p, ok.filter(h => { const hr = new Date(h.t).getHours(); return hr >= p[2] && hr < p[3]; }).reduce((a, h) => a + h.got, 0)]).sort((a, b) => b[1] - a[1]);
     const subj = {}; ok.forEach(h => { if (h.s) subj[h.s] = (subj[h.s] || 0) + h.got; });
     const top = Object.entries(subj).sort((a, b) => b[1] - a[1])[0];
-    const fails = S.hist.filter(h => !h.ok), left = fails.filter(h => /left the page|closed/.test(h.why)).length, quit = fails.filter(h => /quit/.test(h.why)).length, missed = fails.length - left - quit;
+    const fails = S.hist.filter(h => !h.ok), left = fails.filter(h => /left the page|closed/.test(h.why)).length, quit = fails.filter(h => /quit/.test(h.why)).length,
+      unfin = fails.filter(h => /Didn't reach/.test(h.why)).length, missed = fails.length - left - quit - unfin;
     const rate = Math.round(100 * ok.length / S.hist.length), avg = Math.round(tot / ok.length);
     const rows = [["Best time to study", parts[0][0][0] + " (" + parts[0][0][1] + "), " + Math.round(100 * parts[0][1] / tot) + "% of your minutes"],
       ["Finish rate", rate + "% (" + ok.length + " of " + S.hist.length + ")"], ["Average lock-in", fmt(avg)]];
     if (top) rows.push(["Most studied", top[0] + ", " + fmt(top[1])]);
-    if (fails.length) rows.push(["What ends sessions", [left && "leaving the page (" + left + ")", quit && "quitting (" + quit + ")", missed && "missed check-ins (" + missed + ")"].filter(Boolean).join(", ")]);
+    if (fails.length) rows.push(["What ends sessions", [left && "leaving the page (" + left + ")", quit && "quitting (" + quit + ")", missed && "missed check-ins (" + missed + ")", unfin && "unfinished laptop sessions (" + unfin + ")"].filter(Boolean).join(", ")]);
+    const lapS = ok.filter(h => h.src === "ext" && h.st + h.ot > 0);
+    if (lapS.length) { const st = lapS.reduce((a, h) => a + h.st, 0), ot = lapS.reduce((a, h) => a + h.ot, 0), dm = lapS.reduce((a, h) => a + h.dm, 0);
+      rows.push(["Laptop focus", Math.round(100 * (st + ot) / Math.max(1, st + ot + dm)) + "% of your time on study (" + fmt(dm) + " on distracting sites didn't count)"]); }
     const shortOk = ok.filter(h => h.m <= 30).length, longAll = S.hist.filter(h => h.m >= 50), longOk = longAll.filter(h => h.ok).length;
     let tip = "";
     if (rate < 60 && left >= quit) tip = "Most of your misses come from leaving the page. Put your phone face down, or in another room, before you start.";
@@ -791,6 +1073,637 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
   $("#install").addEventListener("click", async () => { if (!deferred) return; deferred.prompt(); try { const r = await deferred.userChoice; track("app-install-" + r.outcome); } catch (e) {} deferred = null; $("#installRow").hidden = true; });
   if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !navigator.standalone) $("#iosHint").hidden = false;
 
+  /* ---------- where you study: phone mode (stay on this page) or laptop mode (the extension tracks focus across tabs) ---------- */
+  const EXT = { on: false, v: "", sess: null, at: 0, watch: "", busy: false };
+  const finePointer = matchMedia("(pointer: fine)").matches;
+  const mode = () => S.mode || (EXT.on ? "laptop" : "phone");
+  const extSend = (type, d) => window.postMessage(Object.assign({ src: "outstudy-web", type }, d || {}), location.origin);
+  const RULES = {
+    phone: ["Leave this page for more than 15 seconds and the session scores zero. So does quitting early.",
+      "Finish and every minute is a point. Name it after a deadline and it counts towards your plan.",
+      "Best on your phone: open this page, put it face down, study. The screen stays on.",
+      "Sessions of an hour or more ask \"Still here?\" once an hour. Tap within 2 minutes."],
+    laptop: ["Switch tabs, open slides and papers, use other apps: it all counts. Only your distracting sites stop the clock.",
+      "Pause any time. The session ends when you reach your focused minutes. Quit early and it scores zero.",
+      "Step away from the keyboard for 10 minutes and the clock waits for you.",
+      "The extension only looks at the address of the tab you're on. Everything stays on this computer."]
+  };
+  const begin = (mins, subj) => {
+    if (S.active || EXT.sess || EXT.busy) return toast("Finish the session you're in first.");
+    if (mode() === "laptop") {
+      if (!EXT.on) { track("app-ext-get"); location.href = "extension.html?ref=app"; return; }
+      last = { len: mins, subj: clean(subj, 40) };
+      EXT.busy = true; setTimeout(() => { EXT.busy = false; }, 4000);
+      extSend("start", { len: mins, subj: clean(subj, 40) });
+      track("app-lockin-start"); track("app-length-" + mins); track("app-ext-start");
+    } else start(mins, subj);
+    musicOnStart();
+  };
+  const setMode = m => { S.mode = m; save(); track("app-mode-" + m); renderMode(); };
+  $$("#modeSeg button").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
+  $("#modeSeg").addEventListener("keydown", e => {
+    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
+    e.preventDefault(); setMode(mode() === "phone" ? "laptop" : "phone"); $("#modeSeg [aria-checked=true]").focus();
+  });
+  const renderMode = () => {
+    const m = mode(), showSeg = finePointer || EXT.on || S.mode === "laptop";
+    $("#modeSeg").hidden = !showSeg;
+    $$("#modeSeg button").forEach(b => { const on = b.dataset.mode === m; b.setAttribute("aria-checked", on); b.tabIndex = on ? 0 : -1; });
+    const needExt = m === "laptop" && !EXT.on;
+    $("#extGet").hidden = !needExt;
+    $("#goTxt").textContent = needExt ? "Get the extension for laptop mode" : m === "laptop" ? "Lock in for " + len + " focused min" : "Lock in for " + len + " min";
+    const ul = $("#rules"); if (ul.dataset.m !== m) { ul.dataset.m = m; ul.textContent = ""; RULES[m].forEach(t => ul.appendChild(el("li", null, t))); }
+    $("#lockNote").textContent = m === "laptop" ? "Laptop mode measures focus, not whether you stay on one page: the extension counts study across your tabs and only distracting sites stop the clock. Like everything in the web beta, scores stay on your own devices."
+      : "This is a working web version of Outstudy. The real app will block your other apps; a web page can't, so here leaving the page is what counts as giving up.";
+  };
+
+  // Messages from the extension's bridge (it only runs on this site)
+  addEventListener("message", e => {
+    if (e.source !== window || e.origin !== location.origin) return;
+    const d = e.data; if (!d || d.src !== "outstudy-ext") return;
+    if (!EXT.on) { EXT.on = true; EXT.v = clean(d.v, 12); track("app-ext-detected"); renderMode(); }
+    if (d.type === "state") {
+      const s = d.sess;
+      EXT.sess = s && +s.len > 0 && +s.start > 0 ? { id: clean(s.id, 24), len: Math.round(+s.len), subj: clean(s.subj, 40), status: s.status === "pause" ? "pause" : "run",
+        cat: clean(s.cat, 12), counting: !!s.counting, focus: Math.max(0, +s.focus || 0), acc: s.acc && typeof s.acc === "object" ? s.acc : {}, at: +s.at || now() } : null;
+      if (EXT.sess) { EXT.watch = EXT.sess.id; EXT.busy = false; }
+      importExt(d.pending); renderLap(); renderMode();
+    } else if (d.type === "reply" && !d.ok && d.error) { EXT.busy = false; toast(clean(d.error, 120)); }
+  });
+  const int0 = (v, hi) => { v = Math.round(+v); return Number.isFinite(v) ? Math.min(hi, Math.max(0, v)) : 0; };
+  // Sessions finished in the extension become points here (each one once, by id), then the extension is told they're banked
+  const importExt = list => {
+    list = Array.isArray(list) ? list.slice(0, 50) : []; if (!list.length) return;
+    const have = new Set(S.hist.map(h => h.id)), fresh = [];
+    list.forEach(r => {
+      const id = clean(r && r.id, 24); if (!id || have.has(id) || !(+r.t > 0)) return;
+      const m = int0(r.m, 180) || 1, ok = !!r.ok;
+      const h = { id, t: +r.t, e: +r.e > +r.t ? +r.e : +r.t + m * 60000, m, got: ok ? m : 0, s: clean(r.s, 40), ok, why: ok ? "" : clean(r.why, 120) || "You quit early.",
+        src: "ext", st: int0(r.study, 600), ot: int0(r.other, 600), dm: int0(r.distract, 1440) };
+      S.hist.push(h); S.pts += h.got; have.add(id); fresh.push(h);
+    });
+    if (fresh.length) { S.hist.sort((a, b) => b.t - a.t); S.hist = S.hist.slice(0, 500); save(); render(); }
+    extSend("ack", { ids: list.map(r => clean(r && r.id, 24)).filter(Boolean) });
+    const mine = fresh.find(h => h.id === EXT.watch);
+    if (mine) { EXT.watch = ""; extResult(mine); }
+    else if (fresh.length) toast("Banked " + fresh.filter(h => h.ok).reduce((a, h) => a + h.got, 0) + " points from your laptop sessions.");
+  };
+  const extResult = h => {
+    musicOnEnd();
+    track(h.ok ? "app-lockin-complete" : "app-lockin-failed"); track(h.ok ? "app-ext-complete" : "app-ext-failed");
+    if (document.visibilityState !== "visible" || S.active) return toast(h.ok ? "+" + h.got + " points: laptop lock-in finished." : "Laptop lock-in scored zero.");
+    const L = $("#lock"); L.classList.add("on"); L.classList.remove("brk"); document.body.style.overflow = "hidden"; setInert(true);
+    last = { len: h.m, subj: h.s };
+    let txt;
+    if (h.ok) {
+      txt = "Locked in for " + fmt(h.got) + " of focus. +" + h.got + " points. Today: " + fmt(minutesOn(dayKey(now()))) + " of your " + fmtGoal(S.set.goal) + " goal.";
+      if (h.dm) txt += " " + fmt(h.dm) + " on distracting sites didn't count.";
+      const d = deadlineFor(h.s); if (d) txt += " " + d.n + ": " + fmt(Math.min(doneFor(d), d.h * 60)) + " of " + d.h + "h done.";
+      chime();
+    } else txt = h.why + " This session scores zero.";
+    showResult(h.ok ? "+" + h.got : "0", h.ok ? "win" : "zero", txt, h.ok ? "Challenge a friend" : "Try again", h.ok ? "blue" : "red", h.ok ? "share" : "retry");
+  };
+  const LAP_TXT = { study: "On a study site. Counting.", other: "Counting. Switch tabs as much as you need.", away: "In another app. Counting.",
+    distract: "On a distracting site. The clock has stopped.", idle: "Away from the keyboard. The clock is waiting.", paused: "Paused. The clock waits for you." };
+  const renderLap = () => {
+    const s = EXT.sess, box = $("#lap"); box.hidden = !s; if (!s) return;
+    const f = Math.min(s.len * 60000, s.focus + (s.counting ? Math.max(0, now() - s.at) : 0));
+    $("#lapSubj").textContent = s.subj ? " · " + s.subj : "";
+    $("#lapClk").textContent = clockTxt(f); $("#lapOf").textContent = "of " + clockTxt(s.len * 60000) + " focused";
+    $("#lapBar").style.width = Math.round(100 * f / (s.len * 60000)) + "%";
+    const st = $("#lapSt"), c = s.status === "pause" ? "paused" : s.cat;
+    st.className = "tag " + (s.status === "pause" || c === "idle" ? "n" : s.counting ? "g" : "a");
+    st.textContent = s.status === "pause" ? "Paused" : s.counting ? "Counting" : c === "distract" ? "Stopped" : c === "idle" ? "Waiting" : "Not counting";
+    $("#lapTxt").textContent = s.counting || s.status === "pause" || !["other", "away"].includes(c) ? LAP_TXT[c] || LAP_TXT.other : "Only your study sites count in study-only mode.";
+    $("#lapPause").textContent = s.status === "pause" ? "Resume" : "Pause";
+  };
+  const clockTxt = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return (s >= 3600 ? Math.floor(s / 3600) + ":" + pad(Math.floor(s % 3600 / 60)) : pad(Math.floor(s / 60))) + ":" + pad(s % 60); };
+  $("#lapPause").addEventListener("click", () => { if (EXT.sess) extSend(EXT.sess.status === "pause" ? "resume" : "pause"); });
+  $("#lapEnd").addEventListener("click", () => {
+    const b = $("#lapEnd");
+    if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "Sure? Scores 0"; setTimeout(() => { delete b.dataset.sure; b.textContent = "End early (scores 0)"; }, 4000); return; }
+    delete b.dataset.sure; b.textContent = "End early (scores 0)"; extSend("end");
+  });
+  setInterval(() => { if (EXT.sess && document.visibilityState === "visible") renderLap(); }, 1000);
+  extSend("ping");
+  /* ---------- music: one player for the whole app ---------- */
+  // Spotify and YouTube players come from their own official embed APIs, so we can play, pause and see what's playing.
+  // Apple Music's embed has its own controls and doesn't tell other sites what's playing, so it isn't counted in the recap.
+  const SP_IFRAME = "https://open.spotify.com/embed/iframe-api/v1", YT_IFRAME = "https://www.youtube.com/iframe_api";
+  const STARTERS = [
+    { url: "https://open.spotify.com/playlist/37i9dQZF1DWZeKCadgRdKQ", name: "Deep Focus", tag: "Deep focus", by: "Spotify playlist" },
+    { url: "https://www.youtube.com/watch?v=jfKfPfyJRdk", name: "Lofi Girl radio", tag: "Light focus", by: "YouTube live stream" }
+  ];
+  const P = { item: null, ctrl: null, playing: false, since: 0, key: "", title: "", sub: "", preview: false, err: "" };
+  const loadScript = src => new Promise((res, rej) => { const s = el("script"); s.src = src; s.async = true; s.onload = res; s.onerror = () => rej(new Error("load")); document.head.appendChild(s); });
+  let spP = null, ytP = null;
+  const spotifyApi = () => spP || (spP = new Promise((res, rej) => {
+    window.onSpotifyIframeApiReady = api => res(api);
+    loadScript(SP_IFRAME).catch(e => { spP = null; rej(e); });
+    setTimeout(() => rej(new Error("timeout")), 15000);
+  }).catch(e => { spP = null; throw e; }));
+  const youtubeApi = () => ytP || (ytP = new Promise((res, rej) => {
+    if (window.YT && window.YT.Player) return res(window.YT);
+    window.onYouTubeIframeAPIReady = () => res(window.YT);
+    loadScript(YT_IFRAME).catch(e => { ytP = null; rej(e); });
+    setTimeout(() => rej(new Error("timeout")), 15000);
+  }).catch(e => { ytP = null; throw e; }));
+  const libItem = id => S.music.lib.find(x => x.id === id);
+
+  // Listening log: time only counts while music is actually playing (not paused, not buffering)
+  const logListen = (t, d, it, key) => {
+    if (!S.music.rec || !it || d < 1000) return;
+    if (it.prov === "spotify" && SP.ok()) return; // with a Spotify account connected, Spotify's own history is the record
+    const lastE = S.ml[S.ml.length - 1];
+    if (lastE && lastE.p === it.id && lastE.k === key && Math.abs(lastE.t + lastE.d - t) < 5000) lastE.d += d;
+    else S.ml.push({ t, d, p: it.id, k: key, v: it.prov });
+    if (S.ml.length > 8000) S.ml = S.ml.slice(-8000);
+    save();
+  };
+  const flushListen = () => {
+    if (!P.since) return;
+    const t = now(); logListen(P.since, t - P.since, P.item, P.key); P.since = P.playing ? t : 0;
+  };
+  setInterval(flushListen, 15000);
+  addEventListener("pagehide", flushListen);
+  const setPlaying = on => {
+    if (on && !P.playing) { P.playing = true; P.since = now(); }
+    else if (!on && P.playing) { flushListen(); P.playing = false; P.since = 0; }
+    renderDock();
+  };
+  const metaName = key => S.mt[key] && S.mt[key].n;
+  const spotifyName = async uri => { // best effort: Spotify's public oEmbed gives a track's title
+    const m = /^spotify:track:([A-Za-z0-9]{22})$/.exec(uri); if (!m || S.mt[uri]) return;
+    S.mt[uri] = { n: "", a: "", f: 1 };
+    try {
+      const r = await fetch("https://open.spotify.com/oembed?url=" + encodeURIComponent("https://open.spotify.com/track/" + m[1]));
+      const j = r.ok ? await r.json() : null;
+      if (j && j.title) { S.mt[uri] = { n: clean(j.title, 120), a: "", f: 0 }; save(); if (P.key === uri) { P.title = S.mt[uri].n; renderDock(); } }
+    } catch (e) {}
+  };
+  const onSpotify = d => {
+    if (!d) return;
+    if (d.playingURI && d.playingURI !== P.key) { flushListen(); P.key = clean(d.playingURI, 90); P.title = metaName(P.key) || P.item.name; spotifyName(P.key); }
+    P.preview = d.duration > 0 && d.duration <= 30500;
+    setPlaying(!d.isPaused && !d.isBuffering);
+  };
+  const onYouTube = (p, state) => {
+    if (state === 1) {
+      try { const v = p.getVideoData ? p.getVideoData() : null; if (v && v.video_id) {
+        const key = "yt:" + clean(v.video_id, 20);
+        if (key !== P.key) { flushListen(); P.key = key; }
+        if (v.title) S.mt[key] = { n: clean(v.title, 120), a: clean(v.author, 120), f: 0 };
+        P.title = (S.mt[key] && S.mt[key].n) || P.item.name;
+      } } catch (e) {}
+    }
+    setPlaying(state === 1);
+  };
+  const teardown = () => {
+    flushListen(); P.playing = false; P.since = 0;
+    try { P.ctrl && P.ctrl.destroy && P.ctrl.destroy(); } catch (e) {}
+    P.ctrl = null; P.item = null; P.key = ""; P.preview = false; P.err = ""; $("#dEmbed").textContent = "";
+  };
+  const playItem = async (it, auto = true) => {
+    if (!it) return;
+    if (P.item && P.item.id === it.id && P.ctrl) { if (auto && P.ctrl.play && !P.playing) P.ctrl.play(); return; }
+    teardown();
+    P.item = it; P.title = it.name; P.sub = it.name + " · " + PROV[it.prov].n;
+    S.music.last = it.id; save();
+    const box = $("#dEmbed"); box.dataset.prov = it.prov; const mount = el("div"); box.appendChild(mount);
+    showDock(); track("app-music-play-" + it.prov);
+    if (it.prov === "spotify" && S.music.out === "connect" && SP.ok()) return spRemotePlay(it);
+    try {
+      if (it.prov === "spotify") {
+        const api = await spotifyApi(); if (P.item !== it) return;
+        api.createController(mount, { uri: "spotify:" + it.kind + ":" + it.ref, width: "100%", height: 80 }, c => {
+          if (P.item !== it) { try { c.destroy(); } catch (e) {} return; }
+          P.ctrl = { play: () => c.resume ? c.resume() : c.play(), pause: () => c.pause(), toggle: () => c.togglePlay(), destroy: () => c.destroy() };
+          c.addListener("ready", () => { if (auto) { try { c.play(); } catch (e) {} } });
+          c.addListener("playback_update", e => onSpotify(e && e.data));
+          renderDock();
+        });
+      } else if (it.prov === "youtube") {
+        const YT = await youtubeApi(); if (P.item !== it) return;
+        const pv = { playsinline: 1, rel: 0, origin: location.origin }; if (it.list) { pv.listType = "playlist"; pv.list = it.list; }
+        const p = new YT.Player(mount, { width: "356", height: "200", host: "https://www.youtube-nocookie.com", videoId: it.ref || undefined, playerVars: pv,
+          events: { onReady: () => { if (auto) p.playVideo(); }, onStateChange: e => onYouTube(p, e.data), onError: () => { P.err = "YouTube won't play this one here. Try another link."; renderDock(); } } });
+        P.ctrl = { play: () => p.playVideo(), pause: () => p.pauseVideo(), toggle: () => (P.playing ? p.pauseVideo() : p.playVideo()), destroy: () => p.destroy() };
+      } else {
+        const f = el("iframe"); f.title = "Apple Music player: " + it.name; f.height = "175"; f.allow = "autoplay *; encrypted-media *; clipboard-write";
+        f.setAttribute("sandbox", "allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation");
+        f.src = it.url.replace("https://music.apple.com/", "https://embed.music.apple.com/");
+        mount.replaceWith(f); P.ctrl = { destroy: () => f.remove() };
+      }
+    } catch (e) { P.err = PROV[it.prov].n + "'s player didn't load. Check your connection, or open it in " + PROV[it.prov].n + "."; }
+    renderDock(); renderMusic();
+  };
+  const showDock = () => { $("#dock").hidden = false; document.body.classList.add("docked"); sizeDock(); };
+  const sizeDock = () => document.documentElement.style.setProperty("--dockh", ($("#dock").hidden ? 0 : $("#dock").offsetHeight) + "px");
+  if (window.ResizeObserver) new ResizeObserver(sizeDock).observe($("#dock"));
+  const renderDock = () => {
+    const it = P.item; if (!it) return;
+    $("#dProv").style.setProperty("--pc", PROV[it.prov].c);
+    $("#dTitle").textContent = P.title || it.name;
+    $("#dSub").textContent = (P.title && P.title !== it.name ? it.name + " · " : "") + PROV[it.prov].n + (P.remote ? " app" : "");
+    const can = !!(P.ctrl && P.ctrl.toggle);
+    $("#dPlay").disabled = !can; $("#dPlay").title = can ? "" : "Use the player's own controls";
+    $("#dPlay").setAttribute("aria-label", P.playing ? "Pause" : "Play");
+    $("#dPlayIcon").setAttribute("d", P.playing ? "M7 5h4v14H7zM13 5h4v14h-4z" : "M8 5v14l11-7z");
+    $("#dNext").disabled = S.music.lib.length < 2;
+    $("#dHint").textContent = P.err || (P.preview ? "You're hearing 30-second previews. Sign in to Spotify in this browser for full tracks." : it.prov === "apple" ? "Use Apple Music's own play button. Apple doesn't let other sites control its player." : "");
+    $$("#mList .mi").forEach(r => r.classList.toggle("on", r.dataset.id === it.id));
+    sizeDock();
+  };
+  $("#dPlay").addEventListener("click", () => { if (P.ctrl && P.ctrl.toggle) P.ctrl.toggle(); });
+  $("#dNext").addEventListener("click", () => {
+    const L = S.music.lib; if (L.length < 2) return;
+    const i = P.item ? L.findIndex(x => x.id === P.item.id) : -1; playItem(L[(i + 1) % L.length], true); track("app-music-next");
+  });
+  $("#dClose").addEventListener("click", () => { teardown(); $("#dock").hidden = true; document.body.classList.remove("docked"); sizeDock(); renderMusic(); });
+
+  // Soundtrack hooks: start the chosen playlist when you lock in, pause when the lock-in ends
+  const musicOnStart = () => { const it = libItem(S.music.auto); if (it) playItem(it, true); };
+  const musicOnEnd = () => { if (S.music.stop && P.ctrl && P.playing && P.ctrl.pause) { try { P.ctrl.pause(); } catch (e) {} } };
+
+  /* ---------- music tab: the library ---------- */
+  let mFilter = "", mOpen = "", rWeek = 0;
+  $("#mTag").append(...TAGS.map(t => { const o = el("option", null, t); o.value = t; return o; }));
+  const addItem = (p, name, tag) => {
+    if (S.music.lib.some(x => x.url === p.url)) return "You already have that one.";
+    if (S.music.lib.length >= 60) return "That's 60 playlists. Remove one first.";
+    const it = Object.assign(p, { id: rid(), name: clean(name, 40) || PROV[p.prov].n + " " + (p.kind === "video" ? "video" : p.kind), tag: TAGS.includes(tag) ? tag : TAGS[0], added: now() });
+    S.music.lib.push(it); if (!S.music.auto && S.music.lib.length === 1) S.music.auto = it.id;
+    save(); track("app-music-add-" + p.prov); return "";
+  };
+  $("#mAdd").addEventListener("submit", e => {
+    e.preventDefault();
+    const raw = $("#mUrl").value.trim(), p = parseLink(raw);
+    const err = !raw ? "Paste a link first." : !p ? "That doesn't look like a Spotify, Apple Music or YouTube link. Use Share, then Copy link, in the app." : addItem(p, $("#mName").value, $("#mTag").value);
+    $("#mErr").textContent = err; if (err) return;
+    $("#mUrl").value = ""; $("#mName").value = ""; renderMusic(); toast("Added. Press play, or pick it as your lock-in soundtrack.");
+  });
+  const playIcon = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  const renderMusic = () => {
+    const L = S.music.lib;
+    $("#mLibCard").hidden = !L.length;
+    $("#mStarter").hidden = STARTERS.every(st => L.some(x => x.url === parseLink(st.url).url));
+    const sb = $("#mStarters"); sb.textContent = "";
+    STARTERS.forEach(st => {
+      const p = parseLink(st.url); if (L.some(x => x.url === p.url)) return;
+      const b = el("button"); b.type = "button"; const t = el("span"); t.append(el("b", null, st.name), el("span", "k", st.by)); const pv = el("span", "pv", PROV[p.prov].n); pv.style.setProperty("--pc", PROV[p.prov].c);
+      b.append(t, pv); b.addEventListener("click", () => { addItem(p, st.name, st.tag); renderMusic(); toast(st.name + " added."); }); sb.appendChild(b);
+    });
+    const tags = TAGS.filter(t => L.some(x => x.tag === t)), fb = $("#mFilt"); fb.textContent = "";
+    if (mFilter && !tags.includes(mFilter)) mFilter = "";
+    if (tags.length > 1) ["", ...tags].forEach(t => { const c = el("button", "chip", t || "All"); c.type = "button"; c.setAttribute("aria-pressed", mFilter === t); c.addEventListener("click", () => { mFilter = t; renderMusic(); }); fb.appendChild(c); });
+    const ul = $("#mList"); ul.textContent = "";
+    const mins = {}; S.ml.forEach(x => { mins[x.p] = (mins[x.p] || 0) + x.d; });
+    L.filter(x => !mFilter || x.tag === mFilter).forEach(it => {
+      const row = el("div", "mi" + (P.item && P.item.id === it.id ? " on" : "")); row.dataset.id = it.id;
+      const t = el("div", "t"), sm = el("small"), pv = el("span", "pv", PROV[it.prov].n); pv.style.setProperty("--pc", PROV[it.prov].c);
+      sm.append(pv, el("span", null, it.tag)); if (mins[it.id] >= 60000) sm.appendChild(el("span", null, fmt(Math.round(mins[it.id] / 60000)) + " played"));
+      if (S.music.auto === it.id) sm.appendChild(el("span", null, "Lock-in soundtrack"));
+      t.append(el("b", null, it.name), sm);
+      const pb = el("button", "play"); pb.type = "button"; pb.innerHTML = playIcon; pb.setAttribute("aria-label", "Play " + it.name); pb.addEventListener("click", () => playItem(it, true));
+      const eb = el("button", "x", "⋯"); eb.type = "button"; eb.setAttribute("aria-label", "Edit " + it.name); eb.setAttribute("aria-expanded", mOpen === it.id);
+      eb.addEventListener("click", () => { mOpen = mOpen === it.id ? "" : it.id; renderMusic(); });
+      row.append(t, pb, eb); ul.appendChild(row);
+      const ed = el("div", "mx" + (mOpen === it.id ? " on" : ""));
+      if (mOpen === it.id) {
+        const nw = el("div"), nl = el("label", "lbl", "Name"), ni = el("input"); ni.type = "text"; ni.maxLength = 40; ni.value = it.name; ni.id = "mn-" + it.id; nl.htmlFor = ni.id;
+        ni.addEventListener("change", () => { it.name = clean(ni.value, 40) || it.name; save(); renderMusic(); renderDock(); }); nw.append(nl, ni);
+        const tw = el("div"), tl = el("label", "lbl", "Use it for"), ts = el("select"); ts.id = "mt-" + it.id; tl.htmlFor = ts.id;
+        TAGS.forEach(g => { const o = el("option", null, g); o.value = g; ts.appendChild(o); }); ts.value = it.tag;
+        ts.addEventListener("change", () => { it.tag = ts.value; save(); renderMusic(); }); tw.append(tl, ts);
+        const i = L.indexOf(it), act = el("div", "row");
+        const mv = (d, label) => { const b = el("button", "btn sm", label); b.type = "button"; b.disabled = !L[i + d]; b.addEventListener("click", () => { L.splice(i, 1); L.splice(i + d, 0, it); save(); renderMusic(); }); return b; };
+        const open = el("a", "btn sm", "Open in " + PROV[it.prov].n); open.href = it.url; open.target = "_blank"; open.rel = "noopener";
+        const rm = el("button", "btn sm", "Remove"); rm.type = "button";
+        rm.addEventListener("click", () => {
+          if (P.item && P.item.id === it.id) $("#dClose").click();
+          S.music.lib = L.filter(x => x !== it); if (S.music.auto === it.id) S.music.auto = ""; mOpen = ""; save(); renderMusic(); track("app-music-remove");
+          toast("Removed. Its listening stays in your recap.");
+        });
+        act.append(mv(-1, "Move up"), mv(1, "Move down"), open, rm);
+        ed.append(nw, tw, act);
+      }
+      ul.appendChild(ed);
+    });
+    const au = $("#mAuto"), cur = S.music.auto; au.textContent = "";
+    [["", "Nothing, I study in silence"]].concat(L.map(x => [x.id, x.name + " (" + PROV[x.prov].n + ")"])).forEach(([v, n]) => { const o = el("option", null, n); o.value = v; au.appendChild(o); });
+    au.value = cur;
+    $("#mStop").checked = S.music.stop; $("#mRec").checked = S.music.rec;
+    renderSp();
+    if (P.item) renderDock();
+  };
+  $("#mAuto").addEventListener("change", e => { S.music.auto = e.target.value; save(); track("app-music-auto"); renderMusic(); });
+  $("#mStop").addEventListener("change", e => { S.music.stop = e.target.checked; save(); });
+  $("#mRec").addEventListener("change", e => { S.music.rec = e.target.checked; save(); });
+  const showSub = recap => {
+    $("#mvLib").setAttribute("aria-pressed", !recap); $("#mvRecap").setAttribute("aria-pressed", recap);
+    $("#mLib").hidden = recap; $("#mRecap").hidden = !recap;
+    if (recap) { flushListen(); renderRecap(); track("app-recap-view"); } else renderMusic();
+  };
+  $("#mvLib").addEventListener("click", () => showSub(false));
+  $("#mvRecap").addEventListener("click", () => showSub(true));
+  /* ---------- weekly recap: a week runs Monday to Sunday ---------- */
+  const monday = t => { const d = new Date(t); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d; };
+  const ov = (a0, a1, b0, b1) => Math.max(0, Math.min(a1, b1) - Math.max(a0, b0));
+  const sessIv = h => [h.t, h.e || (h.ok ? h.t + h.got * 60000 : 0)];
+  const plName = id => { const it = libItem(id); return it ? [it.name, PROV[it.prov].n] : /^spx:/.test(id) ? ["Other Spotify listening", "Spotify"] : ["A playlist you removed", ""]; };
+  const musicIn = (L, a, b) => L.reduce((s, x) => s + ov(x.t, x.t + x.d, a, b), 0);
+  const recapData = w0 => {
+    const ws = w0.getTime(), we = addDays(w0, 7).getTime(), f0 = addDays(w0, -21).getTime();
+    const near = S.ml.filter(x => x.t + x.d > addDays(w0, -35).getTime() && x.t < we);
+    const L = near.filter(x => x.t + x.d > ws && x.t < we), clip = x => [Math.max(x.t, ws), Math.min(x.t + x.d, we)];
+    const total = musicIn(L, ws, we), prev = musicIn(near, addDays(w0, -7).getTime(), ws);
+    const days = [], hours = new Array(24).fill(0), pl = {}, songs = {}, artists = {};
+    for (let i = 0; i < 7; i++) { const a = addDays(w0, i).getTime(), b = addDays(w0, i + 1).getTime(); days.push({ d: new Date(a), music: Math.round(musicIn(L, a, b) / 60000), study: minutesOn(dayKey(a)) }); }
+    L.forEach(x => {
+      const [a, b] = clip(x), d = b - a; if (d <= 0) return;
+      pl[x.p] = (pl[x.p] || 0) + d;
+      const m = S.mt[x.k];
+      if (m && m.n) { songs[x.k] = (songs[x.k] || 0) + d; if (m.a) m.a.split(", ").slice(0, 2).forEach(n => { artists[n] = (artists[n] || 0) + d; }); }
+      for (let t = a; t < b;) { const h = new Date(t), nx = Math.min(b, new Date(h.getFullYear(), h.getMonth(), h.getDate(), h.getHours() + 1).getTime()); hours[h.getHours()] += nx - t; t = nx; }
+    });
+    const lockIv = S.hist.map(sessIv).filter(([a, b]) => b > a && b > ws && a < we);
+    const during = L.reduce((s, x) => { const [a, b] = clip(x); return s + lockIv.reduce((q, [c, d]) => q + ov(a, b, c, d), 0); }, 0);
+    // Music and focus: which lock-ins (last 4 weeks) had music for at least half their length, and how many of each were finished
+    const ses = S.hist.filter(h => h.t >= f0 && h.t < we).map(h => {
+      const [a, b] = sessIv(h); if (!(b > a)) return null;
+      const by = {}; let m = 0; near.forEach(x => { const o = ov(a, b, x.t, x.t + x.d); if (o) { m += o; by[x.p] = (by[x.p] || 0) + o; } });
+      const top = Object.entries(by).sort((p, q) => q[1] - p[1])[0];
+      return { ok: h.ok, music: m >= .5 * (b - a), top: top ? top[0] : "" };
+    }).filter(Boolean);
+    const withM = ses.filter(x => x.music), noM = ses.filter(x => !x.music);
+    const byPl = {}; withM.forEach(x => { const r = byPl[x.top] = byPl[x.top] || { n: 0, ok: 0 }; r.n++; if (x.ok) r.ok++; });
+    const best = Object.entries(byPl).filter(([, r]) => r.n >= 3).sort((p, q) => q[1].ok / q[1].n - p[1].ok / p[1].n || q[1].n - p[1].n)[0];
+    const weeks = []; for (let i = 5; i >= 0; i--) { const a0 = addDays(w0, -7 * i), a = a0.getTime(), b = addDays(a0, 7).getTime();
+      weeks.push({ d: a0, music: Math.round(musicIn(S.ml.filter(x => x.t + x.d > a && x.t < b), a, b) / 60000), study: S.hist.filter(h => h.ok && h.t >= a && h.t < b).reduce((s, h) => s + h.got, 0) }); }
+    const sortE = o => Object.entries(o).sort((a, b) => b[1] - a[1]);
+    return { w0, total, prev, days, hours, during, pl: sortE(pl), songs: sortE(songs), artists: sortE(artists), withM, noM, best, weeks, nSongs: Object.keys(songs).length };
+  };
+  // Grouped columns (music, locked in) on one axis, with a tooltip on hover and focus
+  const columns = (box, xbox, groups) => {
+    box.textContent = ""; xbox.textContent = "";
+    const max = Math.max(30, ...groups.flatMap(g => g.vals.map(v => v[0])));
+    const tt = el("div", "tt"); tt.hidden = true;
+    groups.forEach(g => {
+      const c = el("div", "g"); c.tabIndex = 0; c.setAttribute("role", "img");
+      c.setAttribute("aria-label", g.full + ": " + g.vals.map(v => v[2] + " " + fmt(v[0])).join(", "));
+      g.vals.forEach(([v, col]) => { const i = el("i"); if (v) { i.style.height = Math.max(3, Math.round(136 * v / max)) + "px"; i.style.background = col; } else i.className = "z"; c.appendChild(i); });
+      const show = () => {
+        tt.textContent = ""; tt.appendChild(el("b", null, g.full));
+        g.vals.forEach(([v, col, n]) => { const r = el("div"), sw = el("i"); sw.style.background = col; r.append(sw, document.createTextNode(n + ": " + fmt(v))); tt.appendChild(r); });
+        tt.hidden = false;
+        const bx = box.getBoundingClientRect(), cr = c.getBoundingClientRect(), w = tt.offsetWidth;
+        tt.style.left = Math.min(bx.width - w / 2, Math.max(w / 2, cr.left - bx.left + cr.width / 2)) + "px"; tt.style.top = "0px";
+      };
+      const hide = () => { tt.hidden = true; };
+      c.addEventListener("pointerenter", show); c.addEventListener("pointerleave", hide); c.addEventListener("focus", show); c.addEventListener("blur", hide);
+      box.appendChild(c); xbox.appendChild(el("span", g.now ? "now" : "", g.label));
+    });
+    box.appendChild(tt);
+  };
+  const rankList = (ol, rows, empty) => {
+    ol.textContent = "";
+    if (!rows.length) { ol.appendChild(el("li", "empty", empty)); return; }
+    const mx = rows[0].v;
+    rows.forEach(r => {
+      const li = el("li"), nm = el("span", "nm", r.n); if (r.sub) nm.appendChild(el("small", null, r.sub));
+      const hb = el("span", "hb"), i = el("i"); i.style.width = Math.max(2, Math.round(100 * r.v / mx)) + "%"; hb.appendChild(i);
+      li.append(nm, el("span", "v", fmt(Math.max(1, Math.round(r.v / 60000)))), hb); ol.appendChild(li);
+    });
+  };
+  const hourTxt = h => { const sf = x => (x % 24 < 12 ? "am" : "pm"), n = x => x % 12 || 12; return sf(h) === sf(h + 1) ? n(h) + "–" + n(h + 1) + sf(h) : n(h) + sf(h) + "–" + n(h + 1) + sf(h + 1); };
+  const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
+  let lastRecap = null;
+  const renderRecap = () => {
+    const w0 = addDays(monday(now()), -7 * rWeek), R = recapData(w0); lastRecap = R;
+    const end = addDays(w0, 6), md = d => d.toLocaleDateString("en-IE", { day: "numeric", month: "short" });
+    $("#rWeek").textContent = rWeek === 0 ? "This week" : rWeek === 1 ? "Last week" : "Week of " + md(w0);
+    $("#rRange").textContent = md(w0) + " – " + md(end) + (rWeek === 0 ? " · so far, refreshes Monday" : "");
+    $("#rNext").disabled = rWeek === 0; $("#rPrev").disabled = rWeek >= 15;
+    const mins = Math.round(R.total / 60000);
+    $("#rTotal").textContent = fmt(mins);
+    const dl = $("#rDelta");
+    if (!R.prev && !R.total) dl.hidden = true;
+    else { dl.hidden = false; const ch = R.prev ? Math.round(100 * (R.total - R.prev) / R.prev) : null;
+      dl.textContent = ch === null ? "Your first week with music" : ch === 0 ? "Same as the week before" : (ch > 0 ? "↑ " : "↓ ") + Math.abs(ch) + "% on the week before"; }
+    const top = R.pl[0], during = pct(R.during, R.total);
+    $("#rBody").hidden = !mins && !R.withM.length;
+    $("#rLine").textContent = !mins ? (rWeek === 0 ? "No music yet this week. Play a study playlist from the Playlists tab, or pick a lock-in soundtrack, and your recap builds itself." : "No music this week.")
+      : "Your study soundtrack was " + plName(top[0])[0] + ": " + fmt(Math.round(top[1] / 60000)) + ". " + (during ? during + "% of your listening was during lock-ins." : "None of it was during a lock-in.");
+    if ($("#rBody").hidden) return;
+    $("#rDuring").textContent = mins ? during + "%" : "–";
+    const td = R.days.slice().sort((a, b) => b.music - a.music)[0];
+    $("#rTopDay").textContent = td && td.music ? td.d.toLocaleDateString("en-IE", { weekday: "short" }) : "–";
+    $("#rPls").textContent = R.pl.length;
+    const ph = R.hours.indexOf(Math.max(...R.hours)); $("#rPeak").textContent = mins ? hourTxt(ph) : "–";
+    const tk = dayKey(now());
+    columns($("#rDays"), $("#rDaysX"), R.days.map(d => ({ label: d.d.toLocaleDateString("en-IE", { weekday: "narrow" }), full: d.d.toLocaleDateString("en-IE", { weekday: "long", day: "numeric", month: "short" }), now: dayKey(d.d) === tk,
+      vals: [[d.music, "var(--blue)", "Music"], [d.study, "var(--red)", "Locked in"]] })));
+    columns($("#rWeeks"), $("#rWeeksX"), R.weeks.map((w, i) => ({ label: i === 5 ? (rWeek ? md(w.d) : "This wk") : md(w.d), full: "Week of " + md(w.d), now: i === 5,
+      vals: [[w.music, "var(--blue)", "Music"], [w.study, "var(--red)", "Locked in"]] })));
+    // music vs silence
+    const fb = $("#rFocus"); fb.textContent = "";
+    const fin = a => a.filter(x => x.ok).length;
+    [["With music", R.withM, "var(--blue)"], ["In silence", R.noM, "#6B6B76"]].forEach(([n, a, col]) => {
+      const row = el("div"), l = el("div", "l"); l.append(el("span", null, n), el("b", null, a.length ? pct(fin(a), a.length) + "% · " + fin(a) + " of " + a.length : "no lock-ins yet"));
+      const hb = el("div", "hb"), i = el("i"); i.style.width = pct(fin(a), a.length) + "%"; i.style.background = col; hb.appendChild(i); row.append(l, hb); fb.appendChild(row);
+    });
+    const tip = $("#rFocusTip"), wm = R.withM.length, nm = R.noM.length;
+    let t = "";
+    if (wm >= 3 && nm >= 3) { const d = pct(fin(R.withM), wm) - pct(fin(R.noM), nm);
+      t = Math.abs(d) < 10 ? "Music doesn't change much for you: you finish about as often either way. Play it if you enjoy it." : d > 0 ? "You finish more lock-ins with music on (" + d + " points more). Keep a soundtrack ready." : "You finish more lock-ins in silence (" + -d + " points more). Try your hardest work without music."; }
+    else t = "Finish at least 3 lock-ins with music and 3 without to see which suits you. With small numbers, treat this as a hint, not proof.";
+    if (R.best) t += " Your best focus playlist: " + plName(R.best[0])[0] + " (" + R.best[1].ok + " of " + R.best[1].n + " finished).";
+    tip.textContent = t; tip.hidden = false;
+    rankList($("#rPl"), R.pl.slice(0, 5).map(([id, v]) => { const [n, sub] = plName(id); return { n, sub, v }; }), "No playlists played this week.");
+    const named = R.songs.length;
+    $("#rSongsCard").hidden = !named && !SP.ok() && !R.pl.some(([id]) => (libItem(id) || {}).prov === "youtube");
+    rankList($("#rSongs"), R.songs.slice(0, 5).map(([k, v]) => ({ n: S.mt[k].n, sub: S.mt[k].a, v })), "Song names show up for YouTube" + (SPOTIFY_CLIENT_ID ? " and a connected Spotify account." : ". Spotify's player only tells us which playlist is playing."));
+    rankList($("#rArtists"), R.artists.slice(0, 5).map(([n, v]) => ({ n, v })), "No artists yet.");
+    $("#rNote").textContent = "The recap refreshes every Monday. It counts music played in Outstudy's player" + (SP.ok() ? " and your Spotify listening history" : "") + ", saved only on this device. Apple Music isn't counted: its player doesn't tell other sites what's playing.";
+  };
+  $("#rPrev").addEventListener("click", () => { rWeek = Math.min(15, rWeek + 1); renderRecap(); });
+  $("#rNext").addEventListener("click", () => { rWeek = Math.max(0, rWeek - 1); renderRecap(); });
+
+  // A 1080x1920 story image of the week in music, drawn on this device
+  const recapImage = async R => {
+    try { await Promise.all([document.fonts.load('800 200px "Inter Tight"'), document.fonts.load('600 40px Inter')]); } catch (e) {}
+    const W = 1080, H = 1920, c = el("canvas"); c.width = W; c.height = H; const g = c.getContext("2d"); if (!g) return null;
+    g.fillStyle = "#0A0A0D"; g.fillRect(0, 0, W, H);
+    const glow = (x, y, r, col) => { const rg = g.createRadialGradient(x, y, 0, x, y, r); rg.addColorStop(0, col); rg.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = rg; g.fillRect(0, 0, W, H); };
+    glow(W * .8, H * .28, 900, "rgba(59,139,255,.32)"); glow(0, H, 900, "rgba(255,59,48,.18)");
+    drawLogo(g, 96, 110, 110);
+    g.fillStyle = "#fff"; g.font = '700 68px "Inter Tight", Inter, sans-serif'; g.fillText("outstudy", 232, 188);
+    const md = d => d.toLocaleDateString("en-IE", { day: "numeric", month: "short" }).toUpperCase();
+    g.fillStyle = "#3B8BFF"; g.font = '600 40px Inter, sans-serif'; g.fillText("MY WEEK IN MUSIC  ·  " + md(R.w0) + " – " + md(addDays(R.w0, 6)), 96, 470, W - 192);
+    const total = fmt(Math.round(R.total / 60000)); let fs = 230; g.font = '800 ' + fs + 'px "Inter Tight", Inter, sans-serif';
+    while (g.measureText(total).width > W - 192 && fs > 120) { fs -= 10; g.font = '800 ' + fs + 'px "Inter Tight", Inter, sans-serif'; }
+    g.fillStyle = "#fff"; g.fillText(total, 88, 690);
+    g.fillStyle = "#D6D6DD"; g.font = '500 50px Inter, sans-serif'; g.fillText("of music while I studied.", 96, 775);
+    const mx = Math.max(30, ...R.days.flatMap(d => [d.music, d.study])), bw = 44, gap = 4, slot = 130, x0 = (W - 7 * slot) / 2 + (slot - 2 * bw - gap) / 2, base = 1180;
+    R.days.forEach((d, i) => {
+      [[d.music, "#3B8BFF"], [d.study, "#FF3B30"]].forEach(([v, col], j) => {
+        const h = v ? Math.max(8, Math.round(280 * v / mx)) : 6, x = x0 + i * slot + j * (bw + gap);
+        g.fillStyle = v ? col : "#26262F"; g.beginPath(); g.roundRect ? g.roundRect(x, base - h, bw, h, [12, 12, 0, 0]) : g.rect(x, base - h, bw, h); g.fill();
+      });
+      g.fillStyle = "#9A9AA6"; g.font = '600 32px Inter, sans-serif'; g.textAlign = "center"; g.fillText(d.d.toLocaleDateString("en-IE", { weekday: "short" }), x0 + i * slot + bw + gap / 2, base + 52); g.textAlign = "left";
+    });
+    g.font = '600 32px Inter, sans-serif';
+    [["Music", "#3B8BFF", 96], ["Locked in", "#FF3B30", 330]].forEach(([n, col, x]) => { g.fillStyle = col; g.fillRect(x, 1268, 26, 26); g.fillStyle = "#D6D6DD"; g.fillText(n, x + 40, 1292); });
+    let y = 1410;
+    if (R.pl[0]) { g.fillStyle = "#9A9AA6"; g.font = '600 34px Inter, sans-serif'; g.fillText("MY STUDY SOUNDTRACK", 96, y); g.fillStyle = "#fff"; g.font = '800 68px "Inter Tight", Inter, sans-serif'; g.fillText(plName(R.pl[0][0])[0], 96, y + 76, W - 192); y += 150; }
+    if (R.songs.length) { g.font = '500 40px Inter, sans-serif'; R.songs.slice(0, 3).forEach(([k], i) => { g.fillStyle = "#D6D6DD"; g.fillText((i + 1) + "  " + S.mt[k].n + (S.mt[k].a ? " · " + S.mt[k].a : ""), 96, y, W - 192); y += 58; }); }
+    else if (R.withM.length) { g.fillStyle = "#D6D6DD"; g.font = '500 44px Inter, sans-serif'; g.fillText("With music on: " + R.withM.filter(x => x.ok).length + " of " + R.withM.length + " lock-ins finished.", 96, y, W - 192); }
+    g.fillStyle = "#9A9AA6"; g.font = '500 40px Inter, sans-serif'; g.fillText("Study with music on Outstudy Web:", 96, 1760);
+    g.fillStyle = "#fff"; g.font = '600 38px Inter, sans-serif'; g.fillText(location.host + location.pathname.replace(/app\.html$/, ""), 96, 1816, W - 192);
+    return new Promise(r => c.toBlob(r, "image/png"));
+  };
+  $("#rShare").addEventListener("click", async () => {
+    if (!lastRecap) return; track("app-recap-share");
+    const blob = await recapImage(lastRecap); if (!blob) return toast("This browser can't make the image.");
+    const file = new File([blob], "outstudy-week-in-music.png", { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], text: "My week in music on Outstudy" }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+    download(blob, "outstudy-week-in-music.png"); toast("Image saved.");
+  });
+  /* ---------- optional: connect a Spotify account ---------- */
+  // Authorization Code with PKCE: no app secret in the page, sign-in happens on Spotify's own page, and the key
+  // Spotify gives back is kept on this device only (never in backups). Hidden until SPOTIFY_CLIENT_ID is set.
+  const SPK = "outstudy.spotify.v1", SP_SCOPES = "playlist-read-private playlist-read-collaborative user-read-recently-played user-read-playback-state user-modify-playback-state";
+  const SP_REDIRECT = location.origin + location.pathname;
+  const SP = { t: null, me: "", meTried: false, pls: null, err: "", poll: 0 };
+  try { const t = JSON.parse(localStorage.getItem(SPK) || "null"); if (t && t.rt) SP.t = t; } catch (e) {}
+  SP.ok = () => !!(SPOTIFY_CLIENT_ID && SP.t && SP.t.rt);
+  const spSave = () => { try { SP.t ? localStorage.setItem(SPK, JSON.stringify(SP.t)) : localStorage.removeItem(SPK); } catch (e) {} };
+  const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const rnd = n => { const a = new Uint8Array(n); crypto.getRandomValues(a); return b64u(a).slice(0, n); };
+  const spConnect = async () => {
+    const v = rnd(64), st = rnd(16), ch = b64u(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(v)));
+    sessionStorage.setItem("outstudy.sp.pkce", JSON.stringify({ v, st }));
+    track("app-spotify-connect");
+    location.assign("https://accounts.spotify.com/authorize?" + new URLSearchParams({ client_id: SPOTIFY_CLIENT_ID, response_type: "code", redirect_uri: SP_REDIRECT,
+      code_challenge_method: "S256", code_challenge: ch, scope: SP_SCOPES, state: st }));
+  };
+  const spToken = async body => {
+    const r = await fetch("https://accounts.spotify.com/api/token", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(Object.assign({ client_id: SPOTIFY_CLIENT_ID }, body)) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.access_token) { const e = new Error(j.error_description || j.error || "Spotify sign-in failed"); e.status = r.status; e.code = j.error; throw e; }
+    SP.t = { at: j.access_token, rt: j.refresh_token || (SP.t && SP.t.rt), exp: now() + (Math.max(120, +j.expires_in || 3600) - 60) * 1000 }; spSave();
+  };
+  const spDrop = () => { SP.t = null; SP.me = ""; SP.meTried = false; SP.pls = null; spSave(); };
+  const spFetch = async (path, opt = {}, retry = true) => {
+    if (!SP.ok()) throw new Error("Not connected");
+    if (now() > SP.t.exp) await spToken({ grant_type: "refresh_token", refresh_token: SP.t.rt }).catch(e => { if (e.code === "invalid_grant") { spDrop(); renderSp(); } throw e; });
+    const r = await fetch("https://api.spotify.com/v1" + path, Object.assign({}, opt, { headers: Object.assign({ Authorization: "Bearer " + SP.t.at }, opt.body ? { "Content-Type": "application/json" } : {}) }));
+    if (r.status === 401 && retry) { SP.t.exp = 0; return spFetch(path, opt, false); }
+    if (r.status === 204 || r.status === 202) return null;
+    const j = await r.json().catch(() => null);
+    if (!r.ok) { const e = new Error((j && j.error && j.error.message) || "Spotify error " + r.status); e.status = r.status; throw e; }
+    return j;
+  };
+  const spWhy = e => e.status === 403 ? "Spotify said no. While Outstudy's Spotify connection is in testing, Spotify only lets in accounts on its test list (5 people, each with Premium)."
+    : e.status === 429 ? "Spotify asked us to slow down. Try again in a minute." : e.status === 404 ? "Open Spotify on your phone or laptop and play something first, then try again."
+    : "Spotify didn't answer. Try again in a minute.";
+  const spReturn = async () => { // back from Spotify's sign-in page
+    const q = new URLSearchParams(location.search); if (!q.get("state") || (!q.get("code") && !q.get("error"))) return false;
+    let saved = null; try { saved = JSON.parse(sessionStorage.getItem("outstudy.sp.pkce") || "null"); } catch (e) {}
+    sessionStorage.removeItem("outstudy.sp.pkce"); history.replaceState(null, "", location.pathname + "#music");
+    if (!saved || saved.st !== q.get("state") || !SPOTIFY_CLIENT_ID) return true;
+    if (q.get("error")) { SP.err = "Spotify wasn't connected."; return true; }
+    try { await spToken({ grant_type: "authorization_code", code: q.get("code"), redirect_uri: SP_REDIRECT, code_verifier: saved.v }); track("app-spotify-connected"); toast("Spotify connected."); }
+    catch (e) { SP.err = "Spotify sign-in didn't finish. Try again."; }
+    return true;
+  };
+  // Spotify history becomes recap data: the last 50 plays, checked when the app opens and every 15 minutes
+  const spSync = async () => {
+    if (!SP.ok() || !S.music.rec) return;
+    try {
+      const j = await spFetch("/me/player/recently-played?limit=50" + (S.music.spAfter ? "&after=" + S.music.spAfter : ""));
+      const items = (j && Array.isArray(j.items) ? j.items : []).filter(x => x && x.track && x.played_at);
+      let maxT = S.music.spAfter;
+      items.forEach(x => {
+        const tr = x.track, end = Date.parse(x.played_at), d = Math.max(0, Math.min(+tr.duration_ms || 0, 3600000)); if (!end || !d) return;
+        const key = clean(tr.uri, 90), ctx = x.context && x.context.uri ? clean(x.context.uri, 80) : "";
+        const lib = S.music.lib.find(it => it.prov === "spotify" && ctx === "spotify:" + it.kind + ":" + it.ref);
+        S.mt[key] = { n: clean(tr.name, 120), a: clean((tr.artists || []).map(a => a && a.name).filter(Boolean).join(", "), 120), f: 0 };
+        if (!S.ml.some(m => m.k === key && Math.abs(m.t - (end - d)) < 2000)) S.ml.push({ t: end - d, d, p: lib ? lib.id : "spx:" + (ctx || "none"), k: key, v: "spa" });
+        maxT = Math.max(maxT, end);
+      });
+      S.ml.sort((a, b) => a.t - b.t); S.music.spAfter = maxT; save();
+      if (!$("#mRecap").hidden) renderRecap();
+    } catch (e) { if (e.status === 403) { SP.err = spWhy(e); renderSp(); } }
+  };
+  // Play on the Spotify app (phone, laptop, speaker): needs Premium, like all Spotify remote control
+  const spNow = async () => {
+    try { const j = await spFetch("/me/player/currently-playing"); if (!P.remote) return;
+      if (j && j.item) { P.title = clean(j.item.name, 120); P.key = clean(j.item.uri, 90); }
+      P.err = ""; setPlaying(!!(j && j.is_playing));
+    } catch (e) { P.err = spWhy(e); renderDock(); }
+  };
+  const spRemote = async cmd => {
+    try { await spFetch("/me/player/" + cmd, { method: cmd === "next" ? "POST" : "PUT" }); P.err = ""; setTimeout(spNow, 600); }
+    catch (e) { P.err = spWhy(e); renderDock(); }
+  };
+  const spRemotePlay = async it => {
+    P.remote = true; $("#dEmbed").textContent = "";
+    P.ctrl = { toggle: () => spRemote(P.playing ? "pause" : "play"), play: () => spRemote("play"), pause: () => spRemote("pause"), destroy: () => { P.remote = false; clearInterval(SP.poll); } };
+    const body = ["track", "episode"].includes(it.kind) ? { uris: ["spotify:" + it.kind + ":" + it.ref] } : { context_uri: "spotify:" + it.kind + ":" + it.ref };
+    try { await spFetch("/me/player/play", { method: "PUT", body: JSON.stringify(body) }); } catch (e) { P.err = spWhy(e); }
+    clearInterval(SP.poll); SP.poll = setInterval(() => { if (document.visibilityState === "visible") spNow(); }, 10000);
+    setTimeout(spNow, 800); renderDock();
+  };
+  const renderSp = () => {
+    const box = $("#spBox"); box.hidden = !SPOTIFY_CLIENT_ID; if (!SPOTIFY_CLIENT_ID) return;
+    box.textContent = ""; box.appendChild(el("p", "ct", "Your Spotify account"));
+    if (!SP.ok()) {
+      box.appendChild(el("p", "k", "Connect Spotify to import your own playlists, see your songs and artists in the weekly recap, and play on the Spotify app on your phone or laptop."));
+      const b = el("button", "btn wide", "Connect Spotify"); b.type = "button"; b.style.marginTop = "10px"; b.addEventListener("click", spConnect);
+      box.append(b, el("p", "note", "You sign in on Spotify's own page; Outstudy never sees your password, and the key it gets back stays on this device. In testing, Spotify lets apps like this connect 5 listeners, each with Premium."));
+      if (SP.err) box.appendChild(el("p", "err", SP.err));
+      return;
+    }
+    if (!SP.me && !SP.meTried) { SP.meTried = true; spFetch("/me").then(j => { SP.me = clean(j && (j.display_name || j.id), 40); renderSp(); }).catch(e => { SP.err = spWhy(e); renderSp(); }); }
+    box.appendChild(el("p", "k", SP.me ? "Connected as " + SP.me + "." : "Connected."));
+    const out = el("div", "seg"); out.setAttribute("role", "radiogroup"); out.setAttribute("aria-label", "Play Spotify in"); out.style.marginTop = "10px";
+    [["embed", "Outstudy's player", "Plays here"], ["connect", "My Spotify app", "Phone or laptop, Premium"]].forEach(([v, n, sm]) => {
+      const b = el("button"); b.type = "button"; b.setAttribute("role", "radio"); b.setAttribute("aria-checked", S.music.out === v); b.append(el("b", null, n), el("small", null, sm));
+      b.addEventListener("click", () => { S.music.out = v; save(); renderSp(); if (P.item && P.item.prov === "spotify") { const it = P.item; teardown(); playItem(it, false); } }); out.appendChild(b);
+    });
+    box.appendChild(out);
+    const row = el("div", "row"), imp = el("button", "btn sm", "Import my playlists"), dis = el("button", "btn sm", "Disconnect");
+    imp.type = dis.type = "button";
+    imp.addEventListener("click", async () => {
+      imp.disabled = true;
+      try { const j = await spFetch("/me/playlists?limit=50");
+        SP.pls = (j && Array.isArray(j.items) ? j.items : []).filter(p => p && /^[A-Za-z0-9]{22}$/.test(p.id)).map(p => ({ id: p.id, name: clean(p.name, 40) || "Untitled playlist", n: +((p.items || p.tracks || {}).total) || 0 }));
+        SP.err = ""; } catch (e) { SP.err = spWhy(e); }
+      renderSp();
+    });
+    dis.addEventListener("click", () => { if (P.item && P.item.prov === "spotify" && P.remote) $("#dClose").click(); spDrop(); renderSp(); toast("Disconnected. To remove access fully: Spotify, Account, Manage apps."); });
+    row.append(imp, dis); box.appendChild(row);
+    if (SP.pls) {
+      const list = el("div"); list.style.marginTop = "8px";
+      if (!SP.pls.length) list.appendChild(el("p", "empty", "No playlists on this Spotify account yet."));
+      SP.pls.forEach(p => {
+        const url = "https://open.spotify.com/playlist/" + p.id, have = S.music.lib.some(x => x.url === url);
+        const lab = el("label", "tog"), cb = el("input"); cb.type = "checkbox"; cb.value = p.id; cb.disabled = have; cb.checked = have;
+        const sp = el("span", null, p.name + (p.n ? " · " + p.n + " songs" : "") + (have ? " · added" : "")); lab.append(cb, sp); list.appendChild(lab);
+      });
+      const add = el("button", "btn blue wide", "Add selected playlists"); add.type = "button"; add.style.marginTop = "8px";
+      add.addEventListener("click", () => {
+        let n = 0; list.querySelectorAll("input:checked:not(:disabled)").forEach(cb => { const p = SP.pls.find(x => x.id === cb.value); if (p && !addItem(parseLink("https://open.spotify.com/playlist/" + p.id), p.name, TAGS[0])) n++; });
+        if (n) { track("app-spotify-import"); toast(n + " playlist" + (n === 1 ? "" : "s") + " added."); } SP.pls = null; renderMusic();
+      });
+      if (SP.pls.length) list.appendChild(add);
+      box.appendChild(list);
+    }
+    if (SP.err) box.appendChild(el("p", "err", SP.err));
+  };
+  setInterval(() => { if (document.visibilityState === "visible") spSync(); }, 15 * 60000);
+
   /* ---------- render ---------- */
   let lastPts = null;
   const render = () => {
@@ -802,7 +1715,7 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
     if (lastPts !== null && lastPts !== S.pts) { const b = $("#hPtsBox"); b.classList.remove("flash"); void b.offsetWidth; b.classList.add("flash"); }
     lastPts = S.pts;
     const sk = streak(); $("#hStreak").textContent = sk; $("#hStreakTxt").textContent = sk === 1 ? "day" : "days";
-    $$(".brk button").forEach(b => { const cost = +b.dataset.b * BREAK_RATE; b.disabled = S.pts < cost || !!S.active; b.setAttribute("aria-label", b.dataset.b + " minute break for " + cost + " points" + (S.pts < cost ? ", not enough points yet" : "")); });
+    $$(".brk button").forEach(b => { const cost = +b.dataset.b * BREAK_RATE; b.disabled = S.pts < cost || !!S.active || !!EXT.sess; b.setAttribute("aria-label", b.dataset.b + " minute break for " + cost + " points" + (S.pts < cost ? ", not enough points yet" : "")); });
     $("#brkTxt").textContent = S.pts < 10 ? "Breaks cost 2 points a minute. Finish a 25-minute lock-in to afford a 10-minute break." : "A break costs 2 points a minute. Your phone is yours until the timer ends, then it's back to work.";
     // battle
     const c = S.chal; $("#battle").hidden = !c;
@@ -836,11 +1749,12 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
     if (!items.length) { const li = el("li"); li.appendChild(el("span", "empty", "No sessions yet. Your first lock-in shows up here.")); hl.appendChild(li); }
     items.forEach(({ t, h, x }) => {
       const li = el("li"), when = new Date(t).toLocaleString("en-IE", { weekday: "short", hour: "2-digit", minute: "2-digit" }), a = el("span");
-      if (h) { a.textContent = when + " · " + h.m + " min" + (h.s ? " · " + h.s : ""); if (!h.ok && h.why) a.appendChild(el("small", null, h.why)); li.append(a, el("span", h.ok ? "ok" : "no", h.ok ? "+" + h.got : "0")); }
+      if (h) { a.textContent = when + " · " + h.m + " min" + (h.src === "ext" ? " · laptop" : "") + (h.s ? " · " + h.s : ""); if (!h.ok && h.why) a.appendChild(el("small", null, h.why)); li.append(a, el("span", h.ok ? "ok" : "no", h.ok ? "+" + h.got : "0")); }
       else { a.textContent = when + " · " + x.m + " min break"; li.append(a, el("span", "sp", "−" + x.cost)); }
       hl.appendChild(li);
     });
-    renderPlan();
+    renderPlan(); renderMode(); renderLap();
+    if (!$("#v-music").hidden) { if ($("#mRecap").hidden) renderMusic(); else renderRecap(); }
   };
 
   // Page reopened during a session: carry on if it was only a moment, otherwise a lock-in scores zero
@@ -850,7 +1764,10 @@ footer a{display:inline-flex;align-items:center;min-height:40px}
     else { const away = now() - (a.seen || 0); last = { len: a.len, subj: a.subj || "" }; openLock(); if (away > AWAY_LIMIT) finish(false, "The page was closed for " + Math.round(away / 1000) + " seconds."); }
   }
   render();
-  if (location.hash === "#plan" || location.hash === "#you") showTab($(location.hash === "#plan" ? "#t-plan" : "#t-me"));
+  const hashTab = { "#plan": "#t-plan", "#you": "#t-me", "#music": "#t-music", "#recap": "#t-music" }[location.hash];
+  if (hashTab) showTab($(hashTab));
+  if (location.hash === "#recap") showSub(true);
+  spReturn().then(back => { if (back) { showTab($("#t-music")); } if (SP.ok()) spSync(); });
   setInterval(() => { if (!S.active) render(); }, 60000);
 
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});

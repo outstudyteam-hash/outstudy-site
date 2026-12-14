@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outstudy settings</title>
+<link rel="stylesheet" href="ext.css">
+<style>
+body{font-size:15px}
+.wrap{max-width:680px;margin:0 auto;padding:24px 20px 60px}
+h1{font:800 34px/1.1 "Inter Tight";letter-spacing:-.03em;margin:28px 0 8px}
+h2{font:700 19px "Inter Tight";letter-spacing:-.02em;margin:0 0 6px}
+.card{padding:18px;border-radius:16px;margin:0 0 14px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer}
+.opt input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--red);flex:none}
+.opt b{display:block;font-weight:600}
+.opt small{color:var(--mut);font-size:13px}
+.welcome{border-color:rgba(255,59,48,.5);background:linear-gradient(180deg,rgba(255,59,48,.12),var(--s1) 70%)}
+.welcome ol{margin:8px 0 0;padding-left:20px;color:#D6D6DD}
+.saved{color:var(--green);font-weight:600;font-size:13px;min-height:20px;margin:8px 0 0}
+ul.plain{margin:6px 0 0;padding-left:18px;color:#D6D6DD}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="brand" href="#" id="openApp"><img src="icons/logo.svg" alt="">outstudy <span class="k" style="font:500 13px Inter">extension beta</span></a>
+
+  <section class="card welcome" id="welcome" hidden>
+    <h2>You're set up.</h2>
+    <ol>
+      <li>Pin Outstudy: click the puzzle piece in Chrome's toolbar, then the pin next to Outstudy.</li>
+      <li>Start a session from the toolbar, or from Outstudy Web in Laptop mode.</li>
+      <li>Study anywhere: slides, papers, docs, other apps. Only the sites on your distracting list stop the clock.</li>
+    </ol>
+    <div style="margin-top:12px"><a class="btn red" href="#" id="openApp2">Open Outstudy Web</a></div>
+  </section>
+
+  <h1>Settings</h1>
+  <p class="k" style="margin:0 0 18px">Changes save as you make them.</p>
+
+  <section class="card">
+    <h2>What counts as study</h2>
+    <label class="opt"><input type="radio" name="counts" value="all"><span><b>Everything except distracting sites</b><small>Slides, papers, docs, other apps: all count. Only the sites below stop the clock. Recommended.</small></span></label>
+    <label class="opt"><input type="radio" name="counts" value="study"><span><b>Only my study sites</b><small>Strict. Only the study sites below and Outstudy itself count.</small></span></label>
+  </section>
+
+  <section class="card">
+    <h2>Distracting sites</h2>
+    <p class="k" style="margin:0 0 10px">One per line. A domain covers its subdomains. Add a path to be precise: <code>youtube.com/shorts</code> stops the clock but a YouTube lecture doesn't.</p>
+    <textarea id="distract" spellcheck="false" aria-label="Distracting sites, one per line"></textarea>
+  </section>
+
+  <section class="card">
+    <h2>Study sites</h2>
+    <p class="k" style="margin:0 0 10px">These always count. Your college's site, your notes, your reading list.</p>
+    <textarea id="study" spellcheck="false" aria-label="Study sites, one per line"></textarea>
+  </section>
+
+  <section class="card">
+    <h2>Focus tools</h2>
+    <label class="opt"><input type="checkbox" id="alerts"><span><b>Distraction alert</b><small>A notification after 30 seconds on a distracting site during a session.</small></span></label>
+    <label class="opt"><input type="checkbox" id="block"><span><b>Block distracting sites during a session</b><small>They open a "Not now" page instead. You can still let one through if you need it for study.</small></span></label>
+    <label class="lbl" for="idleMin" style="margin-top:10px">Stop the clock after this long with no keyboard or mouse</label>
+    <select id="idleMin" style="max-width:220px"><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option></select>
+    <p class="saved" id="saved" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="card">
+    <h2>Your data</h2>
+    <ul class="plain">
+      <li>The extension only looks at the address of the tab you're on, and only to decide whether it counts.</li>
+      <li>Everything stays on this computer. The extension never sends anything anywhere.</li>
+      <li>Outstudy Web gets your session totals (minutes, and how many were on study, other and distracting sites), never the sites themselves.</li>
+      <li>Site names are kept for your last session only, so you can see where the time went.</li>
+    </ul>
+    <div class="row" style="margin-top:12px;max-width:420px"><button class="btn" id="reset">Restore default sites</button><button class="btn" id="clear">Clear session history</button></div>
+  </section>
+</div>
+<script type="module" src="options.js"></script>
+</body>
+</html>

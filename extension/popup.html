@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Outstudy</title>
+<link rel="stylesheet" href="ext.css">
+<style>
+body{width:340px;padding:12px}
+.top{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}
+.icon{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;border:0;background:none;color:var(--mut);cursor:pointer;text-decoration:none;font-size:18px}
+.icon:hover{background:var(--s2);color:#fff}
+.here{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;margin:10px 0 0;padding:8px 10px;border-radius:10px;background:var(--s2)}
+.here b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prog{display:flex;align-items:baseline;justify-content:space-between;margin:2px 0 8px}
+.prog .clk{font:800 40px/1 "Inter Tight";letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.prog small{color:var(--mut);font-weight:600}
+.bar{height:8px;border-radius:5px;background:var(--s2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red);border-radius:5px;transition:width .4s}
+.st{margin:10px 0;font-weight:600;display:flex;align-items:center;gap:8px}
+.st::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c,var(--red));flex:none}
+.split{display:flex;gap:2px;height:6px;border-radius:4px;overflow:hidden;background:var(--s2);margin:8px 0 6px}
+.split i{display:block}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:#D6D6DD}
+.legend span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;background:var(--c)}
+.mark{display:flex;gap:6px;margin-top:8px}
+.mark .btn{flex:1;font-size:12.5px;padding:0 8px}
+.res{font:800 44px/1 "Inter Tight";letter-spacing:-.03em;margin:4px 0}
+.res.win{color:var(--gold)}.res.zero{color:var(--red)}
+.hosts{list-style:none;margin:8px 0 0;padding:0;font-size:12.5px}
+.hosts li{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px solid var(--line)}
+.hosts li:first-child{border-top:0}
+kbd{font:600 11px Inter;border:1px solid var(--line);border-radius:4px;padding:1px 4px;color:#D6D6DD}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="brand" href="#" id="openApp" title="Open Outstudy Web"><img src="icons/logo.svg" alt="">outstudy</a>
+  <a class="icon" href="options.html" target="_blank" title="Settings" aria-label="Settings">⚙</a>
+</div>
+
+<!-- not in a session -->
+<section id="idle" hidden>
+  <label class="lbl" for="subj">What are you studying? <span class="k">(optional)</span></label>
+  <input type="text" id="subj" maxlength="40" placeholder="e.g. Stats final" autocomplete="off">
+  <div class="chips" role="group" aria-label="Focused minutes">
+    <button class="chip" data-m="25" aria-pressed="true">25</button>
+    <button class="chip" data-m="50" aria-pressed="false">50</button>
+    <button class="chip" data-m="90" aria-pressed="false">90</button>
+  </div>
+  <button class="big" id="go">Lock in for 25 focused min</button>
+  <p class="note" id="rule">Switch tabs freely. Only your distracting sites stop the clock. Quit early and it scores zero.</p>
+  <div class="here" id="hereIdle"></div>
+  <div class="card" id="lastCard" style="margin-top:12px" hidden>
+    <div class="k" style="font-size:12px;font-weight:600">Last session</div>
+    <div id="lastTxt" style="margin-top:2px"></div>
+    <ul class="hosts" id="lastHosts"></ul>
+  </div>
+</section>
+
+<!-- in a session -->
+<section id="run" hidden>
+  <div class="k" style="font-size:12px;font-weight:600" id="rSubj">Locked in</div>
+  <div class="prog"><span class="clk" id="clk">00:00</span><small id="of">of 25:00 focused</small></div>
+  <div class="bar"><i id="bar" style="width:0"></i></div>
+  <div class="st" id="st">Counting</div>
+  <div class="split" id="split" aria-hidden="true"></div>
+  <div class="legend" id="legend"></div>
+  <div class="here" id="hereRun"></div>
+  <div class="mark" id="markRow" hidden>
+    <button class="btn" id="markStudy">This site is study</button>
+    <button class="btn" id="markDistract">This site distracts me</button>
+  </div>
+  <div class="row" style="margin-top:12px">
+    <button class="btn blue" id="pause">Pause</button>
+    <button class="btn" id="end">End (scores 0)</button>
+  </div>
+  <p class="note">Pause or resume from any tab: <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></p>
+</section>
+
+<!-- just finished -->
+<section id="done" hidden>
+  <div class="res" id="resBig">+25</div>
+  <p id="resTxt" style="margin:4px 0 10px"></p>
+  <ul class="hosts" id="resHosts"></ul>
+  <div class="row" style="margin-top:12px"><button class="btn red" id="bank">Bank points in Outstudy</button><button class="btn" id="again">New session</button></div>
+</section>
+<script type="module" src="popup.js"></script>
+</body>
+</html>

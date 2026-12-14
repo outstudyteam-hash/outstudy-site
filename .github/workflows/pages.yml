@@ -38,6 +38,7 @@ jobs:
       - uses: actions/checkout@v6
       - id: pages
         uses: actions/configure-pages@v5
+      - run: npm run ext:zip   # packs extension/ into site/outstudy-extension.zip for the download page
       - run: node site/tools/set-url.mjs "${{ steps.pages.outputs.base_url }}" _site
       - uses: actions/upload-pages-artifact@v4
         with: { path: _site }

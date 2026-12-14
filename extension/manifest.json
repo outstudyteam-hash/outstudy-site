@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Outstudy: study across tabs",
+  "short_name": "Outstudy",
+  "version": "0.1.0",
+  "description": "Lock in on your laptop. Switch tabs, open slides and papers: it all counts. Only your distracting sites stop the clock.",
+  "minimum_chrome_version": "120",
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": { "default_title": "Outstudy", "default_popup": "popup.html", "default_icon": { "16": "icons/idle16.png", "32": "icons/idle32.png" } },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "options_page": "options.html",
+  "permissions": ["storage", "tabs", "idle", "alarms", "notifications"],
+  "content_scripts": [
+    {
+      "matches": ["https://outstudyteam-hash.github.io/outstudy-site/*", "http://localhost/*", "http://127.0.0.1/*"],
+      "js": ["bridge.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "_execute_action": { "suggested_key": { "default": "Alt+Shift+O" }, "description": "Open Outstudy" },
+    "toggle-pause": { "suggested_key": { "default": "Alt+Shift+P" }, "description": "Pause or resume your session" }
+  }
+}

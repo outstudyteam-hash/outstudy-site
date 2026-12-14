@@ -4,8 +4,10 @@
   "type": "module",
   "scripts": {
     "og": "node site/tools/make-og.mjs",
-    "check": "node checks/site-check.mjs",
-    "set-url": "node site/tools/set-url.mjs"
+    "check": "npm run ext:zip && node checks/site-check.mjs && node checks/app-music-check.mjs",
+    "set-url": "node site/tools/set-url.mjs",
+    "ext:zip": "cd extension && rm -f ../site/outstudy-extension.zip && zip -qrX ../site/outstudy-extension.zip . -x '.*'",
+    "check:ext": "node checks/extension-check.mjs"
   },
   "devDependencies": {
     "playwright": "1.63.0"

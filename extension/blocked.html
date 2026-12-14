@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not now · Outstudy</title>
+<link rel="stylesheet" href="ext.css">
+<style>
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(60% 45% at 50% 42%,rgba(255,59,48,.18),transparent),#08080B}
+main{max-width:460px}
+h1{font:800 clamp(48px,9vw,72px)/1 "Inter Tight";letter-spacing:-.04em;margin:18px 0 10px}
+p{color:#D6D6DD;font-size:16px}
+.clk{font:800 22px "Inter Tight";font-variant-numeric:tabular-nums;color:var(--red)}
+.row{margin-top:22px;flex-wrap:wrap}
+.btn{min-height:46px;font-size:15px}
+</style>
+</head>
+<body>
+<main>
+  <img src="icons/logo.svg" width="56" height="56" alt="">
+  <h1>Not now.</h1>
+  <p id="why">This site is on your distracting list, and you're locked in.</p>
+  <p class="clk" id="prog"></p>
+  <div class="row">
+    <button class="btn red" id="back">Back to study</button>
+    <button class="btn" id="allow">I need it for study</button>
+  </div>
+  <p class="note" id="note">"I need it for study" lets this site through until the session ends.</p>
+</main>
+<script type="module" src="blocked.js"></script>
+</body>
+</html>
